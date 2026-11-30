@@ -1,359 +1,660 @@
-<?xml version="1.0" encoding="utf-8"?>
-<rdf:RDF
-  xmlns:nexo="https://example.org/nexoplay#"
-  xmlns:dcterms="http://purl.org/dc/terms/"
-  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-  xmlns:owl="http://www.w3.org/2002/07/owl#"
-  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
->
-  <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Terraria">
-    <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Terraria</nexo:identificador>
-    <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Terraria</nexo:nombre>
-    <rdfs:label xml:lang="es">Terraria</rdfs:label>
-    <nexo:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aventura de exploración, construcción y combate en un mundo modificable.</nexo:descripcion>
-    <nexo:idSteam rdf:datatype="http://www.w3.org/2001/XMLSchema#string">105600</nexo:idSteam>
-    <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2011-05-16</nexo:fechaLanzamiento>
-    <nexo:disponibleEn>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#PCWindows">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Plataforma"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PCWindows</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PC con Windows</nexo:nombre>
-        <rdfs:label xml:lang="es">PC con Windows</rdfs:label>
-        <nexo:familia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PC</nexo:familia>
-      </owl:NamedIndividual>
-    </nexo:disponibleEn>
-    <nexo:publicadoPor>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#ReLogic">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
-        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ReLogic</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Re-Logic</nexo:nombre>
-        <rdfs:label xml:lang="es">Re-Logic</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:publicadoPor>
-    <nexo:perteneceAGenero>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Sandbox">
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://example.org/nexoplay#Ontologia#"
+     xml:base="https://example.org/nexoplay#Ontologia"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:nexo="https://example.org/nexoplay#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="https://example.org/nexoplay#Ontologia">
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:created>
+        <rdfs:comment xml:lang="es">Continuidad de la propuesta de la semana 13. Catálogo académico parcial; no constituye una aplicación completa.</rdfs:comment>
+        <rdfs:label xml:lang="es">NexoPlay - ontología inicial</rdfs:label>
+        <owl:versionInfo>1.0 - avance semántico</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/created -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/source -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/nexoplay#desarrolladoPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/nexoplay#desarrolladoPor">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <rdfs:range rdf:resource="https://example.org/nexoplay#Desarrollador"/>
+        <rdfs:comment xml:lang="es">Relaciona un videojuego con cada desarrollador registrado.</rdfs:comment>
+        <rdfs:label xml:lang="es">desarrolladoPor</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#disponibleEn -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/nexoplay#disponibleEn">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <rdfs:range rdf:resource="https://example.org/nexoplay#Plataforma"/>
+        <rdfs:comment xml:lang="es">El videojuego puede ejecutarse en la plataforma indicada; no indica precio ni disponibilidad comercial actual.</rdfs:comment>
+        <rdfs:label xml:lang="es">disponibleEn</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#perteneceAGenero -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/nexoplay#perteneceAGenero">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <rdfs:range rdf:resource="https://example.org/nexoplay#Genero"/>
+        <rdfs:comment xml:lang="es">Clasificación curada de un juego en una categoría de jugabilidad.</rdfs:comment>
+        <rdfs:label xml:lang="es">perteneceAGenero</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#publicadoPor -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/nexoplay#publicadoPor">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <rdfs:range rdf:resource="https://example.org/nexoplay#Distribuidor"/>
+        <rdfs:comment xml:lang="es">Relaciona un videojuego con su publisher registrado en la fuente consultada.</rdfs:comment>
+        <rdfs:label xml:lang="es">publicadoPor</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#subgeneroDe -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/nexoplay#subgeneroDe">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Genero"/>
+        <rdfs:range rdf:resource="https://example.org/nexoplay#Genero"/>
+        <rdfs:comment xml:lang="es">Relaciona directamente una categoría específica con otra más general; las cadenas se recorren con SPARQL.</rdfs:comment>
+        <rdfs:label xml:lang="es">subgeneroDe</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#tieneModo -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/nexoplay#tieneModo">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <rdfs:range rdf:resource="https://example.org/nexoplay#ModoDeJuego"/>
+        <rdfs:comment xml:lang="es">Indica una modalidad soportada por el videojuego.</rdfs:comment>
+        <rdfs:label xml:lang="es">tieneModo</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/nexoplay#descripcion -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#descripcion">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">descripcion</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#familia -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#familia">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Plataforma"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">familia</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#fechaLanzamiento -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#fechaLanzamiento">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment xml:lang="es">Fecha de lanzamiento indicada en la ficha de Steam consultada; no se presupone la misma fecha en todas las plataformas.</rdfs:comment>
+        <rdfs:label xml:lang="es">fechaLanzamiento</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#idRAWG -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#idRAWG">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="es">Propiedad opcional reservada para una futura integración; no se asignan identificadores RAWG sin verificarlos.</rdfs:comment>
+        <rdfs:label xml:lang="es">idRAWG</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#idSteam -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#idSteam">
+        <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="es">Identificador textual Steam App ID del juego base; se contrasta manualmente, sin declarar una clave OWL global.</rdfs:comment>
+        <rdfs:label xml:lang="es">idSteam</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#identificador -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#identificador">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">identificador</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#nombre -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#nombre">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">nombre</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://example.org/nexoplay#sitioWeb -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#sitioWeb">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <rdfs:label xml:lang="es">sitioWeb</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/nexoplay#Desarrollador -->
+
+    <owl:Class rdf:about="https://example.org/nexoplay#Desarrollador">
+        <rdfs:comment xml:lang="es">Persona u organización que participa en el desarrollo de un videojuego.</rdfs:comment>
+        <rdfs:label xml:lang="es">Desarrollador</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/nexoplay#Distribuidor -->
+
+    <owl:Class rdf:about="https://example.org/nexoplay#Distribuidor">
+        <rdfs:comment xml:lang="es">Persona u organización que publica un videojuego, equivalente al papel de publisher en esta muestra.</rdfs:comment>
+        <rdfs:label xml:lang="es">Distribuidor</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/nexoplay#Genero -->
+
+    <owl:Class rdf:about="https://example.org/nexoplay#Genero">
+        <rdfs:comment xml:lang="es">Categoría de jugabilidad del vocabulario controlado, incluidos sus subgéneros. Sus categorías concretas se modelan como individuos.</rdfs:comment>
+        <rdfs:label xml:lang="es">Género</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/nexoplay#ModoDeJuego -->
+
+    <owl:Class rdf:about="https://example.org/nexoplay#ModoDeJuego">
+        <rdfs:comment xml:lang="es">Modalidad de participación: un jugador, multijugador o cooperativo. No expresa compatibilidad entre plataformas.</rdfs:comment>
+        <rdfs:label xml:lang="es">Modo de juego</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/nexoplay#Plataforma -->
+
+    <owl:Class rdf:about="https://example.org/nexoplay#Plataforma">
+        <rdfs:comment xml:lang="es">Entorno de ejecución de videojuegos. PCWindows significa PC con sistema Windows; no representa la tienda Steam.</rdfs:comment>
+        <rdfs:label xml:lang="es">Plataforma</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://example.org/nexoplay#Videojuego -->
+
+    <owl:Class rdf:about="https://example.org/nexoplay#Videojuego">
+        <rdfs:comment xml:lang="es">Obra de videojuego digital; los ejemplos representan juegos base para PC identificados por su Steam App ID, no páginas web, licencias ni DLC.</rdfs:comment>
+        <rdfs:label xml:lang="es">Videojuego</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://example.org/nexoplay#Accion -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Accion">
         <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sandbox</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sandbox</nexo:nombre>
-        <rdfs:label xml:lang="es">Sandbox</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:perteneceAGenero>
-    <nexo:perteneceAGenero>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Aventura">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aventura</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aventura</nexo:nombre>
-        <rdfs:label xml:lang="es">Aventura</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:perteneceAGenero>
-    <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#ReLogic"/>
-    <nexo:tieneModo>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#UnJugador">
-        <rdf:type rdf:resource="https://example.org/nexoplay#ModoDeJuego"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">UnJugador</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Un jugador</nexo:nombre>
-        <rdfs:label xml:lang="es">Un jugador</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:tieneModo>
-    <nexo:tieneModo>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Multijugador">
-        <rdf:type rdf:resource="https://example.org/nexoplay#ModoDeJuego"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multijugador</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multijugador</nexo:nombre>
-        <rdfs:label xml:lang="es">Multijugador</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:tieneModo>
-    <nexo:tieneModo>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Cooperativo">
-        <rdf:type rdf:resource="https://example.org/nexoplay#ModoDeJuego"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cooperativo</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cooperativo</nexo:nombre>
-        <rdfs:label xml:lang="es">Cooperativo</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:tieneModo>
-    <dcterms:source rdf:resource="https://store.steampowered.com/app/105600/"/>
-    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://example.org/nexoplay#disponibleEn">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <rdfs:range rdf:resource="https://example.org/nexoplay#Plataforma"/>
-    <rdfs:label xml:lang="es">disponibleEn</rdfs:label>
-    <rdfs:comment xml:lang="es">El videojuego puede ejecutarse en la plataforma indicada; no indica precio ni disponibilidad comercial actual.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Portal2">
-    <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Portal2</nexo:identificador>
-    <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Portal 2</nexo:nombre>
-    <rdfs:label xml:lang="es">Portal 2</rdfs:label>
-    <nexo:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Resolución de rompecabezas con portales y un modo cooperativo.</nexo:descripcion>
-    <nexo:idSteam rdf:datatype="http://www.w3.org/2001/XMLSchema#string">620</nexo:idSteam>
-    <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2011-04-18</nexo:fechaLanzamiento>
-    <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
-    <nexo:publicadoPor>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Valve">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
-        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Valve</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Valve</nexo:nombre>
-        <rdfs:label xml:lang="es">Valve</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:publicadoPor>
-    <nexo:perteneceAGenero>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Rompecabezas">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rompecabezas</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rompecabezas</nexo:nombre>
-        <rdfs:label xml:lang="es">Rompecabezas</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:perteneceAGenero>
-    <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#Valve"/>
-    <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
-    <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Multijugador"/>
-    <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Cooperativo"/>
-    <dcterms:source rdf:resource="https://store.steampowered.com/app/620/"/>
-    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://example.org/nexoplay#publicadoPor">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <rdfs:range rdf:resource="https://example.org/nexoplay#Distribuidor"/>
-    <rdfs:label xml:lang="es">publicadoPor</rdfs:label>
-    <rdfs:comment xml:lang="es">Relaciona un videojuego con su publisher registrado en la fuente consultada.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://example.org/nexoplay#StardewValley">
-    <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">StardewValley</nexo:identificador>
-    <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stardew Valley</nexo:nombre>
-    <rdfs:label xml:lang="es">Stardew Valley</rdfs:label>
-    <nexo:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simulación de vida rural con cultivo, exploración y participación cooperativa.</nexo:descripcion>
-    <nexo:idSteam rdf:datatype="http://www.w3.org/2001/XMLSchema#string">413150</nexo:idSteam>
-    <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2016-02-26</nexo:fechaLanzamiento>
-    <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
-    <nexo:publicadoPor>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#ConcernedApe">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
-        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ConcernedApe</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ConcernedApe</nexo:nombre>
-        <rdfs:label xml:lang="es">ConcernedApe</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:publicadoPor>
-    <nexo:perteneceAGenero>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#SimulacionAgricola">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SimulacionAgricola</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simulación agrícola</nexo:nombre>
-        <rdfs:label xml:lang="es">Simulación agrícola</rdfs:label>
-        <nexo:subgeneroDe rdf:resource="https://example.org/nexoplay#Simulacion"/>
-      </owl:NamedIndividual>
-    </nexo:perteneceAGenero>
-    <nexo:perteneceAGenero>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Rol">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rol</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rol</nexo:nombre>
-        <rdfs:label xml:lang="es">Rol</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:perteneceAGenero>
-    <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#ConcernedApe"/>
-    <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
-    <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Multijugador"/>
-    <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Cooperativo"/>
-    <dcterms:source rdf:resource="https://store.steampowered.com/app/413150/"/>
-    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
-  </owl:NamedIndividual>
-  <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#idRAWG">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-    <rdfs:label xml:lang="es">idRAWG</rdfs:label>
-    <rdfs:comment xml:lang="es">Propiedad opcional reservada para una futura integración; no se asignan identificadores RAWG sin verificarlos.</rdfs:comment>
-  </owl:DatatypeProperty>
-  <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Celeste">
-    <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Celeste</nexo:identificador>
-    <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Celeste</nexo:nombre>
-    <rdfs:label xml:lang="es">Celeste</rdfs:label>
-    <nexo:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Juego de plataformas de precisión centrado en superar desafíos de movimiento.</nexo:descripcion>
-    <nexo:idSteam rdf:datatype="http://www.w3.org/2001/XMLSchema#string">504230</nexo:idSteam>
-    <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-01-25</nexo:fechaLanzamiento>
-    <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
-    <nexo:publicadoPor>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#MaddyMakesGames">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
-        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MaddyMakesGames</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maddy Makes Games Inc.</nexo:nombre>
-        <rdfs:label xml:lang="es">Maddy Makes Games Inc.</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:publicadoPor>
-    <nexo:perteneceAGenero>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#PlataformasPrecision">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PlataformasPrecision</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Plataformas de precisión</nexo:nombre>
-        <rdfs:label xml:lang="es">Plataformas de precisión</rdfs:label>
-        <nexo:subgeneroDe rdf:resource="https://example.org/nexoplay#Plataformas"/>
-      </owl:NamedIndividual>
-    </nexo:perteneceAGenero>
-    <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#MaddyMakesGames"/>
-    <nexo:desarrolladoPor>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#ExtremelyOKGames">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ExtremelyOKGames</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Extremely OK Games, Ltd.</nexo:nombre>
-        <rdfs:label xml:lang="es">Extremely OK Games, Ltd.</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:desarrolladoPor>
-    <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
-    <dcterms:source rdf:resource="https://store.steampowered.com/app/504230/"/>
-    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
-  </owl:NamedIndividual>
-  <owl:Ontology rdf:about="https://example.org/nexoplay#Ontologia">
-    <rdfs:label xml:lang="es">NexoPlay - ontología inicial</rdfs:label>
-    <rdfs:comment xml:lang="es">Continuidad de la propuesta de la semana 13. Catálogo académico parcial; no constituye una aplicación completa.</rdfs:comment>
-    <owl:versionInfo>1.0 - avance semántico</owl:versionInfo>
-    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:created>
-  </owl:Ontology>
-  <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#idSteam">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="es">idSteam</rdfs:label>
-    <rdfs:comment xml:lang="es">Identificador textual Steam App ID del juego base; se contrasta manualmente, sin declarar una clave OWL global.</rdfs:comment>
-  </owl:DatatypeProperty>
-  <owl:ObjectProperty rdf:about="https://example.org/nexoplay#subgeneroDe">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Genero"/>
-    <rdfs:range rdf:resource="https://example.org/nexoplay#Genero"/>
-    <rdfs:label xml:lang="es">subgeneroDe</rdfs:label>
-    <rdfs:comment xml:lang="es">Relaciona directamente una categoría específica con otra más general; las cadenas se recorren con SPARQL.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://example.org/nexoplay#HollowKnight">
-    <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HollowKnight</nexo:identificador>
-    <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hollow Knight</nexo:nombre>
-    <rdfs:label xml:lang="es">Hollow Knight</rdfs:label>
-    <nexo:descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aventura de exploración y combate con progresión por habilidades.</nexo:descripcion>
-    <nexo:idSteam rdf:datatype="http://www.w3.org/2001/XMLSchema#string">367520</nexo:idSteam>
-    <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-02-24</nexo:fechaLanzamiento>
-    <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
-    <nexo:publicadoPor>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#TeamCherry">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
-        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TeamCherry</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Team Cherry</nexo:nombre>
-        <rdfs:label xml:lang="es">Team Cherry</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:publicadoPor>
-    <nexo:perteneceAGenero>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Metroidvania">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metroidvania</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metroidvania</nexo:nombre>
-        <rdfs:label xml:lang="es">Metroidvania</rdfs:label>
-        <nexo:subgeneroDe rdf:resource="https://example.org/nexoplay#Plataformas"/>
-      </owl:NamedIndividual>
-    </nexo:perteneceAGenero>
-    <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#Aventura"/>
-    <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#TeamCherry"/>
-    <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
-    <dcterms:source rdf:resource="https://store.steampowered.com/app/367520/"/>
-    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://example.org/nexoplay#tieneModo">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <rdfs:range rdf:resource="https://example.org/nexoplay#ModoDeJuego"/>
-    <rdfs:label xml:lang="es">tieneModo</rdfs:label>
-    <rdfs:comment xml:lang="es">Indica una modalidad soportada por el videojuego.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://example.org/nexoplay#perteneceAGenero">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <rdfs:range rdf:resource="https://example.org/nexoplay#Genero"/>
-    <rdfs:label xml:lang="es">perteneceAGenero</rdfs:label>
-    <rdfs:comment xml:lang="es">Clasificación curada de un juego en una categoría de jugabilidad.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://example.org/nexoplay#desarrolladoPor">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <rdfs:range rdf:resource="https://example.org/nexoplay#Desarrollador"/>
-    <rdfs:label xml:lang="es">desarrolladoPor</rdfs:label>
-    <rdfs:comment xml:lang="es">Relaciona un videojuego con cada desarrollador registrado.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
-  <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#fechaLanzamiento">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Videojuego"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
-    <rdfs:label xml:lang="es">fechaLanzamiento</rdfs:label>
-    <rdfs:comment xml:lang="es">Fecha de lanzamiento indicada en la ficha de Steam consultada; no se presupone la misma fecha en todas las plataformas.</rdfs:comment>
-  </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#nombre">
-    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="es">nombre</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#identificador">
-    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="es">identificador</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#descripcion">
-    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="es">descripcion</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
-  <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#sitioWeb">
-    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
-    <rdfs:label xml:lang="es">sitioWeb</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="https://example.org/nexoplay#familia">
-    <rdfs:domain rdf:resource="https://example.org/nexoplay#Plataforma"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="es">familia</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
-  <owl:Class rdf:about="https://example.org/nexoplay#ModoDeJuego">
-    <rdfs:label xml:lang="es">Modo de juego</rdfs:label>
-    <rdfs:comment xml:lang="es">Modalidad de participación: un jugador, multijugador o cooperativo. No expresa compatibilidad entre plataformas.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="https://example.org/nexoplay#Videojuego">
-    <rdfs:label xml:lang="es">Videojuego</rdfs:label>
-    <rdfs:comment xml:lang="es">Obra de videojuego digital; los ejemplos representan juegos base para PC identificados por su Steam App ID, no páginas web, licencias ni DLC.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="https://example.org/nexoplay#Distribuidor">
-    <rdfs:label xml:lang="es">Distribuidor</rdfs:label>
-    <rdfs:comment xml:lang="es">Persona u organización que publica un videojuego, equivalente al papel de publisher en esta muestra.</rdfs:comment>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Plataformas">
-    <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-    <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Plataformas</nexo:identificador>
-    <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Plataformas</nexo:nombre>
-    <rdfs:label xml:lang="es">Plataformas</rdfs:label>
-    <nexo:subgeneroDe>
-      <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Accion">
-        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-        <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Accion</nexo:identificador>
-        <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Acción</nexo:nombre>
+        <nexo:identificador>Accion</nexo:identificador>
+        <nexo:nombre>Acción</nexo:nombre>
         <rdfs:label xml:lang="es">Acción</rdfs:label>
-      </owl:NamedIndividual>
-    </nexo:subgeneroDe>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Simulacion">
-    <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
-    <nexo:identificador rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simulacion</nexo:identificador>
-    <nexo:nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simulación</nexo:nombre>
-    <rdfs:label xml:lang="es">Simulación</rdfs:label>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://example.org/nexoplay#Plataforma">
-    <rdfs:label xml:lang="es">Plataforma</rdfs:label>
-    <rdfs:comment xml:lang="es">Entorno de ejecución de videojuegos. PCWindows significa PC con sistema Windows; no representa la tienda Steam.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="https://example.org/nexoplay#Desarrollador">
-    <rdfs:label xml:lang="es">Desarrollador</rdfs:label>
-    <rdfs:comment xml:lang="es">Persona u organización que participa en el desarrollo de un videojuego.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="https://example.org/nexoplay#Genero">
-    <rdfs:label xml:lang="es">Género</rdfs:label>
-    <rdfs:comment xml:lang="es">Categoría de jugabilidad del vocabulario controlado, incluidos sus subgéneros. Sus categorías concretas se modelan como individuos.</rdfs:comment>
-  </owl:Class>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Aventura -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Aventura">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:identificador>Aventura</nexo:identificador>
+        <nexo:nombre>Aventura</nexo:nombre>
+        <rdfs:label xml:lang="es">Aventura</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Celeste -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Celeste">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#ExtremelyOKGames"/>
+        <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#MaddyMakesGames"/>
+        <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
+        <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#PlataformasPrecision"/>
+        <nexo:publicadoPor rdf:resource="https://example.org/nexoplay#MaddyMakesGames"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
+        <nexo:descripcion>Juego de plataformas de precisión centrado en superar desafíos de movimiento.</nexo:descripcion>
+        <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-01-25</nexo:fechaLanzamiento>
+        <nexo:idSteam>504230</nexo:idSteam>
+        <nexo:identificador>Celeste</nexo:identificador>
+        <nexo:nombre>Celeste</nexo:nombre>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
+        <dcterms:source rdf:resource="https://store.steampowered.com/app/504230/"/>
+        <rdfs:label xml:lang="es">Celeste</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#ConcernedApe -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#ConcernedApe">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
+        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
+        <nexo:identificador>ConcernedApe</nexo:identificador>
+        <nexo:nombre>ConcernedApe</nexo:nombre>
+        <rdfs:label xml:lang="es">ConcernedApe</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Cooperativo -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Cooperativo">
+        <rdf:type rdf:resource="https://example.org/nexoplay#ModoDeJuego"/>
+        <nexo:identificador>Cooperativo</nexo:identificador>
+        <nexo:nombre>Cooperativo</nexo:nombre>
+        <rdfs:label xml:lang="es">Cooperativo</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#ExtremelyOKGames -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#ExtremelyOKGames">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
+        <nexo:identificador>ExtremelyOKGames</nexo:identificador>
+        <nexo:nombre>Extremely OK Games, Ltd.</nexo:nombre>
+        <rdfs:label xml:lang="es">Extremely OK Games, Ltd.</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#HollowKnight -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#HollowKnight">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#TeamCherry"/>
+        <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
+        <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#Aventura"/>
+        <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#Metroidvania"/>
+        <nexo:publicadoPor rdf:resource="https://example.org/nexoplay#TeamCherry"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
+        <nexo:descripcion>Aventura de exploración y combate con progresión por habilidades.</nexo:descripcion>
+        <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-02-24</nexo:fechaLanzamiento>
+        <nexo:idSteam>367520</nexo:idSteam>
+        <nexo:identificador>HollowKnight</nexo:identificador>
+        <nexo:nombre>Hollow Knight</nexo:nombre>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
+        <dcterms:source rdf:resource="https://store.steampowered.com/app/367520/"/>
+        <rdfs:label xml:lang="es">Hollow Knight</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#MaddyMakesGames -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#MaddyMakesGames">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
+        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
+        <nexo:identificador>MaddyMakesGames</nexo:identificador>
+        <nexo:nombre>Maddy Makes Games Inc.</nexo:nombre>
+        <rdfs:label xml:lang="es">Maddy Makes Games Inc.</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Metroidvania -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Metroidvania">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:subgeneroDe rdf:resource="https://example.org/nexoplay#Plataformas"/>
+        <nexo:identificador>Metroidvania</nexo:identificador>
+        <nexo:nombre>Metroidvania</nexo:nombre>
+        <rdfs:label xml:lang="es">Metroidvania</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Multijugador -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Multijugador">
+        <rdf:type rdf:resource="https://example.org/nexoplay#ModoDeJuego"/>
+        <nexo:identificador>Multijugador</nexo:identificador>
+        <nexo:nombre>Multijugador</nexo:nombre>
+        <rdfs:label xml:lang="es">Multijugador</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#PCWindows -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#PCWindows">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Plataforma"/>
+        <nexo:familia>PC</nexo:familia>
+        <nexo:identificador>PCWindows</nexo:identificador>
+        <nexo:nombre>PC con Windows</nexo:nombre>
+        <rdfs:label xml:lang="es">PC con Windows</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Plataformas -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Plataformas">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:subgeneroDe rdf:resource="https://example.org/nexoplay#Accion"/>
+        <nexo:identificador>Plataformas</nexo:identificador>
+        <nexo:nombre>Plataformas</nexo:nombre>
+        <rdfs:label xml:lang="es">Plataformas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#PlataformasPrecision -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#PlataformasPrecision">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:subgeneroDe rdf:resource="https://example.org/nexoplay#Plataformas"/>
+        <nexo:identificador>PlataformasPrecision</nexo:identificador>
+        <nexo:nombre>Plataformas de precisión</nexo:nombre>
+        <rdfs:label xml:lang="es">Plataformas de precisión</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Portal2 -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Portal2">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#Valve"/>
+        <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
+        <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#Rompecabezas"/>
+        <nexo:publicadoPor rdf:resource="https://example.org/nexoplay#Valve"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Cooperativo"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Multijugador"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
+        <nexo:descripcion>Resolución de rompecabezas con portales y un modo cooperativo.</nexo:descripcion>
+        <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2011-04-18</nexo:fechaLanzamiento>
+        <nexo:idSteam>620</nexo:idSteam>
+        <nexo:identificador>Portal2</nexo:identificador>
+        <nexo:nombre>Portal 2</nexo:nombre>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
+        <dcterms:source rdf:resource="https://store.steampowered.com/app/620/"/>
+        <rdfs:label xml:lang="es">Portal 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#ReLogic -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#ReLogic">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
+        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
+        <nexo:identificador>ReLogic</nexo:identificador>
+        <nexo:nombre>Re-Logic</nexo:nombre>
+        <rdfs:label xml:lang="es">Re-Logic</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Rol -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Rol">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:identificador>Rol</nexo:identificador>
+        <nexo:nombre>Rol</nexo:nombre>
+        <rdfs:label xml:lang="es">Rol</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Rompecabezas -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Rompecabezas">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:identificador>Rompecabezas</nexo:identificador>
+        <nexo:nombre>Rompecabezas</nexo:nombre>
+        <rdfs:label xml:lang="es">Rompecabezas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Sandbox -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Sandbox">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:identificador>Sandbox</nexo:identificador>
+        <nexo:nombre>Sandbox</nexo:nombre>
+        <rdfs:label xml:lang="es">Sandbox</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Simulacion -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Simulacion">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:identificador>Simulacion</nexo:identificador>
+        <nexo:nombre>Simulación</nexo:nombre>
+        <rdfs:label xml:lang="es">Simulación</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#SimulacionAgricola -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#SimulacionAgricola">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Genero"/>
+        <nexo:subgeneroDe rdf:resource="https://example.org/nexoplay#Simulacion"/>
+        <nexo:identificador>SimulacionAgricola</nexo:identificador>
+        <nexo:nombre>Simulación agrícola</nexo:nombre>
+        <rdfs:label xml:lang="es">Simulación agrícola</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#StardewValley -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#StardewValley">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#ConcernedApe"/>
+        <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
+        <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#Rol"/>
+        <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#SimulacionAgricola"/>
+        <nexo:publicadoPor rdf:resource="https://example.org/nexoplay#ConcernedApe"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Cooperativo"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Multijugador"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
+        <nexo:descripcion>Simulación de vida rural con cultivo, exploración y participación cooperativa.</nexo:descripcion>
+        <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2016-02-26</nexo:fechaLanzamiento>
+        <nexo:idSteam>413150</nexo:idSteam>
+        <nexo:identificador>StardewValley</nexo:identificador>
+        <nexo:nombre>Stardew Valley</nexo:nombre>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
+        <dcterms:source rdf:resource="https://store.steampowered.com/app/413150/"/>
+        <rdfs:label xml:lang="es">Stardew Valley</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#TeamCherry -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#TeamCherry">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
+        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
+        <nexo:identificador>TeamCherry</nexo:identificador>
+        <nexo:nombre>Team Cherry</nexo:nombre>
+        <rdfs:label xml:lang="es">Team Cherry</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Terraria -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Terraria">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Videojuego"/>
+        <nexo:desarrolladoPor rdf:resource="https://example.org/nexoplay#ReLogic"/>
+        <nexo:disponibleEn rdf:resource="https://example.org/nexoplay#PCWindows"/>
+        <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#Aventura"/>
+        <nexo:perteneceAGenero rdf:resource="https://example.org/nexoplay#Sandbox"/>
+        <nexo:publicadoPor rdf:resource="https://example.org/nexoplay#ReLogic"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Cooperativo"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#Multijugador"/>
+        <nexo:tieneModo rdf:resource="https://example.org/nexoplay#UnJugador"/>
+        <nexo:descripcion>Aventura de exploración, construcción y combate en un mundo modificable.</nexo:descripcion>
+        <nexo:fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2011-05-16</nexo:fechaLanzamiento>
+        <nexo:idSteam>105600</nexo:idSteam>
+        <nexo:identificador>Terraria</nexo:identificador>
+        <nexo:nombre>Terraria</nexo:nombre>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-29</dcterms:modified>
+        <dcterms:source rdf:resource="https://store.steampowered.com/app/105600/"/>
+        <rdfs:label xml:lang="es">Terraria</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#UnJugador -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#UnJugador">
+        <rdf:type rdf:resource="https://example.org/nexoplay#ModoDeJuego"/>
+        <nexo:identificador>UnJugador</nexo:identificador>
+        <nexo:nombre>Un jugador</nexo:nombre>
+        <rdfs:label xml:lang="es">Un jugador</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://example.org/nexoplay#Valve -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/nexoplay#Valve">
+        <rdf:type rdf:resource="https://example.org/nexoplay#Desarrollador"/>
+        <rdf:type rdf:resource="https://example.org/nexoplay#Distribuidor"/>
+        <nexo:identificador>Valve</nexo:identificador>
+        <nexo:nombre>Valve</nexo:nombre>
+        <rdfs:label xml:lang="es">Valve</rdfs:label>
+    </owl:NamedIndividual>
 </rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

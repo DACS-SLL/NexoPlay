@@ -3,6 +3,7 @@
 *.md text eol=lf
 *.ttl text eol=lf
 *.owl text eol=lf
+*.rdf text eol=lf
 *.txt text eol=lf
 *.json text eol=lf
 *.html text eol=lf

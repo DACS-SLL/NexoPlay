@@ -48,7 +48,7 @@ nexo:Ontologia a owl:Ontology ;
     rdfs:label "NexoPlay - ontología inicial"@es ;
     dcterms:created "2026-11-29"^^xsd:date ;
     rdfs:comment "Continuidad de la propuesta de la semana 13. Catálogo académico parcial; no constituye una aplicación completa."@es ;
-    owl:versionInfo "1.0 - avance semántico" .
+    owl:versionInfo "1.0 - avance semántico"^^xsd:string .
 
 nexo:Portal2 a owl:NamedIndividual,
         nexo:Videojuego ;
@@ -184,6 +184,8 @@ nexo:tieneModo a owl:ObjectProperty ;
     rdfs:comment "Indica una modalidad soportada por el videojuego."@es ;
     rdfs:domain nexo:Videojuego ;
     rdfs:range nexo:ModoDeJuego .
+
+xsd:date a rdfs:Datatype .
 
 nexo:Accion a owl:NamedIndividual,
         nexo:Genero ;

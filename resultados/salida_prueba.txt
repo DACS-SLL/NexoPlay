@@ -6,14 +6,14 @@ propiedades_objeto: 6
 propiedades_datos: 8
 individuos_locales: 25
 videojuegos: 5
-triples_locales: 286
+triples_locales: 287
 triples_catalogo_prueba: 39
 triples_correspondencias: 45
 equivalentClass: 2
 equivalentProperty: 2
 sameAs_explicitos: 3
-triples_integrados_antes: 370
-triples_integrados_despues: 972
+triples_integrados_antes: 371
+triples_integrados_despues: 973
 
 Verificaciones: todas correctas.
 Edición: añadir -> recuperar -> eliminar; grafo original intacto.

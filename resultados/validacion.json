@@ -1,6 +1,6 @@
 {
   "estado": "CORRECTO",
-  "fecha_utc": "2026-11-30T03:23:33.186182+00:00",
+  "fecha_utc": "2026-11-30T04:22:02.415851+00:00",
   "entorno": {
     "python": "3.12.14",
     "rdflib": "7.6.0",
@@ -12,14 +12,14 @@
     "propiedades_datos": 8,
     "individuos_locales": 25,
     "videojuegos": 5,
-    "triples_locales": 286,
+    "triples_locales": 287,
     "triples_catalogo_prueba": 39,
     "triples_correspondencias": 45,
     "equivalentClass": 2,
     "equivalentProperty": 2,
     "sameAs_explicitos": 3,
-    "triples_integrados_antes": 370,
-    "triples_integrados_despues": 972
+    "triples_integrados_antes": 371,
+    "triples_integrados_despues": 973
   },
   "verificaciones": {
     "owl_ttl_isomorfos": true,

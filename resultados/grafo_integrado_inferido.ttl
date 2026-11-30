@@ -171,7 +171,7 @@ nexo:Ontologia a owl:Ontology ;
     dcterms:created "2026-11-29"^^xsd:date ;
     rdfs:comment "Continuidad de la propuesta de la semana 13. Catálogo académico parcial; no constituye una aplicación completa."@es ;
     owl:sameAs nexo:Ontologia ;
-    owl:versionInfo "1.0 - avance semántico" .
+    owl:versionInfo "1.0 - avance semántico"^^xsd:string .
 
 nexo:Portal2 a owl:NamedIndividual,
         owl:Thing,
@@ -317,7 +317,8 @@ nexo:SimulacionAgricola a owl:NamedIndividual,
 "2016-02-26"^^xsd:date a xsd:date ;
     owl:sameAs "2016-02-26"^^xsd:date .
 
-"1.0 - avance semántico" owl:sameAs "1.0 - avance semántico" .
+"1.0 - avance semántico"^^xsd:string a xsd:string ;
+    owl:sameAs "1.0 - avance semántico"^^xsd:string .
 
 "Accion"^^xsd:string a xsd:string ;
     owl:sameAs "Accion"^^xsd:string .
@@ -1202,57 +1203,58 @@ owl:Thing a owl:Class ;
     owl:equivalentClass owl:Thing ;
     owl:sameAs owl:Thing .
 
-_:na8c3dffd53b544998a84affb1e9393efb1 a owl:Axiom ;
+_:n62ac10ba325d4a40a0e1392697470067b1 a owl:Axiom ;
     rdfs:comment "Ambas clases designan exactamente entornos de ejecución, no fabricantes ni tiendas."@es ;
     owl:annotatedProperty owl:equivalentClass ;
     owl:annotatedSource nexo:Plataforma ;
     owl:annotatedTarget ns1:EntornoEjecucion ;
-    owl:sameAs _:na8c3dffd53b544998a84affb1e9393efb1 .
+    owl:sameAs _:n62ac10ba325d4a40a0e1392697470067b1 .
 
-_:na8c3dffd53b544998a84affb1e9393efb2 a owl:Axiom ;
+_:n62ac10ba325d4a40a0e1392697470067b2 a owl:Axiom ;
     rdfs:comment "Ambos recursos designan el mismo entorno PC con Windows por definición explícita del catálogo de prueba; no se identifica con Steam ni con cualquier plataforma PC."@es ;
     owl:annotatedProperty owl:sameAs ;
     owl:annotatedSource ns1:WindowsPC,
         nexo:PCWindows ;
     owl:annotatedTarget ns1:WindowsPC,
         nexo:PCWindows ;
-    owl:sameAs _:na8c3dffd53b544998a84affb1e9393efb2 .
+    owl:sameAs _:n62ac10ba325d4a40a0e1392697470067b2 .
 
-_:na8c3dffd53b544998a84affb1e9393efb3 a owl:Axiom ;
+_:n62ac10ba325d4a40a0e1392697470067b3 a owl:Axiom ;
     rdfs:comment "Revisión manual: ambos recursos designan el mismo juego base para PC con Steam App ID 504230, misma ficha oficial y metadatos concordantes; no basta la coincidencia del nombre."@es ;
     owl:annotatedProperty owl:sameAs ;
     owl:annotatedSource ns1:app504230,
         nexo:Celeste ;
     owl:annotatedTarget ns1:app504230,
         nexo:Celeste ;
-    owl:sameAs _:na8c3dffd53b544998a84affb1e9393efb3 .
+    owl:sameAs _:n62ac10ba325d4a40a0e1392697470067b3 .
 
-_:na8c3dffd53b544998a84affb1e9393efb4 a owl:Axiom ;
+_:n62ac10ba325d4a40a0e1392697470067b4 a owl:Axiom ;
     rdfs:comment "Revisión manual: ambos recursos designan el mismo juego base para PC con Steam App ID 367520, misma ficha oficial y metadatos concordantes; no basta la coincidencia del nombre."@es ;
     owl:annotatedProperty owl:sameAs ;
     owl:annotatedSource ns1:app367520,
         nexo:HollowKnight ;
     owl:annotatedTarget ns1:app367520,
         nexo:HollowKnight ;
-    owl:sameAs _:na8c3dffd53b544998a84affb1e9393efb4 .
+    owl:sameAs _:n62ac10ba325d4a40a0e1392697470067b4 .
 
-_:na8c3dffd53b544998a84affb1e9393efb5 a owl:Axiom ;
+_:n62ac10ba325d4a40a0e1392697470067b5 a owl:Axiom ;
     rdfs:comment "Mismo sentido juego-entorno, dominios y rangos equivalentes, y mismo criterio de ejecutabilidad; no se refiere a crossplay ni a disponibilidad comercial."@es ;
     owl:annotatedProperty owl:equivalentProperty ;
     owl:annotatedSource nexo:disponibleEn ;
     owl:annotatedTarget ns1:compatibleCon ;
-    owl:sameAs _:na8c3dffd53b544998a84affb1e9393efb5 .
+    owl:sameAs _:n62ac10ba325d4a40a0e1392697470067b5 .
 
-_:na8c3dffd53b544998a84affb1e9393efb6 a owl:Axiom ;
+_:n62ac10ba325d4a40a0e1392697470067b6 a owl:Axiom ;
     rdfs:comment "Ambas clases designan obras digitales de videojuego con la misma extensión prevista; se excluyen fichas web, licencias y DLC como recursos de ejemplo."@es ;
     owl:annotatedProperty owl:equivalentClass ;
     owl:annotatedSource nexo:Videojuego ;
     owl:annotatedTarget ns1:JuegoDigital ;
-    owl:sameAs _:na8c3dffd53b544998a84affb1e9393efb6 .
+    owl:sameAs _:n62ac10ba325d4a40a0e1392697470067b6 .
 
-_:na8c3dffd53b544998a84affb1e9393efb7 a owl:Axiom ;
+_:n62ac10ba325d4a40a0e1392697470067b7 a owl:Axiom ;
     rdfs:comment "Ambas propiedades asignan el Steam App ID del mismo juego base como cadena de texto; no son identificadores de RAWG ni de otra tienda."@es ;
     owl:annotatedProperty owl:equivalentProperty ;
     owl:annotatedSource nexo:idSteam ;
     owl:annotatedTarget ns1:steamAppId ;
-    owl:sameAs _:na8c3dffd53b544998a84affb1e9393efb7 .
+    owl:sameAs _:n62ac10ba325d4a40a0e1392697470067b7 .
+

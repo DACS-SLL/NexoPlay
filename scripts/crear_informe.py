@@ -44,7 +44,7 @@ def start(title,subtitle):
     c.setFillColor(MUTED);c.setFont('Helvetica',9);c.drawString(M,H-86,subtitle)
     c.setStrokeColor(colors.HexColor('#D6E0EA'));c.line(M,41,W-M,41)
     c.setFont('Helvetica',8);c.drawString(M,27,'NexoPlay | Primera representación semántica | 29/11/2026')
-    c.drawRightString(W-M,27,f'{page} / 5')
+    c.drawRightString(W-M,27,f'{page} / 7')
     y=H-110
 
 def table(headers,rows,widths):
@@ -82,7 +82,7 @@ start('NexoPlay: avance semántico','Ontología, datos RDF y enlaces entre catá
 p('<b>Integrantes:</b> Joel Robert Urday Jerí; Rodrigo Infanzon Acosta; Rodrigo Aldair Tineo Huaynacho; Daniel Antonio Casas Soto.',small)
 p('<b>Continuidad:</b> se construye la base de conocimiento del recomendador planteado en la semana 13. El avance permite representar videojuegos, consultar sus relaciones e integrar un segundo catálogo. La aplicación web y el modelo de lenguaje quedan para otra etapa.')
 p('1. Ontología desarrollada',heading)
-p('La ontología inicial se genera en RDF/XML (.owl) y en Turtle con RDFLib. Ambos archivos representan el mismo grafo. Se entrega para abrirlo, revisarlo y guardarlo en Protégé; la revisión manual y las capturas de ese editor quedan a cargo del equipo.',body)
+p('La ontología inicial se construyó con RDFLib y fue revisada y guardada en Protégé por el equipo. La exportación RDF/XML se entrega como nexoplay.owl y se conserva también en nexoplay.rdf. El Turtle está sincronizado; las pruebas normalizan los textos como xsd:string para comparar ambas serializaciones.',body)
 table(['Concepto','Significado'],[
     ('Videojuego','Obra de videojuego digital; los ejemplos son juegos base para PC.'),
     ('Genero','Categoría de jugabilidad; los subgéneros son individuos relacionados.'),
@@ -170,11 +170,27 @@ DeductiveClosure(OWLRL_Semantics).expand(grafo_integrado)''')
 p(f"El grafo integrado pasa de <b>{REPORT['resumen']['triples_integrados_antes']}</b> a <b>{REPORT['resumen']['triples_integrados_despues']}</b> triples. El cierre incluye consecuencias del vocabulario y de identidad; ese aumento no equivale al número de nuevos videojuegos. RDFLib no aplica automáticamente estas inferencias y la prueba no es un verificador general de consistencia OWL DL.",small)
 c.showPage()
 
-start('Evidencia y acceso a la entrega','Archivos reproducibles y revisión pendiente del equipo')
+start('Revisión en Protégé','Evidencias suministradas por el equipo: clases y relaciones')
+p('El equipo abrió y revisó la ontología de NexoPlay en Protégé. Las siguientes capturas muestran la estructura de clases y las propiedades de objeto de la versión entregada.',small)
+picture(ROOT/'docs/capturas/06_protege_clases.png',245)
+p('Figura 2. Se observan las seis clases del dominio bajo owl:Thing: Desarrollador, Distribuidor, Género, Modo de juego, Plataforma y Videojuego.',small)
+picture(ROOT/'docs/capturas/07_protege_propiedades_objeto.png',245)
+p('Figura 3. La propiedad desarrolladoPor tiene dominio Videojuego y rango Desarrollador. La lista lateral muestra las seis propiedades de objeto del modelo.',small)
+c.showPage()
+
+start('Atributos e individuos','Evidencias suministradas por el equipo en Protégé')
+picture(ROOT/'docs/capturas/08_protege_propiedades_datos.png',245)
+p('Figura 4. Lista de las ocho propiedades de datos del modelo, entre ellas fechaLanzamiento, idSteam, nombre y descripcion.',small)
+picture(ROOT/'docs/capturas/09_protege_individuos.png',245)
+p('Figura 5. Los cinco videojuegos aparecen como individuos de Videojuego. Hollow Knight muestra sus relaciones, la fecha de lanzamiento, el identificador Steam y la fuente de procedencia.',small)
+p('La revisión documenta la estructura y los datos explícitos visualizados en el editor. La integración entre catálogos y las consecuencias de los enlaces se demuestran mediante OWL-RL desde Python.',small)
+c.showPage()
+
+start('Evidencia y acceso a la entrega','Resultados de integración y archivos finales')
 picture(ROOT/'docs/capturas/05_python_integracion.png',260)
-p('Figura 2. Captura del reporte de ejecución: integración de las fichas del catálogo de prueba mediante OWL-RL. Los resultados completos se conservan en resultados/validacion.json.',small)
-p('Revisión en Protégé a cargo del equipo',heading)
-p('Abrir ontologia/nexoplay.owl con File > Open. Revisar Classes, Object properties y Data properties; en Individuals by class seleccionar Videojuego y un individuo para observar sus atributos y relaciones. Guardar la ontología y añadir capturas reales del editor antes de la entrega académica. Este informe no presenta capturas de Protégé ni afirma una revisión visual que no se haya completado.',small)
+p('Figura 6. Captura del reporte de ejecución: integración de las fichas del catálogo de prueba mediante OWL-RL. Los resultados completos se conservan en resultados/validacion.json.',small)
+p('Revisión completada',heading)
+p('Se incorporan las cuatro capturas de Protégé y la exportación guardada por el equipo. Se verificó la conservación de los datos del modelo y se sincronizó el Turtle con la versión revisada. Las instrucciones y los resultados de las pruebas se incluyen en el repositorio.',small)
 p('Enlaces a GitHub',heading)
 base='https://github.com/DACS-SLL/NexoPlay/blob/main/'
 for title,target in [('Ontología OWL','ontologia/nexoplay.owl'),('Datos Turtle','datos/nexoplay.ttl'),('Código Python','src/prueba_rdflib.py'),('Correspondencias RDF','datos/correspondencias.ttl'),('Catálogo de prueba','datos/catalogo_prueba.ttl')]:

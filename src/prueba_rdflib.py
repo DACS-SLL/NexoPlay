@@ -60,6 +60,21 @@ def copy_graph(g):
     other += g
     return other
 
+def normalizar_literales(g):
+    """RDF 1.1: texto sin idioma/tipo explícito tiene el tipo xsd:string.
+
+    Protégé puede omitir ese tipo al guardar RDF/XML. Se explicita para
+    comparar los grafos y comprobar los rangos de forma uniforme en RDFLib.
+    """
+    normalized = Graph()
+    for prefix, uri in g.namespaces():
+        normalized.bind(prefix, uri)
+    for subject, predicate, obj in g:
+        if isinstance(obj, Literal) and obj.language is None and obj.datatype is None:
+            obj = Literal(str(obj), datatype=XSD.string)
+        normalized.add((subject, predicate, obj))
+    return normalized
+
 def query(g, body):
     result = g.query(PREFIX + body)
     keys = [str(v) for v in result.vars]
@@ -68,8 +83,8 @@ def query(g, body):
 def main():
     out = ROOT/'resultados'
     out.mkdir(exist_ok=True)
-    base = Graph().parse(ROOT/'datos/nexoplay.ttl',format='turtle')
-    owl = Graph().parse(ROOT/'ontologia/nexoplay.owl',format='xml')
+    base = normalizar_literales(Graph().parse(ROOT/'datos/nexoplay.ttl',format='turtle'))
+    owl = normalizar_literales(Graph().parse(ROOT/'ontologia/nexoplay.owl',format='xml'))
     require(isomorphic(base, owl), 'OWL y Turtle deben representar el mismo grafo inicial.')
     named = set(base.subjects(RDF.type, OWL.NamedIndividual))
     local_classes = {s for s in base.subjects(RDF.type,OWL.Class) if str(s).startswith(str(N))}

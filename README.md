@@ -2,7 +2,7 @@
 
 Primera representación semántica del recomendador de videojuegos propuesto en la semana 13. Esta entrega contiene una ontología, datos RDF, pruebas con Python y una alineación con un catálogo controlado de prueba. No implementa la aplicación web ni el modelo de lenguaje.
 
-La revisión manual en Protégé y sus capturas quedan a cargo del equipo. El archivo `.owl` se genera con RDFLib en RDF/XML para abrirlo y guardarlo posteriormente en Protégé. Las capturas incluidas muestran el reporte de la ejecución automatizada de Python, no una sesión de Protégé.
+La revisión manual en Protégé fue realizada por el equipo. Se incorporan cuatro capturas suministradas por el usuario: clases, propiedades de objeto, propiedades de datos e individuos. La exportación guardada desde Protégé se conserva como `ontologia/nexoplay.rdf` y se utiliza también como entregable `ontologia/nexoplay.owl`, con su Turtle sincronizado. El informe contiene estas evidencias y las capturas del reporte de ejecución de Python.
 
 ## Integrantes
 
@@ -15,7 +15,8 @@ La revisión manual en Protégé y sus capturas quedan a cargo del equipo. El ar
 
 | Archivo | Contenido |
 |---|---|
-| [ontologia/nexoplay.owl](ontologia/nexoplay.owl) | Ontología en RDF/XML para abrir en Protégé, con clases, propiedades e individuos. |
+| [ontologia/nexoplay.owl](ontologia/nexoplay.owl) | Ontología revisada y guardada desde Protégé en RDF/XML, con clases, propiedades e individuos. |
+| [ontologia/nexoplay.rdf](ontologia/nexoplay.rdf) | Exportación original suministrada por el equipo después de revisar la ontología en Protégé. |
 | [datos/nexoplay.ttl](datos/nexoplay.ttl) | El mismo grafo inicial en Turtle; no necesita descargar imports. |
 | [src/prueba_rdflib.py](src/prueba_rdflib.py) | Carga, recorrido, edición, cinco consultas SPARQL y pruebas de integración. |
 | [datos/correspondencias.ttl](datos/correspondencias.ttl) | Dos equivalentClass, dos equivalentProperty y tres sameAs justificados mediante anotaciones OWL. |
@@ -62,6 +63,8 @@ python src/prueba_rdflib.py
 ```
 
 El script de construcción genera RDF/XML y Turtle. La edición y revisión en Protégé se realizan sobre `ontologia/nexoplay.owl`. Si se cambia el contenido de la ontología, debe sincronizarse el Turtle antes de repetir la prueba de isomorfismo.
+
+La versión entregada utiliza la exportación revisada en Protégé. Ejecutar `construir_datos.py` reconstruye la versión inicial a partir del código. En las comparaciones, `prueba_rdflib.py` normaliza los textos sin idioma ni tipo explícito como `xsd:string`, conforme a RDF 1.1; así admite la serialización que produce Protégé. La exportación añade la declaración de `xsd:date` como datatype: el grafo local sincronizado tiene 287 triples.
 
 Para regenerar el PDF usando las capturas y los resultados ya existentes:
 
