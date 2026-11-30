@@ -1,0 +1,45 @@
+NEXOPLAY | PRUEBA PYTHON + RDFLIB
+ESTADO: CORRECTO
+Python 3.12.14 | RDFLib 7.6.0 | OWL-RL 7.6.2
+clases: 6
+propiedades_objeto: 6
+propiedades_datos: 8
+individuos_locales: 25
+videojuegos: 5
+triples_locales: 286
+triples_catalogo_prueba: 39
+triples_correspondencias: 45
+equivalentClass: 2
+equivalentProperty: 2
+sameAs_explicitos: 3
+triples_integrados_antes: 370
+triples_integrados_despues: 972
+
+Verificaciones: todas correctas.
+Edición: añadir -> recuperar -> eliminar; grafo original intacto.
+
+Q1_catalogo: 5 fila(s)
+nombre=Celeste | fecha=2018-01-25
+nombre=Hollow Knight | fecha=2017-02-24
+nombre=Portal 2 | fecha=2011-04-18
+nombre=Stardew Valley | fecha=2016-02-26
+nombre=Terraria | fecha=2011-05-16
+
+Q2_cooperativos_pc: 3 fila(s)
+nombre=Portal 2
+nombre=Stardew Valley
+nombre=Terraria
+
+Q3_jerarquia_generos: 2 fila(s)
+nombre=Celeste
+nombre=Hollow Knight
+
+Q4_relacionados_hollow_knight: 2 fila(s)
+nombre=Celeste | coincidencias=Plataformas, Acción
+nombre=Terraria | coincidencias=Aventura
+
+Q5_antes_OWL_RL: 0 fila(s)
+
+Q5_despues_OWL_RL: 2 fila(s)
+nombre=Celeste | ficha=https://store.steampowered.com/app/504230/
+nombre=Hollow Knight | ficha=https://store.steampowered.com/app/367520/

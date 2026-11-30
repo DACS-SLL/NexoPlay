@@ -1,0 +1,52 @@
+@prefix cat: <https://example.org/catalogo-prueba#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cat:Ontologia a owl:Ontology ;
+    rdfs:label "Catálogo de prueba controlado"@es ;
+    rdfs:comment "Vocabulario alternativo creado por el equipo para la práctica; no representa a RAWG ni a Steam como ontología oficial."@es .
+
+cat:app367520 a owl:NamedIndividual,
+        cat:JuegoDigital ;
+    rdfs:label "Hollow Knight"@es ;
+    cat:compatibleCon cat:WindowsPC ;
+    cat:paginaFicha "https://store.steampowered.com/app/367520/"^^xsd:anyURI ;
+    cat:steamAppId "367520"^^xsd:string .
+
+cat:app504230 a owl:NamedIndividual,
+        cat:JuegoDigital ;
+    rdfs:label "Celeste"@es ;
+    cat:compatibleCon cat:WindowsPC ;
+    cat:paginaFicha "https://store.steampowered.com/app/504230/"^^xsd:anyURI ;
+    cat:steamAppId "504230"^^xsd:string .
+
+cat:compatibleCon a owl:ObjectProperty ;
+    rdfs:label "compatibleCon"@es ;
+    rdfs:comment "Misma relación que nexo:disponibleEn: un juego puede ejecutarse en un entorno; no significa crossplay."@es ;
+    rdfs:domain cat:JuegoDigital ;
+    rdfs:range cat:EntornoEjecucion .
+
+cat:paginaFicha a owl:DatatypeProperty ;
+    rdfs:label "paginaFicha"@es ;
+    rdfs:comment "URL del documento de catálogo que describe el juego; no es la identidad del videojuego."@es ;
+    rdfs:domain cat:JuegoDigital ;
+    rdfs:range xsd:anyURI .
+
+cat:steamAppId a owl:DatatypeProperty ;
+    rdfs:label "steamAppId"@es ;
+    rdfs:comment "Mismo Steam App ID textual del juego base que nexo:idSteam."@es ;
+    rdfs:domain cat:JuegoDigital ;
+    rdfs:range xsd:string .
+
+cat:EntornoEjecucion a owl:Class ;
+    rdfs:label "EntornoEjecucion"@es ;
+    rdfs:comment "Misma definición que nexo:Plataforma: entorno donde el videojuego puede ejecutarse."@es .
+
+cat:WindowsPC a owl:NamedIndividual,
+        cat:EntornoEjecucion ;
+    rdfs:label "PC con Windows"@es .
+
+cat:JuegoDigital a owl:Class ;
+    rdfs:label "JuegoDigital"@es ;
+    rdfs:comment "Misma definición que nexo:Videojuego: obra digital de videojuego; los ejemplos son juegos base, no documentos ni DLC."@es .

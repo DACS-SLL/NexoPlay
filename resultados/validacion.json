@@ -1,0 +1,163 @@
+{
+  "estado": "CORRECTO",
+  "fecha_utc": "2026-11-30T03:23:33.186182+00:00",
+  "entorno": {
+    "python": "3.12.14",
+    "rdflib": "7.6.0",
+    "owlrl": "7.6.2"
+  },
+  "resumen": {
+    "clases": 6,
+    "propiedades_objeto": 6,
+    "propiedades_datos": 8,
+    "individuos_locales": 25,
+    "videojuegos": 5,
+    "triples_locales": 286,
+    "triples_catalogo_prueba": 39,
+    "triples_correspondencias": 45,
+    "equivalentClass": 2,
+    "equivalentProperty": 2,
+    "sameAs_explicitos": 3,
+    "triples_integrados_antes": 370,
+    "triples_integrados_despues": 972
+  },
+  "verificaciones": {
+    "owl_ttl_isomorfos": true,
+    "dominios_y_rangos_explicitos": true,
+    "literales_tipados": true,
+    "insercion_recuperacion_eliminacion": true,
+    "alineacion_sin_sameAs": true,
+    "identidad_con_id_revisado": true
+  },
+  "consultas": {
+    "Q1_catalogo": [
+      {
+        "nombre": "Celeste",
+        "fecha": "2018-01-25"
+      },
+      {
+        "nombre": "Hollow Knight",
+        "fecha": "2017-02-24"
+      },
+      {
+        "nombre": "Portal 2",
+        "fecha": "2011-04-18"
+      },
+      {
+        "nombre": "Stardew Valley",
+        "fecha": "2016-02-26"
+      },
+      {
+        "nombre": "Terraria",
+        "fecha": "2011-05-16"
+      }
+    ],
+    "Q2_cooperativos_pc": [
+      {
+        "nombre": "Portal 2"
+      },
+      {
+        "nombre": "Stardew Valley"
+      },
+      {
+        "nombre": "Terraria"
+      }
+    ],
+    "Q3_jerarquia_generos": [
+      {
+        "nombre": "Celeste"
+      },
+      {
+        "nombre": "Hollow Knight"
+      }
+    ],
+    "Q4_relacionados_hollow_knight": [
+      {
+        "nombre": "Celeste",
+        "coincidencias": "Plataformas, Acción"
+      },
+      {
+        "nombre": "Terraria",
+        "coincidencias": "Aventura"
+      }
+    ],
+    "Q5_antes_OWL_RL": [],
+    "Q5_despues_OWL_RL": [
+      {
+        "nombre": "Celeste",
+        "ficha": "https://store.steampowered.com/app/504230/"
+      },
+      {
+        "nombre": "Hollow Knight",
+        "ficha": "https://store.steampowered.com/app/367520/"
+      }
+    ]
+  },
+  "recorrido_HollowKnight": [
+    [
+      "desarrolladoPor",
+      "https://example.org/nexoplay#TeamCherry"
+    ],
+    [
+      "descripcion",
+      "Aventura de exploración y combate con progresión por habilidades."
+    ],
+    [
+      "disponibleEn",
+      "https://example.org/nexoplay#PCWindows"
+    ],
+    [
+      "fechaLanzamiento",
+      "2017-02-24"
+    ],
+    [
+      "http://purl.org/dc/terms/modified",
+      "2026-11-29"
+    ],
+    [
+      "http://purl.org/dc/terms/source",
+      "https://store.steampowered.com/app/367520/"
+    ],
+    [
+      "idSteam",
+      "367520"
+    ],
+    [
+      "identificador",
+      "HollowKnight"
+    ],
+    [
+      "label",
+      "Hollow Knight"
+    ],
+    [
+      "nombre",
+      "Hollow Knight"
+    ],
+    [
+      "perteneceAGenero",
+      "https://example.org/nexoplay#Aventura"
+    ],
+    [
+      "perteneceAGenero",
+      "https://example.org/nexoplay#Metroidvania"
+    ],
+    [
+      "publicadoPor",
+      "https://example.org/nexoplay#TeamCherry"
+    ],
+    [
+      "tieneModo",
+      "https://example.org/nexoplay#UnJugador"
+    ],
+    [
+      "type",
+      "http://www.w3.org/2002/07/owl#NamedIndividual"
+    ],
+    [
+      "type",
+      "https://example.org/nexoplay#Videojuego"
+    ]
+  ],
+  "nota": "RDFLib no aplica inferencias OWL automáticamente. El cierre se calcula explícitamente con owlrl; no es una comprobación general de consistencia OWL DL."
+}
