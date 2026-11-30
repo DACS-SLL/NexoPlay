@@ -11,6 +11,12 @@ La revisión manual en Protégé fue realizada por el equipo. Se incorporan cuat
 - Rodrigo Aldair Tineo Huaynacho.
 - Daniel Antonio Casas Soto.
 
+## Plan de trabajo de la siguiente semana
+
+El [plan semanal editable](docs/Plan_Semanal_NexoPlay.docx) distribuye las tareas de los cuatro integrantes durante siete días, con una dedicación propuesta de 14 a 16 horas por persona. Incluye entregables, cronograma diario, especificación de la API, criterios de aceptación y guion de demostración. Parte de la ontología revisada y propone un catálogo de aplicación de 15 juegos, una interfaz local, consultas SPARQL y un módulo experimental de lenguaje natural.
+
+También está disponible como [documento de Google Docs](https://docs.google.com/document/d/1KaBzSb6A1nNxqOozFuMIm4gI_zDNrhPkkb4w3BYUP00/edit).
+
 ## Entregables
 
 | Archivo | Contenido |
