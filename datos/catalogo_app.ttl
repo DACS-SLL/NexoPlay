@@ -1,0 +1,668 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix nexo: <https://example.org/nexoplay#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nexo:Ontologia a owl:Ontology ;
+    rdfs:label "NexoPlay - catálogo de aplicación"@es ;
+    dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    rdfs:comment "Extensión del catálogo base de NexoPlay con 15 videojuegos y 2 plataformas verificadas."@es ;
+    owl:versionInfo "1.1 - catalogo_app"^^xsd:string .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:source a owl:AnnotationProperty .
+
+xsd:date a rdfs:Datatype .
+
+# ==============================================================================
+# CLASES DEL DOMINIO (6)
+# ==============================================================================
+
+nexo:Videojuego a owl:Class ;
+    rdfs:label "Videojuego"@es ;
+    rdfs:comment "Obra de videojuego digital; los ejemplos representan juegos base identificados por su Steam App ID, no páginas web, licencias ni DLC."@es .
+
+nexo:Genero a owl:Class ;
+    rdfs:label "Género"@es ;
+    rdfs:comment "Categoría de jugabilidad del vocabulario controlado, incluidos sus subgéneros. Sus categorías concretas se modelan como individuos."@es .
+
+nexo:Plataforma a owl:Class ;
+    rdfs:label "Plataforma"@es ;
+    rdfs:comment "Entorno de ejecución de videojuegos. No representa tiendas digitales."@es .
+
+nexo:Desarrollador a owl:Class ;
+    rdfs:label "Desarrollador"@es ;
+    rdfs:comment "Persona u organización que participa en el desarrollo de un videojuego."@es .
+
+nexo:Distribuidor a owl:Class ;
+    rdfs:label "Distribuidor"@es ;
+    rdfs:comment "Persona u organización que publica un videojuego, equivalente al papel de publisher en esta muestra."@es .
+
+nexo:ModoDeJuego a owl:Class ;
+    rdfs:label "Modo de juego"@es ;
+    rdfs:comment "Modalidad de participación: un jugador, multijugador o cooperativo. No expresa compatibilidad entre plataformas."@es .
+
+# ==============================================================================
+# PROPIEDADES DE OBJETO (6)
+# ==============================================================================
+
+nexo:desarrolladoPor a owl:ObjectProperty ;
+    rdfs:label "desarrolladoPor"@es ;
+    rdfs:comment "Relaciona un videojuego con cada desarrollador registrado."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:Desarrollador .
+
+nexo:disponibleEn a owl:ObjectProperty ;
+    rdfs:label "disponibleEn"@es ;
+    rdfs:comment "El videojuego puede ejecutarse en la plataforma indicada; no indica precio ni disponibilidad comercial actual."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:Plataforma .
+
+nexo:perteneceAGenero a owl:ObjectProperty ;
+    rdfs:label "perteneceAGenero"@es ;
+    rdfs:comment "Clasificación curada de un juego en una categoría de jugabilidad."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:Genero .
+
+nexo:publicadoPor a owl:ObjectProperty ;
+    rdfs:label "publicadoPor"@es ;
+    rdfs:comment "Relaciona un videojuego con su publisher registrado en la fuente consultada."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:Distribuidor .
+
+nexo:subgeneroDe a owl:ObjectProperty ;
+    rdfs:label "subgeneroDe"@es ;
+    rdfs:comment "Relaciona directamente una categoría específica con otra más general; las cadenas se recorren con SPARQL."@es ;
+    rdfs:domain nexo:Genero ;
+    rdfs:range nexo:Genero .
+
+nexo:tieneModo a owl:ObjectProperty ;
+    rdfs:label "tieneModo"@es ;
+    rdfs:comment "Indica una modalidad soportada por el videojuego."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:ModoDeJuego .
+
+# ==============================================================================
+# PROPIEDADES DE DATOS (8)
+# ==============================================================================
+
+nexo:descripcion a owl:DatatypeProperty ;
+    rdfs:label "descripcion"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+nexo:familia a owl:DatatypeProperty ;
+    rdfs:label "familia"@es ;
+    rdfs:domain nexo:Plataforma ;
+    rdfs:range xsd:string .
+
+nexo:fechaLanzamiento a owl:DatatypeProperty ;
+    rdfs:label "fechaLanzamiento"@es ;
+    rdfs:comment "Fecha de lanzamiento indicada en la ficha de Steam consultada; no se presupone la misma fecha en todas las plataformas."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range xsd:date .
+
+nexo:idRAWG a owl:DatatypeProperty ;
+    rdfs:label "idRAWG"@es ;
+    rdfs:comment "Propiedad opcional reservada para una futura integración; no se asignan identificadores RAWG sin verificarlos."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range xsd:integer .
+
+nexo:idSteam a owl:DatatypeProperty ;
+    rdfs:label "idSteam"@es ;
+    rdfs:comment "Identificador textual Steam App ID del juego base; se contrasta manualmente, sin declarar una clave OWL global."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range xsd:string .
+
+nexo:identificador a owl:DatatypeProperty ;
+    rdfs:label "identificador"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+nexo:nombre a owl:DatatypeProperty ;
+    rdfs:label "nombre"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+nexo:sitioWeb a owl:DatatypeProperty ;
+    rdfs:label "sitioWeb"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:anyURI .
+
+# ==============================================================================
+# PLATAFORMAS (2)
+# ==============================================================================
+
+nexo:PCWindows a owl:NamedIndividual,
+        nexo:Plataforma ;
+    rdfs:label "PC con Windows"@es ;
+    nexo:familia "PC"^^xsd:string ;
+    nexo:identificador "PCWindows"^^xsd:string ;
+    nexo:nombre "PC con Windows"^^xsd:string .
+
+nexo:NintendoSwitch a owl:NamedIndividual,
+        nexo:Plataforma ;
+    rdfs:label "Nintendo Switch"@es ;
+    nexo:familia "Nintendo"^^xsd:string ;
+    nexo:identificador "NintendoSwitch"^^xsd:string ;
+    nexo:nombre "Nintendo Switch"^^xsd:string .
+
+# ==============================================================================
+# MODOS DE JUEGO (3)
+# ==============================================================================
+
+nexo:UnJugador a owl:NamedIndividual,
+        nexo:ModoDeJuego ;
+    rdfs:label "Un jugador"@es ;
+    nexo:identificador "UnJugador"^^xsd:string ;
+    nexo:nombre "Un jugador"^^xsd:string .
+
+nexo:Cooperativo a owl:NamedIndividual,
+        nexo:ModoDeJuego ;
+    rdfs:label "Cooperativo"@es ;
+    nexo:identificador "Cooperativo"^^xsd:string ;
+    nexo:nombre "Cooperativo"^^xsd:string .
+
+nexo:Multijugador a owl:NamedIndividual,
+        nexo:ModoDeJuego ;
+    rdfs:label "Multijugador"@es ;
+    nexo:identificador "Multijugador"^^xsd:string ;
+    nexo:nombre "Multijugador"^^xsd:string .
+
+# ==============================================================================
+# GÉNEROS Y SUBGÉNEROS (13)
+# ==============================================================================
+
+nexo:Accion a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Acción"@es ;
+    nexo:identificador "Accion"^^xsd:string ;
+    nexo:nombre "Acción"^^xsd:string .
+
+nexo:Aventura a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Aventura"@es ;
+    nexo:identificador "Aventura"^^xsd:string ;
+    nexo:nombre "Aventura"^^xsd:string .
+
+nexo:Disparos a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Disparos"@es ;
+    nexo:identificador "Disparos"^^xsd:string ;
+    nexo:nombre "Disparos"^^xsd:string ;
+    nexo:subgeneroDe nexo:Accion .
+
+nexo:Metroidvania a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Metroidvania"@es ;
+    nexo:identificador "Metroidvania"^^xsd:string ;
+    nexo:nombre "Metroidvania"^^xsd:string ;
+    nexo:subgeneroDe nexo:Plataformas .
+
+nexo:Plataformas a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Plataformas"@es ;
+    nexo:identificador "Plataformas"^^xsd:string ;
+    nexo:nombre "Plataformas"^^xsd:string ;
+    nexo:subgeneroDe nexo:Accion .
+
+nexo:PlataformasPrecision a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Plataformas de precisión"@es ;
+    nexo:identificador "PlataformasPrecision"^^xsd:string ;
+    nexo:nombre "Plataformas de precisión"^^xsd:string ;
+    nexo:subgeneroDe nexo:Plataformas .
+
+nexo:Roguelike a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Roguelike"@es ;
+    nexo:identificador "Roguelike"^^xsd:string ;
+    nexo:nombre "Roguelike"^^xsd:string ;
+    nexo:subgeneroDe nexo:Accion .
+
+nexo:Rol a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Rol"@es ;
+    nexo:identificador "Rol"^^xsd:string ;
+    nexo:nombre "Rol"^^xsd:string .
+
+nexo:Rompecabezas a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Rompecabezas"@es ;
+    nexo:identificador "Rompecabezas"^^xsd:string ;
+    nexo:nombre "Rompecabezas"^^xsd:string .
+
+nexo:Sandbox a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Sandbox"@es ;
+    nexo:identificador "Sandbox"^^xsd:string ;
+    nexo:nombre "Sandbox"^^xsd:string .
+
+nexo:Simulacion a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Simulación"@es ;
+    nexo:identificador "Simulacion"^^xsd:string ;
+    nexo:nombre "Simulación"^^xsd:string .
+
+nexo:SimulacionAgricola a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Simulación agrícola"@es ;
+    nexo:identificador "SimulacionAgricola"^^xsd:string ;
+    nexo:nombre "Simulación agrícola"^^xsd:string ;
+    nexo:subgeneroDe nexo:Simulacion .
+
+nexo:Supervivencia a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Supervivencia"@es ;
+    nexo:identificador "Supervivencia"^^xsd:string ;
+    nexo:nombre "Supervivencia"^^xsd:string ;
+    nexo:subgeneroDe nexo:Aventura .
+
+# ==============================================================================
+# DESARROLLADORES Y DISTRIBUIDORES (16)
+# ==============================================================================
+
+nexo:ConcernedApe a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "ConcernedApe"@es ;
+    nexo:identificador "ConcernedApe"^^xsd:string ;
+    nexo:nombre "ConcernedApe"^^xsd:string .
+
+nexo:ElectronicArts a owl:NamedIndividual,
+        nexo:Distribuidor ;
+    rdfs:label "Electronic Arts"@es ;
+    nexo:identificador "ElectronicArts"^^xsd:string ;
+    nexo:nombre "Electronic Arts"^^xsd:string .
+
+nexo:ExtremelyOKGames a owl:NamedIndividual,
+        nexo:Desarrollador ;
+    rdfs:label "Extremely OK Games, Ltd."@es ;
+    nexo:identificador "ExtremelyOKGames"^^xsd:string ;
+    nexo:nombre "Extremely OK Games, Ltd."^^xsd:string .
+
+nexo:HazelightStudios a owl:NamedIndividual,
+        nexo:Desarrollador ;
+    rdfs:label "Hazelight Studios"@es ;
+    nexo:identificador "HazelightStudios"^^xsd:string ;
+    nexo:nombre "Hazelight Studios"^^xsd:string .
+
+nexo:KleiEntertainment a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Klei Entertainment"@es ;
+    nexo:identificador "KleiEntertainment"^^xsd:string ;
+    nexo:nombre "Klei Entertainment"^^xsd:string .
+
+nexo:MaddyMakesGames a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Maddy Makes Games Inc."@es ;
+    nexo:identificador "MaddyMakesGames"^^xsd:string ;
+    nexo:nombre "Maddy Makes Games Inc."^^xsd:string .
+
+nexo:MonomiPark a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Monomi Park"@es ;
+    nexo:identificador "MonomiPark"^^xsd:string ;
+    nexo:nombre "Monomi Park"^^xsd:string .
+
+nexo:MoonStudios a owl:NamedIndividual,
+        nexo:Desarrollador ;
+    rdfs:label "Moon Studios GmbH"@es ;
+    nexo:identificador "MoonStudios"^^xsd:string ;
+    nexo:nombre "Moon Studios GmbH"^^xsd:string .
+
+nexo:MotionTwin a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Motion Twin"@es ;
+    nexo:identificador "MotionTwin"^^xsd:string ;
+    nexo:nombre "Motion Twin"^^xsd:string .
+
+nexo:ReLogic a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Re-Logic"@es ;
+    nexo:identificador "ReLogic"^^xsd:string ;
+    nexo:nombre "Re-Logic"^^xsd:string .
+
+nexo:StudioMDHR a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Studio MDHR Entertainment Inc."@es ;
+    nexo:identificador "StudioMDHR"^^xsd:string ;
+    nexo:nombre "Studio MDHR Entertainment Inc."^^xsd:string .
+
+nexo:SupergiantGames a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Supergiant Games"@es ;
+    nexo:identificador "SupergiantGames"^^xsd:string ;
+    nexo:nombre "Supergiant Games"^^xsd:string .
+
+nexo:TeamCherry a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Team Cherry"@es ;
+    nexo:identificador "TeamCherry"^^xsd:string ;
+    nexo:nombre "Team Cherry"^^xsd:string .
+
+nexo:TobyFox a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "tobyfox"@es ;
+    nexo:identificador "TobyFox"^^xsd:string ;
+    nexo:nombre "tobyfox"^^xsd:string .
+
+nexo:Valve a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Valve"@es ;
+    nexo:identificador "Valve"^^xsd:string ;
+    nexo:nombre "Valve"^^xsd:string .
+
+nexo:XboxGameStudios a owl:NamedIndividual,
+        nexo:Distribuidor ;
+    rdfs:label "Xbox Game Studios"@es ;
+    nexo:identificador "XboxGameStudios"^^xsd:string ;
+    nexo:nombre "Xbox Game Studios"^^xsd:string .
+
+# ==============================================================================
+# VIDEOJUEGOS BASE ACADÉMICA (5 - CONSERVADOS SIN ALTERACIÓN)
+# ==============================================================================
+
+nexo:Celeste a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Celeste"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/504230/> ;
+    nexo:desarrolladoPor nexo:ExtremelyOKGames,
+        nexo:MaddyMakesGames ;
+    nexo:descripcion "Juego de plataformas de precisión centrado en superar desafíos de movimiento."^^xsd:string ;
+    nexo:disponibleEn nexo:PCWindows ;
+    nexo:fechaLanzamiento "2018-01-25"^^xsd:date ;
+    nexo:idSteam "504230"^^xsd:string ;
+    nexo:identificador "Celeste"^^xsd:string ;
+    nexo:nombre "Celeste"^^xsd:string ;
+    nexo:perteneceAGenero nexo:PlataformasPrecision ;
+    nexo:publicadoPor nexo:MaddyMakesGames ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:HollowKnight a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Hollow Knight"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/367520/> ;
+    nexo:desarrolladoPor nexo:TeamCherry ;
+    nexo:descripcion "Aventura de exploración y combate con progresión por habilidades."^^xsd:string ;
+    nexo:disponibleEn nexo:PCWindows ;
+    nexo:fechaLanzamiento "2017-02-24"^^xsd:date ;
+    nexo:idSteam "367520"^^xsd:string ;
+    nexo:identificador "HollowKnight"^^xsd:string ;
+    nexo:nombre "Hollow Knight"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Metroidvania ;
+    nexo:publicadoPor nexo:TeamCherry ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:Portal2 a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Portal 2"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/620/> ;
+    nexo:desarrolladoPor nexo:Valve ;
+    nexo:descripcion "Resolución de rompecabezas con portales y un modo cooperativo."^^xsd:string ;
+    nexo:disponibleEn nexo:PCWindows ;
+    nexo:fechaLanzamiento "2011-04-18"^^xsd:date ;
+    nexo:idSteam "620"^^xsd:string ;
+    nexo:identificador "Portal2"^^xsd:string ;
+    nexo:nombre "Portal 2"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Rompecabezas ;
+    nexo:publicadoPor nexo:Valve ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+nexo:StardewValley a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Stardew Valley"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/413150/> ;
+    nexo:desarrolladoPor nexo:ConcernedApe ;
+    nexo:descripcion "Simulación de vida rural con cultivo, exploración y participación cooperativa."^^xsd:string ;
+    nexo:disponibleEn nexo:PCWindows ;
+    nexo:fechaLanzamiento "2016-02-26"^^xsd:date ;
+    nexo:idSteam "413150"^^xsd:string ;
+    nexo:identificador "StardewValley"^^xsd:string ;
+    nexo:nombre "Stardew Valley"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Rol,
+        nexo:SimulacionAgricola ;
+    nexo:publicadoPor nexo:ConcernedApe ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+nexo:Terraria a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Terraria"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/105600/> ;
+    nexo:desarrolladoPor nexo:ReLogic ;
+    nexo:descripcion "Aventura de exploración, construcción y combate en un mundo modificable."^^xsd:string ;
+    nexo:disponibleEn nexo:PCWindows ;
+    nexo:fechaLanzamiento "2011-05-16"^^xsd:date ;
+    nexo:idSteam "105600"^^xsd:string ;
+    nexo:identificador "Terraria"^^xsd:string ;
+    nexo:nombre "Terraria"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Sandbox ;
+    nexo:publicadoPor nexo:ReLogic ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+# ==============================================================================
+# VIDEOJUEGOS NUEVOS VERIFICADOS (10)
+# ==============================================================================
+
+nexo:OriAndTheWillOfTheWisps a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Ori and the Will of the Wisps"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/1057090/> ;
+    nexo:desarrolladoPor nexo:MoonStudios ;
+    nexo:descripcion "Aventura de plataformas y exploración con combate ágil y progresión por habilidades."^^xsd:string ;
+    nexo:disponibleEn nexo:NintendoSwitch,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2020-03-11"^^xsd:date ;
+    nexo:idSteam "1057090"^^xsd:string ;
+    nexo:identificador "OriAndTheWillOfTheWisps"^^xsd:string ;
+    nexo:nombre "Ori and the Will of the Wisps"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Metroidvania,
+        nexo:Plataformas ;
+    nexo:publicadoPor nexo:XboxGameStudios ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:DeadCells a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Dead Cells"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/588650/> ;
+    nexo:desarrolladoPor nexo:MotionTwin ;
+    nexo:descripcion "Juego de acción y plataformas de estilo roguelike con exploración interconectada y combate dinámico."^^xsd:string ;
+    nexo:disponibleEn nexo:NintendoSwitch,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2018-08-06"^^xsd:date ;
+    nexo:idSteam "588650"^^xsd:string ;
+    nexo:identificador "DeadCells"^^xsd:string ;
+    nexo:nombre "Dead Cells"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Accion,
+        nexo:Metroidvania,
+        nexo:Plataformas,
+        nexo:Roguelike ;
+    nexo:publicadoPor nexo:MotionTwin ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:Hades a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Hades"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/1145360/> ;
+    nexo:desarrolladoPor nexo:SupergiantGames ;
+    nexo:descripcion "Juego de acción y rol de tipo roguelike en el que intentas escapar del inframundo griego."^^xsd:string ;
+    nexo:disponibleEn nexo:NintendoSwitch,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2020-09-17"^^xsd:date ;
+    nexo:idSteam "1145360"^^xsd:string ;
+    nexo:identificador "Hades"^^xsd:string ;
+    nexo:nombre "Hades"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Accion,
+        nexo:Roguelike,
+        nexo:Rol ;
+    nexo:publicadoPor nexo:SupergiantGames ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:Cuphead a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Cuphead"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/268910/> ;
+    nexo:desarrolladoPor nexo:StudioMDHR ;
+    nexo:descripcion "Juego de acción y plataformas centrado en combates contra jefes con estética de animación clásica."^^xsd:string ;
+    nexo:disponibleEn nexo:NintendoSwitch,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2017-09-29"^^xsd:date ;
+    nexo:idSteam "268910"^^xsd:string ;
+    nexo:identificador "Cuphead"^^xsd:string ;
+    nexo:nombre "Cuphead"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Accion,
+        nexo:Plataformas ;
+    nexo:publicadoPor nexo:StudioMDHR ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+nexo:ItTakesTwo a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "It Takes Two"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/1426210/> ;
+    nexo:desarrolladoPor nexo:HazelightStudios ;
+    nexo:descripcion "Aventura cooperativa de plataformas y rompecabezas diseñada exclusivamente para dos jugadores."^^xsd:string ;
+    nexo:disponibleEn nexo:NintendoSwitch,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2021-03-26"^^xsd:date ;
+    nexo:idSteam "1426210"^^xsd:string ;
+    nexo:identificador "ItTakesTwo"^^xsd:string ;
+    nexo:nombre "It Takes Two"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Plataformas,
+        nexo:Rompecabezas ;
+    nexo:publicadoPor nexo:ElectronicArts ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador .
+
+nexo:Left4Dead2 a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Left 4 Dead 2"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/550/> ;
+    nexo:desarrolladoPor nexo:Valve ;
+    nexo:descripcion "Juego de disparos cooperativo en primera persona ambientado en un apocalipsis zombi."^^xsd:string ;
+    nexo:disponibleEn nexo:PCWindows ;
+    nexo:fechaLanzamiento "2009-11-17"^^xsd:date ;
+    nexo:idSteam "550"^^xsd:string ;
+    nexo:identificador "Left4Dead2"^^xsd:string ;
+    nexo:nombre "Left 4 Dead 2"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Accion,
+        nexo:Disparos ;
+    nexo:publicadoPor nexo:Valve ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+nexo:HalfLife2 a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Half-Life 2"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/220/> ;
+    nexo:desarrolladoPor nexo:Valve ;
+    nexo:descripcion "Juego de disparos en primera persona con narrativa de ciencia ficción, acción y rompecabezas físicos."^^xsd:string ;
+    nexo:disponibleEn nexo:PCWindows ;
+    nexo:fechaLanzamiento "2004-11-16"^^xsd:date ;
+    nexo:idSteam "220"^^xsd:string ;
+    nexo:identificador "HalfLife2"^^xsd:string ;
+    nexo:nombre "Half-Life 2"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Accion,
+        nexo:Aventura,
+        nexo:Disparos,
+        nexo:Rompecabezas ;
+    nexo:publicadoPor nexo:Valve ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:DontStarveTogether a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Don't Starve Together"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/322330/> ;
+    nexo:desarrolladoPor nexo:KleiEntertainment ;
+    nexo:descripcion "Juego de supervivencia en un mundo abierto hostil con recolección, construcción y juego cooperativo."^^xsd:string ;
+    nexo:disponibleEn nexo:NintendoSwitch,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2016-04-21"^^xsd:date ;
+    nexo:idSteam "322330"^^xsd:string ;
+    nexo:identificador "DontStarveTogether"^^xsd:string ;
+    nexo:nombre "Don't Starve Together"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Sandbox,
+        nexo:Simulacion,
+        nexo:Supervivencia ;
+    nexo:publicadoPor nexo:KleiEntertainment ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+nexo:SlimeRancher a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Slime Rancher"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/433340/> ;
+    nexo:desarrolladoPor nexo:MonomiPark ;
+    nexo:descripcion "Simulación y aventura en primera persona centrada en explorar un planeta alienígena y criar slimes."^^xsd:string ;
+    nexo:disponibleEn nexo:NintendoSwitch,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2017-08-01"^^xsd:date ;
+    nexo:idSteam "433340"^^xsd:string ;
+    nexo:identificador "SlimeRancher"^^xsd:string ;
+    nexo:nombre "Slime Rancher"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Sandbox,
+        nexo:Simulacion ;
+    nexo:publicadoPor nexo:MonomiPark ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:Undertale a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Undertale"@es ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/391540/> ;
+    nexo:desarrolladoPor nexo:TobyFox ;
+    nexo:descripcion "Juego de rol y aventura donde las decisiones del jugador determinan el desarrollo de la historia."^^xsd:string ;
+    nexo:disponibleEn nexo:NintendoSwitch,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2015-09-15"^^xsd:date ;
+    nexo:idSteam "391540"^^xsd:string ;
+    nexo:identificador "Undertale"^^xsd:string ;
+    nexo:nombre "Undertale"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Rol ;
+    nexo:publicadoPor nexo:TobyFox ;
+    nexo:tieneModo nexo:UnJugador .
