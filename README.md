@@ -1,6 +1,6 @@
 # NexoPlay - avance semántico
 
-Primera representación semántica del recomendador de videojuegos propuesto en la semana 13. Esta entrega contiene una ontología, datos RDF, pruebas con Python y una alineación con un catálogo controlado de prueba. No implementa la aplicación web ni el modelo de lenguaje.
+Primera representación semántica del recomendador de videojuegos propuesto en la semana 13. Esta entrega contiene una ontología, datos RDF, pruebas con Python y una alineación con un catálogo controlado de prueba. Se añade una importación independiente de Steam, IGDB, RAWG y Wikidata que enriquece el catálogo en RDF. No implementa todavía la aplicación web ni el modelo de lenguaje.
 
 La revisión manual en Protégé fue realizada por el equipo. Se incorporan cuatro capturas suministradas por el usuario: clases, propiedades de objeto, propiedades de datos e individuos. La exportación guardada desde Protégé se conserva como `ontologia/nexoplay.rdf` y se utiliza también como entregable `ontologia/nexoplay.owl`, con su Turtle sincronizado. El informe contiene estas evidencias y las capturas del reporte de ejecución de Python.
 
@@ -13,7 +13,9 @@ La revisión manual en Protégé fue realizada por el equipo. Se incorporan cuat
 
 ## Responsabilidades del equipo
 
-El [documento editable de responsabilidades](docs/Responsabilidades_NexoPlay.docx) asigna a Joel los datos y la ontología, a Rodrigo Infanzon la interfaz, a Rodrigo Tineo el backend y las consultas SPARQL, y a Daniel el modelo de lenguaje, la integración y la validación. Incluye las tareas, los entregables y los criterios de aceptación de cada integrante.
+El [documento editable de responsabilidades](docs/Responsabilidades_NexoPlay.docx) asigna a Joel los datos y la ontología, a Rodrigo Infanzon Fuseki, el backend y las consultas SPARQL, a Rodrigo Aldair Tineo la interfaz, y a Daniel el modelo de lenguaje, la integración y la validación. Incluye las tareas, los entregables y los criterios de aceptación de cada integrante.
+
+Rodrigo Infanzon puede iniciar el backend con los cinco juegos de `resultados/apis/catalogo_integrado.ttl`. Las correcciones de fechas pendientes en el PR de Joel no cambian las clases, propiedades o URI utilizadas por las consultas: requieren recargar el catálogo y repetir las comprobaciones de fechas, pero no impiden configurar Fuseki, acordar el contrato de la API o implementar búsquedas, fichas y recomendaciones. La aceptación del catálogo completo requiere integrar y comprobar los 15 juegos. Rodrigo Aldair puede desarrollar la interfaz con respuestas JSON de ejemplo mientras acuerda el contrato con Infanzon.
 
 También está disponible como [documento de Google Docs](https://docs.google.com/document/d/1KaBzSb6A1nNxqOozFuMIm4gI_zDNrhPkkb4w3BYUP00/edit).
 
@@ -78,6 +80,107 @@ Para regenerar el PDF usando las capturas y los resultados ya existentes:
 python -m pip install -r requirements-docs.txt
 python scripts/crear_informe.py
 ```
+
+## Configuración de APIs para el equipo
+
+Para obtener tus propias credenciales, instalar el entorno y ejecutar las pruebas, sigue la [guía de pruebas locales](docs/Guia_Pruebas_Locales.md).
+
+La plantilla [.env.example](.env.example) define las variables para la integración de Steam, IGDB, RAWG y Wikidata. Cada integrante debe crear su archivo local desde la raíz del repositorio, si todavía no existe; no sobrescribir un `.env` que ya tenga claves:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Completar `.env` con las credenciales correspondientes:
+
+| Variable | Uso |
+|---|---|
+| `STEAM_API_KEY` | Clave de Steam Web API. |
+| `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET` | Credenciales de una aplicación confidencial registrada en Twitch para consultar IGDB. El backend obtendrá y renovará el token mediante `client_credentials`; no se pega un token temporal en esta plantilla. |
+| `RAWG_ENABLED`, `RAWG_API_KEY` | Complemento opcional, desactivado en la plantilla. Cambiar a `true` y completar su clave para consultarlo. |
+| `WIKIDATA_ENABLED` | Habilita Wikidata, inicialmente `true`. |
+| `WIKIDATA_SPARQL_ENDPOINT` | Dirección configurable del servicio SPARQL público de Wikidata. |
+| `WIKIDATA_USER_AGENT` | Identificación del proyecto que el cliente HTTP enviará a Wikidata. |
+
+Wikidata no necesita una clave para consultas públicas de lectura. FreeToGame queda fuera de la configuración.
+
+El archivo `.env` y sus variantes locales están excluidos de Git; únicamente se comparte `.env.example`, sin credenciales. Las claves se utilizan desde el backend y no se incluyen en el código de la interfaz. Si se emplean credenciales comunes del proyecto, se entregan a los integrantes por un canal privado.
+
+`src/configuracion.py` carga `.env` con `python-dotenv`. Las variables del entorno del proceso tienen prioridad; las banderas admiten exactamente `true` o `false`. Se requieren las credenciales de Steam e IGDB y, sólo si RAWG está activo, su clave. La prueba académica `src/prueba_rdflib.py` sigue funcionando sin claves y sin conexión a Internet.
+
+Documentación: [Steam](https://steamcommunity.com/dev), [IGDB](https://api-docs.igdb.com/), [RAWG](https://rawg.io/apidocs) y [Wikidata](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service).
+
+## Importar información externa y generar RDF
+
+La implementación está en [src/clientes_apis.py](src/clientes_apis.py), [src/configuracion.py](src/configuracion.py) y [src/integrar_catalogo.py](src/integrar_catalogo.py). Parte de los juegos ya curados en `datos/nexoplay.ttl`, identificados por `idSteam`; no descarga indiscriminadamente todo el catálogo ni inventa nuevos juegos a partir de nombres.
+
+```mermaid
+flowchart LR
+    A[Catálogo curado con Steam App ID] --> B[Steam: verificar ficha]
+    A --> C[IGDB: external_games por App ID]
+    A --> D[RAWG: comprobar URL de Steam]
+    A --> E[Wikidata: consultar P1733]
+    B --> F[Normalización y procedencia]
+    C --> F
+    D --> F
+    E --> F
+    F --> G[Turtle enriquecido y enlaces]
+    G --> H[Validación RDFLib y consulta SPARQL]
+```
+
+Con las dependencias instaladas y el `.env` completo:
+
+```bash
+# Primera ejecución: consulta servicios y guarda respuestas locales.
+python src/integrar_catalogo.py
+
+# Renovar las respuestas almacenadas.
+python src/integrar_catalogo.py --refrescar
+
+# Repetir usando exclusivamente la caché existente, sin conexión ni claves.
+python src/integrar_catalogo.py --sin-red
+
+# Probar sólo un juego.
+python src/integrar_catalogo.py --limite 1
+```
+
+También admite `--entrada ruta/catalogo.ttl`, `--salida ruta/resultados` y `--cache ruta/cache`. Los cinco juegos iniciales se conservan en la entrada; `--limite` limita cuáles se enriquecen, no elimina los demás del grafo. Para probar el catálogo ampliado de Joel una vez disponible, usar `--entrada datos/catalogo_app.ttl`; esta implementación no fusiona automáticamente su PR.
+
+| Salida en `resultados/apis/` | Contenido |
+|---|---|
+| `catalogo_integrado.ttl` | Grafo original completo más plataformas, géneros, modos, empresas e identificadores RAWG verificados. |
+| `enlaces_externos.ttl` | Enlaces documentales y candidatos Wikidata mediante `rdfs:seeAlso`, con su procedencia. |
+| `reporte_importacion.json` | Identificadores externos, fuentes, datos sin mapeo, errores pendientes y resultados de la consulta SPARQL. No contiene claves ni tokens. |
+
+Las respuestas JSON se almacenan en `.cache/apis/`, excluida de Git. No se guardan tokens ni URLs autenticadas; cada respuesta incluye la fecha de consulta. La caché no caduca automáticamente: usar `--refrescar` para actualizarla. `--sin-red` requiere que la caché cubra los juegos y las fuentes habilitadas; si falta algo se informa como pendiente. El token de Twitch permanece en memoria y se obtiene de nuevo cuando expira. Las solicitudes tienen un tiempo máximo de espera, una pausa entre llamadas y hasta dos reintentos para HTTP 429 o errores del servidor.
+
+### Función y límites de cada fuente
+
+- **Steam:** verifica el acceso a Steam Web API con `IStoreService/GetAppList`. Para comprobar cada ficha por App ID, tipo `game` y nombre usa adicionalmente Steam Store `appdetails`. Este último es un endpoint público de la tienda, sin contrato documentado de Steamworks; su fallo deja esa fuente pendiente. Las fechas observadas se registran con región US e idioma inglés y no sustituyen `fechaLanzamiento`, que conserva la fecha curada.
+- **IGDB:** identifica dinámicamente la fuente Steam en `external_game_sources` y consulta `external_games` por el App ID. Sólo acepta un juego asociado y un nombre concordante; no utiliza el primer resultado de una búsqueda. Importa empresas según su papel, modos y plataformas conocidas. Los valores sin mapeo se conservan en el reporte para revisión, sin forzar clasificaciones.
+- **RAWG:** busca candidatos y comprueba que su enlace de tienda apunta exactamente a `store.steampowered.com/app/<idSteam>/`. Revisa hasta cinco candidatos y hasta tres páginas de enlaces por candidato. Si no hay una coincidencia única verificable dentro de esos límites, queda pendiente. Importa `idRAWG`, géneros compatibles y la URL pública de atribución; no importa imágenes. El plan gratuito exige enlazar RAWG en las páginas que utilicen sus datos.
+- **Wikidata:** realiza una consulta SPARQL pública sobre [P1733, Steam application ID](https://www.wikidata.org/wiki/Property:P1733). Un resultado único es un candidato a revisar, no una identidad confirmada. Las entidades pueden tener diferencias de edición o granularidad. El endpoint es configurable; Wikidata está migrando su servicio durante 2026–2027, por lo que debe revisarse su [documentación vigente](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service).
+
+### Criterios semánticos
+
+La importación no modifica `ontologia/nexoplay.owl`, `ontologia/nexoplay.rdf`, `datos/nexoplay.ttl` ni las correspondencias académicas de prueba. Mantiene las seis clases y las propiedades existentes. En el grafo enriquecido, cada afirmación añadida sobre un juego tiene una representación `rdf:Statement` con `dcterms:source` y fecha de incorporación. Esta fecha no sustituye la fecha de consulta guardada en la caché.
+
+Las correspondencias de valores se definen explícitamente en `integrar_catalogo.py`. Por ejemplo, `Platform` y `Platformer` se normalizan a `nexo:Plataformas`; `Single player` a `nexo:UnJugador`. No se convierte `Simulator` en `SimulacionAgricola` ni se importa `Indie` como si fuera un género ya acordado. No se agregan jerarquías de subgéneros sin curación. Los valores originales del equipo se conservan y las adiciones llevan fuente, por lo que el enriquecimiento puede ampliar los resultados de las consultas.
+
+Los enlaces nuevos emplean `rdfs:seeAlso`. No se declara `owl:sameAs` entre un videojuego y la página web que lo describe, ni se declaran equivalencias OWL sólo por nombres parecidos. Las equivalencias y enlaces `sameAs` de `datos/correspondencias.ttl` mantienen su justificación original y su prueba independiente.
+
+### Pruebas y uso en Fuseki
+
+```bash
+python -m unittest discover -s tests -v
+python src/prueba_rdflib.py
+```
+
+Las pruebas nuevas no realizan llamadas de red ni utilizan credenciales reales. Cubren las coincidencias ambiguas, el cotejo de App ID, la paginación de enlaces RAWG, las fuentes desactivadas, los errores HTTP sin filtración de secretos, los reintentos, la caché sin red y la conservación y consulta del grafo RDF. La importación real genera su propio reporte, separado del informe académico original.
+
+`CORRECTO` significa que las consultas habilitadas se completaron y el grafo pasó las verificaciones; los candidatos Wikidata todavía requieren revisión de identidad. `PARCIAL` conserva la información válida y enumera las fuentes pendientes; termina con código 1. Los errores de configuración o archivos terminan con código 2. La ejecución correcta termina con código 0.
+
+Para consultar el resultado en Fuseki, cargar `resultados/apis/catalogo_integrado.ttl` en un dataset de prueba y ejecutar la consulta del reporte o la constante `CONSULTA` del importador. Ese Turtle ya incluye el esquema y los enlaces; no requiere imports remotos. La importación no inicia Fuseki ni escribe automáticamente en un servidor, y no constituye todavía una interfaz web.
 
 ## Modelo e individuos
 

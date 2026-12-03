@@ -1,0 +1,307 @@
+{
+  "estado": "CORRECTO",
+  "generado_utc": "2026-12-03T20:12:06.547118+00:00",
+  "modo": "red_y_cache",
+  "nota_cache": "Las respuestas conservan su fecha de consulta en .cache/apis; usar --refrescar para actualizarlas.",
+  "juegos_procesados": 5,
+  "triples_base": 287,
+  "triples_integrados": 1033,
+  "fuentes_pendientes": 0,
+  "juegos": [
+    {
+      "recurso": "https://example.org/nexoplay#Celeste",
+      "nombre": "Celeste",
+      "steam_id": "504230",
+      "fuentes": {
+        "steam": {
+          "estado": "correcto",
+          "url": "https://store.steampowered.com/app/504230/",
+          "fecha_store_observada": "Jan 25, 2018",
+          "region_store": "US",
+          "idioma_store": "english"
+        },
+        "igdb": {
+          "estado": "correcto",
+          "id": 26226,
+          "url": "https://www.igdb.com/games/celeste",
+          "valores_sin_mapeo": [
+            {
+              "campo": "genres",
+              "valor": "Indie"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Google Stadia"
+            }
+          ]
+        },
+        "rawg": {
+          "estado": "correcto",
+          "id": 22121,
+          "url": "https://rawg.io/games/celeste"
+        },
+        "wikidata": {
+          "estado": "candidato",
+          "uri": "http://www.wikidata.org/entity/Q28451532",
+          "nombre": "Celeste"
+        }
+      }
+    },
+    {
+      "recurso": "https://example.org/nexoplay#HollowKnight",
+      "nombre": "Hollow Knight",
+      "steam_id": "367520",
+      "fuentes": {
+        "steam": {
+          "estado": "correcto",
+          "url": "https://store.steampowered.com/app/367520/",
+          "fecha_store_observada": "Feb 24, 2017",
+          "region_store": "US",
+          "idioma_store": "english"
+        },
+        "igdb": {
+          "estado": "correcto",
+          "id": 14593,
+          "url": "https://www.igdb.com/games/hollow-knight",
+          "valores_sin_mapeo": [
+            {
+              "campo": "genres",
+              "valor": "Indie"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Nintendo Switch 2"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Wii U"
+            }
+          ]
+        },
+        "rawg": {
+          "estado": "correcto",
+          "id": 9767,
+          "url": "https://rawg.io/games/hollow-knight"
+        },
+        "wikidata": {
+          "estado": "candidato",
+          "uri": "http://www.wikidata.org/entity/Q29300592",
+          "nombre": ""
+        }
+      }
+    },
+    {
+      "recurso": "https://example.org/nexoplay#Portal2",
+      "nombre": "Portal 2",
+      "steam_id": "620",
+      "fuentes": {
+        "steam": {
+          "estado": "correcto",
+          "url": "https://store.steampowered.com/app/620/",
+          "fecha_store_observada": "Apr 18, 2011",
+          "region_store": "US",
+          "idioma_store": "english"
+        },
+        "igdb": {
+          "estado": "correcto",
+          "id": 72,
+          "url": "https://www.igdb.com/games/portal-2",
+          "valores_sin_mapeo": [
+            {
+              "campo": "game_modes",
+              "valor": "Split screen"
+            },
+            {
+              "campo": "platforms",
+              "valor": "PlayStation 3"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Xbox 360"
+            }
+          ]
+        },
+        "rawg": {
+          "estado": "correcto",
+          "id": 4200,
+          "url": "https://rawg.io/games/portal-2"
+        },
+        "wikidata": {
+          "estado": "candidato",
+          "uri": "http://www.wikidata.org/entity/Q279446",
+          "nombre": ""
+        }
+      }
+    },
+    {
+      "recurso": "https://example.org/nexoplay#StardewValley",
+      "nombre": "Stardew Valley",
+      "steam_id": "413150",
+      "fuentes": {
+        "steam": {
+          "estado": "correcto",
+          "url": "https://store.steampowered.com/app/413150/",
+          "fecha_store_observada": "Feb 26, 2016",
+          "region_store": "US",
+          "idioma_store": "english"
+        },
+        "igdb": {
+          "estado": "correcto",
+          "id": 17000,
+          "url": "https://www.igdb.com/games/stardew-valley",
+          "valores_sin_mapeo": [
+            {
+              "campo": "genres",
+              "valor": "Simulator"
+            },
+            {
+              "campo": "genres",
+              "valor": "Strategy"
+            },
+            {
+              "campo": "genres",
+              "valor": "Indie"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Nintendo Switch 2"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Android"
+            },
+            {
+              "campo": "platforms",
+              "valor": "iOS"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Wii U"
+            },
+            {
+              "campo": "platforms",
+              "valor": "PlayStation Vita"
+            }
+          ]
+        },
+        "rawg": {
+          "estado": "correcto",
+          "id": 654,
+          "url": "https://rawg.io/games/stardew-valley"
+        },
+        "wikidata": {
+          "estado": "candidato",
+          "uri": "http://www.wikidata.org/entity/Q23013817",
+          "nombre": "Stardew Valley"
+        }
+      }
+    },
+    {
+      "recurso": "https://example.org/nexoplay#Terraria",
+      "nombre": "Terraria",
+      "steam_id": "105600",
+      "fuentes": {
+        "steam": {
+          "estado": "correcto",
+          "url": "https://store.steampowered.com/app/105600/",
+          "fecha_store_observada": "May 16, 2011",
+          "region_store": "US",
+          "idioma_store": "english"
+        },
+        "igdb": {
+          "estado": "correcto",
+          "id": 1879,
+          "url": "https://www.igdb.com/games/terraria",
+          "valores_sin_mapeo": [
+            {
+              "campo": "genres",
+              "valor": "Simulator"
+            },
+            {
+              "campo": "genres",
+              "valor": "Strategy"
+            },
+            {
+              "campo": "genres",
+              "valor": "Indie"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Google Stadia"
+            },
+            {
+              "campo": "platforms",
+              "valor": "PlayStation 3"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Nintendo 3DS"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Windows Phone"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Android"
+            },
+            {
+              "campo": "platforms",
+              "valor": "iOS"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Wii U"
+            },
+            {
+              "campo": "platforms",
+              "valor": "PlayStation Vita"
+            },
+            {
+              "campo": "platforms",
+              "valor": "Xbox 360"
+            }
+          ]
+        },
+        "rawg": {
+          "estado": "correcto",
+          "id": 422,
+          "url": "https://rawg.io/games/terraria"
+        },
+        "wikidata": {
+          "estado": "candidato",
+          "uri": "http://www.wikidata.org/entity/Q332697",
+          "nombre": "Terraria"
+        }
+      }
+    }
+  ],
+  "consulta_sparql": [
+    {
+      "nombre": "Celeste",
+      "steam": "504230",
+      "rawg": "22121"
+    },
+    {
+      "nombre": "Hollow Knight",
+      "steam": "367520",
+      "rawg": "9767"
+    },
+    {
+      "nombre": "Portal 2",
+      "steam": "620",
+      "rawg": "4200"
+    },
+    {
+      "nombre": "Stardew Valley",
+      "steam": "413150",
+      "rawg": "654"
+    },
+    {
+      "nombre": "Terraria",
+      "steam": "105600",
+      "rawg": "422"
+    }
+  ],
+  "identidad": "Sólo rdfs:seeAlso. No se declaran equivalencias ni owl:sameAs automáticamente."
+}

@@ -1,0 +1,1202 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix nexo: <https://example.org/nexoplay#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:source a owl:AnnotationProperty .
+
+nexo:Ontologia a owl:Ontology ;
+    rdfs:label "NexoPlay - ontología inicial"@es ;
+    dcterms:created "2026-11-29"^^xsd:date ;
+    rdfs:comment "Continuidad de la propuesta de la semana 13. Catálogo académico parcial; no constituye una aplicación completa."@es ;
+    owl:versionInfo "1.0 - avance semántico"^^xsd:string .
+
+nexo:afirmacion-03f0469a1f41d687af63c1832d00c67d6644ae89fbaf24ff15ee6388144f2cba a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/413150/> ;
+    rdf:object <https://store.steampowered.com/app/413150/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-09b05a0338db80aa174ed848af5cc815f51ae66dccd1015c3042b9079f14a4bc a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:Aventura ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-0a084dab1f39e30dd9f62027c21d223eff5f5a03cbcd2e06aae34b837a28f6cd a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:PCWindows ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-0e272c28512247d5da7d96d7d2f95f78159f0a7748e0cbb4d539c1a1952905a6 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object <https://www.igdb.com/games/terraria> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-10a4f622d5ab1e830526a1728f99d77679f80a6d2febe9c582d0374d35490a66 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/portal-2> ;
+    rdf:object nexo:Rompecabezas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-11c47605af8d211b551d7bf1973bc7519e54f5ae797cc09f7624933598a580c2 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:ConcernedApe ;
+    rdf:predicate nexo:desarrolladoPor ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-14c96f458176ef9e4d57f49aed49d0b9fa6bef14a9eb7ef22cdd32dfe2cde0ef a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:ReLogic ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-197ee731a08de7b02053330042fe20c3fdd4a01d43da99f1eeb5dee3e0c996d7 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/hollow-knight> ;
+    rdf:object 9767 ;
+    rdf:predicate nexo:idRAWG ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-1c913cbdd9e79677736e04c7be812a4f8de3961d6b5c2b6daa172dc3e338dca6 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/celeste> ;
+    rdf:object <https://rawg.io/games/celeste> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-1f5550ae642a71840fe0d5712c2816cac34f69ab92b69e696ec1df2e1bb56468 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:EmpresaIGDB5542 ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-25c21b286f14410647f3c2f999333f544ce74ec3ff2803ebe2b18802c4cefed6 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:Mac ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-263b3250ac567a0501efbce497a68790ae51dc965959fc6b5625ca96fb12dd58 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:Cooperativo ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-2675972f21fdef81586c666183c0ebb7807f69d6a5e4888bebd97af5ef99cb08 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q28451532> ;
+    rdf:object <http://www.wikidata.org/entity/Q28451532> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-29a5e8e967af22d5ee8ea12cfe881aff23a16152d9cc8e8762f5d9bbd77e2d55 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:PCLinux ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-2a350b4376a6102f594c6e8f89787eb40d6ee711e133078b7a5eb8f3e0d2f566 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/portal-2> ;
+    rdf:object <https://rawg.io/games/portal-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-2de2d1fc52e96a477fb0a2ab82224acd8c9fe71b13b6a2724b0c4241d7ec5beb a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/hollow-knight> ;
+    rdf:object <https://rawg.io/games/hollow-knight> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-2e5e855dd420a7802e65b8f643865e1d082bd5af2fcc572ae4faaf4e25491c96 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:NintendoSwitch ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-2ec8f61fd33b1625712d96ba728be87cefad2580e69cbb2c3429faaf180bbcee a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:Mac ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-2fe87fd0843f6948dea787cbb39d3431413f02766cea5d7359067fe0a1f252eb a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/celeste> ;
+    rdf:object 22121 ;
+    rdf:predicate nexo:idRAWG ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-315c39beacbbb5c50006f11de75195ec620ea611c7036274dba29eb81f1d688f a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/terraria> ;
+    rdf:object <https://rawg.io/games/terraria> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-3bb4ae990e67e8e40ee4c316d2a32bd3136126425a57d993f4a56be37d1863d7 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:Rol ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-3c73dbf6d3f85de615eb4e507f5a16ed0cd3d61411f88d91a1e5c3f0c42536e1 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q23013817> ;
+    rdf:object <http://www.wikidata.org/entity/Q23013817> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-3ccc30fec3c860c186b527c06cc9a6aa027bd5e7ec877d65086bec0632a08d12 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:Aventura ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-3f32dc59fb9534bbcc2b9cb59b4be7c87249435a37645d28603569122c430124 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/stardew-valley> ;
+    rdf:object nexo:Rol ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-42c2e599cdd455316b4ce577fb2299cdbfcf15694d894c1b03292bf85b54834d a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:Rol ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-42ff6b08006077355b2a48674081d4dba60a4f949d85a189d85a4ef00d3d5af8 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:PCWindows ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-4666c539b72af3f9eaef78393bd4e61cbac2deadd8683069b0f6582e733391c1 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:Plataformas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-4750f9430326b9856e0bbb19ef24b24a55c2b2b5b4b771569b0166b0b0d38630 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/hollow-knight> ;
+    rdf:object nexo:Plataformas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-4d2c0d2d9cfd687b8d6f324035d894d54c89e2545a18cb9c3aab36cf7e571c3e a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/terraria> ;
+    rdf:object nexo:Accion ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-4fa8cd212a74a1e22f7e7e3625ffb63ee5e15eb293adca1d4afb3b359df8c049 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/celeste> ;
+    rdf:object nexo:Plataformas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-51de160a1476e77ddb2e34ba40bb4bf2fac39b62e12f5957e7697cc474ce384c a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:PlayStation4 ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-52579535ca58247cd2034a8bb1f646ce7b0769961d197f2bdf325873be260243 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q29300592> ;
+    rdf:object <http://www.wikidata.org/entity/Q29300592> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-5632233679d74d32098da9931e747ecc699338d0165b9a9a9db45b83fd0ccbb5 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:Valve ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-5702f69a396c1502b8351950dacbd89eeffb15617ce7e53f3232281482e7ad14 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:PlayStation4 ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-5d9cf237d48898b34b0fdbb792ce61221df4078fa79c3cf019463ad4faa47003 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/620/> ;
+    rdf:object <https://store.steampowered.com/app/620/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-653cd9fcc63da88ce3a4e2331adaa0af04ac394b597e79974d7cf0c747060641 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:Plataformas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-66ea2a61e7bc10d24bbd6b2b842c242fe42d2d4b7e4ffe50dfaef55fed2e9e68 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object <https://www.igdb.com/games/stardew-valley> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-67412d185e60aedbf7876f22ca2cae1939f687eb9f8a3b41b1225032566fe2f2 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:Cooperativo ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-6b148a7948cd6a430c24bf2971e8642f441176713ff3d094caa933c1653ea180 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:Multijugador ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-6e00b7bdd29d54ee6b1bb7ca8e549b12ccadaf81ca79eb72e9743ec57a5af645 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:EmpresaIGDB1 ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-701a4aea0747344987cef4ce2c952b1bb015991e4da326f67b0527666a7b52a4 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/stardew-valley> ;
+    rdf:object <https://rawg.io/games/stardew-valley> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-71662f7a596f3090c84657c84f5262c7f65036ae8b6d8e711b255de0a9c7c342 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:PCWindows ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-72f76f209ea828bf17c3921e741c4e9f2a566baf5c13bc720db59da33becc48d a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:NintendoSwitch ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-73a30bf11d12637cf03dd2f8f273211f5f6aaaddaa5677fc2216b974d0b5b1ce a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/portal-2> ;
+    rdf:object 4200 ;
+    rdf:predicate nexo:idRAWG ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-752d6970b0bad8c458a5ba7a91db968c9a70dd45a2216f5e6af58893885cca47 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:EmpresaIGDB3010 ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-75687fdcb0061bf64dd7f601027af0f5f477abd164fa4ed8b31dc2e94a44928b a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:PlayStation5 ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-7df2fef323b38d536257bd6abd8aa94c63d50612de2a558243b36aa44d88b55c a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:PCLinux ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-7e2d9915f615ff4052aa4345618fbd0eb23051b37cf0e0daaa8538b6e3245034 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:NintendoSwitch ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-820fb9eb8e0fe88b7e28ee2d8535b636532343fdca336652a1f22ec4436a51af a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:Cooperativo ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-82aa6a1630cf3d650da8f9cf2156f4e350f2c35647294fcff1fcf1603c3f11ac a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:EmpresaIGDB445 ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-85b01208de61fd49db4b3c108297da65682a40091e0401635b76176d53b233f8 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object <https://www.igdb.com/games/portal-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-8b35cebe7054ce9c8f8413f6a8e5e66c058b167dd93459ad905928503bb72ce4 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q332697> ;
+    rdf:object <http://www.wikidata.org/entity/Q332697> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-8b9b49e748fa12e3b20e70debea2abb12fd11c0390188a8d074b4c5c76b56455 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:EmpresaIGDB445 ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-8c69bde6bcbfc2d64d69698f02c72a825facb3b2eaac241247d8412e12fa4048 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:Multijugador ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-8faf23af3012144fe3c35584f4f90092a4650ae220fdf6cb7f6932f06fce6580 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:UnJugador ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-9040dc78a5a0e92c2e56ff682cf953a1656e04dee70f99f04cbe8e218fe04fa7 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:Mac ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-975d8e2c3835fb9e2886bb4651f4f6b42cd33e915ac52f8787f69258295e8977 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:Aventura ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-97979518db3d3f6e331139f30457cbda3abba8d924becbdba87575c3201a48e9 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/terraria> ;
+    rdf:object nexo:Plataformas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-983d9aa415288f466ad9b19494f6c665fdff14c5c37e8f5093bf511f18954c28 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:XboxOne ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-987f8e75edf985fdc18c49d181bf75a72501c40c4922b86ba0a492a68255d523 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:Plataformas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-9e270ca49ff36685003f09bcfc5f53e302cf98181f19abf128d3d2c8d5b7e005 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:Multijugador ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-a03b3f24404d9a6d7779ddc668c5cec382cbf4a08308ecc19631023ef888309f a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q279446> ;
+    rdf:object <http://www.wikidata.org/entity/Q279446> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-a26dcc512633d7b05f7d4b2ee10f37e5897caa01d08acb01f970fb9997a83498 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/stardew-valley> ;
+    rdf:object 654 ;
+    rdf:predicate nexo:idRAWG ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-a770b1b1e31961d3f975b7c1a7511966a9ba0b77b84c71cca9c2a48c32302958 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:ReLogic ;
+    rdf:predicate nexo:desarrolladoPor ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-a9ef83c9898c7ed95e94859da16729540bdd822f59c7d86574869eb634243e19 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:PCLinux ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-ad272aa29bf724e8b10280e1ec4791bf914802d7a22c74f38b430de46d97879f a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:EmpresaIGDB1418 ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-b0c0498cdfb17ee48cee38325ad373b3f823ff744bc68c9d4a766c280576761d a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:TeamCherry ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-b48d975580f3dbd7c1e31f320a46cd292f9b55480805f78f1a4bb4801b08f464 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object <https://www.igdb.com/games/hollow-knight> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-b4c5723cafd68939ad8c4822ad0d10b3ff504fab1d59ace4b34022ae25d3f78f a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:XboxOne ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-b916ff128e91a3968cb14cb17a10fdb0c8fb07fd0c048c7158ad40a0714335a9 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:PCLinux ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-baf570daa1fbe376985d79c366b8e6707f2357e3fc41fcbfbab59b05509ae72d a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/504230/> ;
+    rdf:object <https://store.steampowered.com/app/504230/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-bb8b6f71a3566570e0804c41874051055cc7116353fb94b3edb0fa49cd901397 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:UnJugador ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-be86bfad9ebd1c5e3e0db28fded7e840202e5a2e6ac32eb70c5405262e54206b a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:UnJugador ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-c1e1da870ecb35950f21aa6c641db1206bdc037736f9f5173b3142db9e8f7075 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:Valve ;
+    rdf:predicate nexo:desarrolladoPor ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-c4088447941c214de5686c60b1e51a9ae659aaa84ea955611a29a09f3a0795b9 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object <https://www.igdb.com/games/celeste> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-c41a39a6d5ba8bb9edf32ba0e27242d0021c5c892046f9195899b7f5e5d42950 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:PlayStation4 ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-c4bd9983cdc2897d177eb366d9c93ac45b2cd0e1ae604b759418e2ad51e01315 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/terraria> ;
+    rdf:object 422 ;
+    rdf:predicate nexo:idRAWG ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-c6675876f75f27e32b19a3d534d604f97d4593d1974c3175f9ed88f38643b9e4 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:EmpresaIGDB33387 ;
+    rdf:predicate nexo:desarrolladoPor ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-ca33a15c9e91163a89ed73843c3f0a6a61d33e7edb11b5e6d20ce39df9d60b0e a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:PlayStation4 ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-cccc036b500667f17766b471e951307445a914bc701debec1f36e62de20df861 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/hollow-knight> ;
+    rdf:object nexo:Accion ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-d3fcd3feb571a18942d719384eaee8d9d730b4a8f585c220d5bd4362f8491bfe a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:NintendoSwitch ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-d4f9a2acfebef1245972cc8b1c9da0b29d8807f11547e9c69ddadfda60645e45 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:Aventura ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-d862f6c25adbc1ad0aaf9c90e6286a6626d7a3a5bc616f7a4ebf350f95006460 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:XboxOne ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-de43d08242c0a6bbb29381075d27bbe222cb790141749a0a3c980e639333b0ac a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:Aventura ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-de465401b53c5c24f68f399c954cc0a29203d15882bb8e2e66153166a441803b a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/367520/> ;
+    rdf:object <https://store.steampowered.com/app/367520/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-e37e244c4b42d39f61433be94dfeb504d8404e2e137fe58af36fa2199c23d65c a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/105600/> ;
+    rdf:object <https://store.steampowered.com/app/105600/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-e4a209f9c1fb5234eabf597b10aac30742f1ccaef7f0f82f019a822a25a561bd a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:UnJugador ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-e7a9fc541d11ed2b654da44b168f8ba9526da1bb0ecdba29a07324da596f84f5 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:UnJugador ;
+    rdf:predicate nexo:tieneModo ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-e81e4901d4707404313b7039a795e35eb89dc9f266785a3a30b8b4ff4ef1e6a7 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:PCWindows ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-e91d9e0cd52ef1d18f62963001a3af98ee2c660ad255c2dad27c3e00badea49d a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object nexo:Rompecabezas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-ece70aef0d0dbd57d3cdbd91fe0e4744fe8f89774f94e37a0884e3b3740e131a a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:TeamCherry ;
+    rdf:predicate nexo:desarrolladoPor ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-ef5c86068e18d4e60ea1d113ff64f70903218cbcc7d89aab582d9f9a8764a0ee a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:XboxOne ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-f01b5030a811041c5575346c0f804ce3788833d9e1feae477a44973bcfe4316b a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:PCWindows ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-f25e5df180144b6884b12bdc95d2325746db171ccce4aad18a63d15f40f68445 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object nexo:Mac ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-f3d15b6c9a49eaf4b4d188ba3caea1acad713197faf4a16c65191cb758721990 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object nexo:ConcernedApe ;
+    rdf:predicate nexo:publicadoPor ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-f48e3545230d853a68109354fb18f85fe9e10df90126766e242a671c8ad1910b a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:NintendoSwitch ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-f598801496d918103157b1e03d59c619cfe7e2bc77c62d783f1b0775fa253cd6 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:Plataformas ;
+    rdf:predicate nexo:perteneceAGenero ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-f96543457510fe42a35decd814a57b8eafcae6f545be382b48b48a741dc21a4b a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:PCLinux ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-feb2fe6a4f849caab579d7f66495f84af4785810647b37a1f07bf96dc30aa0ff a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object nexo:XboxSeries ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-fee2f4ca87f82120b25eb191467928dfebf9781c3ceade833873ed58192db1c2 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object nexo:Mac ;
+    rdf:predicate nexo:disponibleEn ;
+    rdf:subject nexo:Celeste .
+
+nexo:descripcion a owl:DatatypeProperty ;
+    rdfs:label "descripcion"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+nexo:familia a owl:DatatypeProperty ;
+    rdfs:label "familia"@es ;
+    rdfs:domain nexo:Plataforma ;
+    rdfs:range xsd:string .
+
+nexo:fechaLanzamiento a owl:DatatypeProperty ;
+    rdfs:label "fechaLanzamiento"@es ;
+    rdfs:comment "Fecha de lanzamiento indicada en la ficha de Steam consultada; no se presupone la misma fecha en todas las plataformas."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range xsd:date .
+
+nexo:idSteam a owl:DatatypeProperty ;
+    rdfs:label "idSteam"@es ;
+    rdfs:comment "Identificador textual Steam App ID del juego base; se contrasta manualmente, sin declarar una clave OWL global."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range xsd:string .
+
+nexo:identificador a owl:DatatypeProperty ;
+    rdfs:label "identificador"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+nexo:nombre a owl:DatatypeProperty ;
+    rdfs:label "nombre"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+nexo:sitioWeb a owl:DatatypeProperty ;
+    rdfs:label "sitioWeb"@es ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:anyURI .
+
+nexo:subgeneroDe a owl:ObjectProperty ;
+    rdfs:label "subgeneroDe"@es ;
+    rdfs:comment "Relaciona directamente una categoría específica con otra más general; las cadenas se recorren con SPARQL."@es ;
+    rdfs:domain nexo:Genero ;
+    rdfs:range nexo:Genero .
+
+xsd:date a rdfs:Datatype .
+
+nexo:ExtremelyOKGames a owl:NamedIndividual,
+        nexo:Desarrollador ;
+    rdfs:label "Extremely OK Games, Ltd."@es ;
+    nexo:identificador "ExtremelyOKGames"^^xsd:string ;
+    nexo:nombre "Extremely OK Games, Ltd."^^xsd:string .
+
+nexo:Metroidvania a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Metroidvania"@es ;
+    nexo:identificador "Metroidvania"^^xsd:string ;
+    nexo:nombre "Metroidvania"^^xsd:string ;
+    nexo:subgeneroDe nexo:Plataformas .
+
+nexo:PlataformasPrecision a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Plataformas de precisión"@es ;
+    nexo:identificador "PlataformasPrecision"^^xsd:string ;
+    nexo:nombre "Plataformas de precisión"^^xsd:string ;
+    nexo:subgeneroDe nexo:Plataformas .
+
+nexo:Sandbox a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Sandbox"@es ;
+    nexo:identificador "Sandbox"^^xsd:string ;
+    nexo:nombre "Sandbox"^^xsd:string .
+
+nexo:Simulacion a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Simulación"@es ;
+    nexo:identificador "Simulacion"^^xsd:string ;
+    nexo:nombre "Simulación"^^xsd:string .
+
+nexo:SimulacionAgricola a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Simulación agrícola"@es ;
+    nexo:identificador "SimulacionAgricola"^^xsd:string ;
+    nexo:nombre "Simulación agrícola"^^xsd:string ;
+    nexo:subgeneroDe nexo:Simulacion .
+
+nexo:EmpresaIGDB1 a owl:NamedIndividual,
+        nexo:Distribuidor ;
+    nexo:identificador "EmpresaIGDB1"^^xsd:string ;
+    nexo:nombre "Electronic Arts"^^xsd:string .
+
+nexo:EmpresaIGDB1418 a owl:NamedIndividual,
+        nexo:Distribuidor ;
+    nexo:identificador "EmpresaIGDB1418"^^xsd:string ;
+    nexo:nombre "Chucklefish Games"^^xsd:string .
+
+nexo:EmpresaIGDB3010 a owl:NamedIndividual,
+        nexo:Distribuidor ;
+    nexo:identificador "EmpresaIGDB3010"^^xsd:string ;
+    nexo:nombre "Headup Games"^^xsd:string .
+
+nexo:EmpresaIGDB33387 a owl:NamedIndividual,
+        nexo:Desarrollador ;
+    nexo:identificador "EmpresaIGDB33387"^^xsd:string ;
+    nexo:nombre "Extremely OK Games"^^xsd:string .
+
+nexo:EmpresaIGDB5542 a owl:NamedIndividual,
+        nexo:Distribuidor ;
+    nexo:identificador "EmpresaIGDB5542"^^xsd:string ;
+    nexo:nombre "Maddy Makes Games"^^xsd:string .
+
+nexo:MaddyMakesGames a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Maddy Makes Games Inc."@es ;
+    nexo:identificador "MaddyMakesGames"^^xsd:string ;
+    nexo:nombre "Maddy Makes Games Inc."^^xsd:string .
+
+nexo:PlayStation5 a owl:NamedIndividual,
+        nexo:Plataforma ;
+    nexo:familia "PlayStation"^^xsd:string ;
+    nexo:identificador "PlayStation5"^^xsd:string ;
+    nexo:nombre "PlayStation 5"^^xsd:string .
+
+nexo:XboxSeries a owl:NamedIndividual,
+        nexo:Plataforma ;
+    nexo:familia "Xbox"^^xsd:string ;
+    nexo:identificador "XboxSeries"^^xsd:string ;
+    nexo:nombre "Xbox Series X|S"^^xsd:string .
+
+nexo:Rompecabezas a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Rompecabezas"@es ;
+    nexo:identificador "Rompecabezas"^^xsd:string ;
+    nexo:nombre "Rompecabezas"^^xsd:string .
+
+nexo:ConcernedApe a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "ConcernedApe"@es ;
+    nexo:identificador "ConcernedApe"^^xsd:string ;
+    nexo:nombre "ConcernedApe"^^xsd:string .
+
+nexo:EmpresaIGDB445 a owl:NamedIndividual,
+        nexo:Distribuidor ;
+    nexo:identificador "EmpresaIGDB445"^^xsd:string ;
+    nexo:nombre "505 Games"^^xsd:string .
+
+nexo:ModoDeJuego a owl:Class ;
+    rdfs:label "Modo de juego"@es ;
+    rdfs:comment "Modalidad de participación: un jugador, multijugador o cooperativo. No expresa compatibilidad entre plataformas."@es .
+
+nexo:ReLogic a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Re-Logic"@es ;
+    nexo:identificador "ReLogic"^^xsd:string ;
+    nexo:nombre "Re-Logic"^^xsd:string .
+
+nexo:TeamCherry a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Team Cherry"@es ;
+    nexo:identificador "TeamCherry"^^xsd:string ;
+    nexo:nombre "Team Cherry"^^xsd:string .
+
+nexo:Valve a owl:NamedIndividual,
+        nexo:Desarrollador,
+        nexo:Distribuidor ;
+    rdfs:label "Valve"@es ;
+    nexo:identificador "Valve"^^xsd:string ;
+    nexo:nombre "Valve"^^xsd:string .
+
+nexo:Accion a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Acción"@es ;
+    nexo:identificador "Accion"^^xsd:string ;
+    nexo:nombre "Acción"^^xsd:string .
+
+nexo:Rol a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Rol"@es ;
+    nexo:identificador "Rol"^^xsd:string ;
+    nexo:nombre "Rol"^^xsd:string .
+
+nexo:desarrolladoPor a owl:ObjectProperty ;
+    rdfs:label "desarrolladoPor"@es ;
+    rdfs:comment "Relaciona un videojuego con cada desarrollador registrado."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:Desarrollador .
+
+nexo:idRAWG a owl:DatatypeProperty ;
+    rdfs:label "idRAWG"@es ;
+    rdfs:comment "Propiedad opcional reservada para una futura integración; no se asignan identificadores RAWG sin verificarlos."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range xsd:integer .
+
+nexo:Cooperativo a owl:NamedIndividual,
+        nexo:ModoDeJuego ;
+    rdfs:label "Cooperativo"@es ;
+    nexo:identificador "Cooperativo"^^xsd:string ;
+    nexo:nombre "Cooperativo"^^xsd:string .
+
+nexo:Multijugador a owl:NamedIndividual,
+        nexo:ModoDeJuego ;
+    rdfs:label "Multijugador"@es ;
+    nexo:identificador "Multijugador"^^xsd:string ;
+    nexo:nombre "Multijugador"^^xsd:string .
+
+nexo:Desarrollador a owl:Class ;
+    rdfs:label "Desarrollador"@es ;
+    rdfs:comment "Persona u organización que participa en el desarrollo de un videojuego."@es .
+
+nexo:PlayStation4 a owl:NamedIndividual,
+        nexo:Plataforma ;
+    nexo:familia "PlayStation"^^xsd:string ;
+    nexo:identificador "PlayStation4"^^xsd:string ;
+    nexo:nombre "PlayStation 4"^^xsd:string .
+
+nexo:XboxOne a owl:NamedIndividual,
+        nexo:Plataforma ;
+    nexo:familia "Xbox"^^xsd:string ;
+    nexo:identificador "XboxOne"^^xsd:string ;
+    nexo:nombre "Xbox One"^^xsd:string .
+
+nexo:Aventura a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Aventura"@es ;
+    nexo:identificador "Aventura"^^xsd:string ;
+    nexo:nombre "Aventura"^^xsd:string .
+
+nexo:Mac a owl:NamedIndividual,
+        nexo:Plataforma ;
+    nexo:familia "Mac"^^xsd:string ;
+    nexo:identificador "Mac"^^xsd:string ;
+    nexo:nombre "Mac"^^xsd:string .
+
+nexo:NintendoSwitch a owl:NamedIndividual,
+        nexo:Plataforma ;
+    nexo:familia "Nintendo"^^xsd:string ;
+    nexo:identificador "NintendoSwitch"^^xsd:string ;
+    nexo:nombre "Nintendo Switch"^^xsd:string .
+
+nexo:PCLinux a owl:NamedIndividual,
+        nexo:Plataforma ;
+    nexo:familia "PC"^^xsd:string ;
+    nexo:identificador "PCLinux"^^xsd:string ;
+    nexo:nombre "PC con Linux"^^xsd:string .
+
+nexo:PCWindows a owl:NamedIndividual,
+        nexo:Plataforma ;
+    rdfs:label "PC con Windows"@es ;
+    nexo:familia "PC"^^xsd:string ;
+    nexo:identificador "PCWindows"^^xsd:string ;
+    nexo:nombre "PC con Windows"^^xsd:string .
+
+nexo:Plataforma a owl:Class ;
+    rdfs:label "Plataforma"@es ;
+    rdfs:comment "Entorno de ejecución de videojuegos. PCWindows significa PC con sistema Windows; no representa la tienda Steam."@es .
+
+nexo:UnJugador a owl:NamedIndividual,
+        nexo:ModoDeJuego ;
+    rdfs:label "Un jugador"@es ;
+    nexo:identificador "UnJugador"^^xsd:string ;
+    nexo:nombre "Un jugador"^^xsd:string .
+
+nexo:publicadoPor a owl:ObjectProperty ;
+    rdfs:label "publicadoPor"@es ;
+    rdfs:comment "Relaciona un videojuego con su publisher registrado en la fuente consultada."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:Distribuidor .
+
+nexo:Distribuidor a owl:Class ;
+    rdfs:label "Distribuidor"@es ;
+    rdfs:comment "Persona u organización que publica un videojuego, equivalente al papel de publisher en esta muestra."@es .
+
+nexo:tieneModo a owl:ObjectProperty ;
+    rdfs:label "tieneModo"@es ;
+    rdfs:comment "Indica una modalidad soportada por el videojuego."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:ModoDeJuego .
+
+nexo:Genero a owl:Class ;
+    rdfs:label "Género"@es ;
+    rdfs:comment "Categoría de jugabilidad del vocabulario controlado, incluidos sus subgéneros. Sus categorías concretas se modelan como individuos."@es .
+
+nexo:Plataformas a owl:NamedIndividual,
+        nexo:Genero ;
+    rdfs:label "Plataformas"@es ;
+    nexo:identificador "Plataformas"^^xsd:string ;
+    nexo:nombre "Plataformas"^^xsd:string ;
+    nexo:subgeneroDe nexo:Accion .
+
+nexo:Videojuego a owl:Class ;
+    rdfs:label "Videojuego"@es ;
+    rdfs:comment "Obra de videojuego digital; los ejemplos representan juegos base para PC identificados por su Steam App ID, no páginas web, licencias ni DLC."@es .
+
+nexo:Celeste a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Celeste"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/504230/> ;
+    rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q28451532>,
+        <https://rawg.io/games/celeste>,
+        <https://store.steampowered.com/app/504230/>,
+        <https://www.igdb.com/games/celeste> ;
+    nexo:desarrolladoPor nexo:EmpresaIGDB33387,
+        nexo:ExtremelyOKGames,
+        nexo:MaddyMakesGames ;
+    nexo:descripcion "Juego de plataformas de precisión centrado en superar desafíos de movimiento."^^xsd:string ;
+    nexo:disponibleEn nexo:Mac,
+        nexo:NintendoSwitch,
+        nexo:PCLinux,
+        nexo:PCWindows,
+        nexo:PlayStation4,
+        nexo:XboxOne ;
+    nexo:fechaLanzamiento "2018-01-25"^^xsd:date ;
+    nexo:idRAWG 22121 ;
+    nexo:idSteam "504230"^^xsd:string ;
+    nexo:identificador "Celeste"^^xsd:string ;
+    nexo:nombre "Celeste"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Plataformas,
+        nexo:PlataformasPrecision ;
+    nexo:publicadoPor nexo:EmpresaIGDB5542,
+        nexo:MaddyMakesGames ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:Portal2 a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Portal 2"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/620/> ;
+    rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q279446>,
+        <https://rawg.io/games/portal-2>,
+        <https://store.steampowered.com/app/620/>,
+        <https://www.igdb.com/games/portal-2> ;
+    nexo:desarrolladoPor nexo:Valve ;
+    nexo:descripcion "Resolución de rompecabezas con portales y un modo cooperativo."^^xsd:string ;
+    nexo:disponibleEn nexo:Mac,
+        nexo:NintendoSwitch,
+        nexo:PCLinux,
+        nexo:PCWindows ;
+    nexo:fechaLanzamiento "2011-04-18"^^xsd:date ;
+    nexo:idRAWG 4200 ;
+    nexo:idSteam "620"^^xsd:string ;
+    nexo:identificador "Portal2"^^xsd:string ;
+    nexo:nombre "Portal 2"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Plataformas,
+        nexo:Rompecabezas ;
+    nexo:publicadoPor nexo:EmpresaIGDB1,
+        nexo:Valve ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+nexo:perteneceAGenero a owl:ObjectProperty ;
+    rdfs:label "perteneceAGenero"@es ;
+    rdfs:comment "Clasificación curada de un juego en una categoría de jugabilidad."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:Genero .
+
+nexo:HollowKnight a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Hollow Knight"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/367520/> ;
+    rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q29300592>,
+        <https://rawg.io/games/hollow-knight>,
+        <https://store.steampowered.com/app/367520/>,
+        <https://www.igdb.com/games/hollow-knight> ;
+    nexo:desarrolladoPor nexo:TeamCherry ;
+    nexo:descripcion "Aventura de exploración y combate con progresión por habilidades."^^xsd:string ;
+    nexo:disponibleEn nexo:Mac,
+        nexo:NintendoSwitch,
+        nexo:PCLinux,
+        nexo:PCWindows,
+        nexo:PlayStation4,
+        nexo:PlayStation5,
+        nexo:XboxOne,
+        nexo:XboxSeries ;
+    nexo:fechaLanzamiento "2017-02-24"^^xsd:date ;
+    nexo:idRAWG 9767 ;
+    nexo:idSteam "367520"^^xsd:string ;
+    nexo:identificador "HollowKnight"^^xsd:string ;
+    nexo:nombre "Hollow Knight"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Accion,
+        nexo:Aventura,
+        nexo:Metroidvania,
+        nexo:Plataformas ;
+    nexo:publicadoPor nexo:TeamCherry ;
+    nexo:tieneModo nexo:UnJugador .
+
+nexo:StardewValley a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Stardew Valley"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/413150/> ;
+    rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q23013817>,
+        <https://rawg.io/games/stardew-valley>,
+        <https://store.steampowered.com/app/413150/>,
+        <https://www.igdb.com/games/stardew-valley> ;
+    nexo:desarrolladoPor nexo:ConcernedApe ;
+    nexo:descripcion "Simulación de vida rural con cultivo, exploración y participación cooperativa."^^xsd:string ;
+    nexo:disponibleEn nexo:Mac,
+        nexo:NintendoSwitch,
+        nexo:PCLinux,
+        nexo:PCWindows,
+        nexo:PlayStation4,
+        nexo:XboxOne ;
+    nexo:fechaLanzamiento "2016-02-26"^^xsd:date ;
+    nexo:idRAWG 654 ;
+    nexo:idSteam "413150"^^xsd:string ;
+    nexo:identificador "StardewValley"^^xsd:string ;
+    nexo:nombre "Stardew Valley"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Aventura,
+        nexo:Rol,
+        nexo:SimulacionAgricola ;
+    nexo:publicadoPor nexo:ConcernedApe,
+        nexo:EmpresaIGDB1418,
+        nexo:EmpresaIGDB445 ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+nexo:Terraria a owl:NamedIndividual,
+        nexo:Videojuego ;
+    rdfs:label "Terraria"@es ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source <https://store.steampowered.com/app/105600/> ;
+    rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q332697>,
+        <https://rawg.io/games/terraria>,
+        <https://store.steampowered.com/app/105600/>,
+        <https://www.igdb.com/games/terraria> ;
+    nexo:desarrolladoPor nexo:ReLogic ;
+    nexo:descripcion "Aventura de exploración, construcción y combate en un mundo modificable."^^xsd:string ;
+    nexo:disponibleEn nexo:Mac,
+        nexo:NintendoSwitch,
+        nexo:PCLinux,
+        nexo:PCWindows,
+        nexo:PlayStation4,
+        nexo:XboxOne ;
+    nexo:fechaLanzamiento "2011-05-16"^^xsd:date ;
+    nexo:idRAWG 422 ;
+    nexo:idSteam "105600"^^xsd:string ;
+    nexo:identificador "Terraria"^^xsd:string ;
+    nexo:nombre "Terraria"^^xsd:string ;
+    nexo:perteneceAGenero nexo:Accion,
+        nexo:Aventura,
+        nexo:Plataformas,
+        nexo:Rol,
+        nexo:Sandbox ;
+    nexo:publicadoPor nexo:EmpresaIGDB3010,
+        nexo:EmpresaIGDB445,
+        nexo:ReLogic ;
+    nexo:tieneModo nexo:Cooperativo,
+        nexo:Multijugador,
+        nexo:UnJugador .
+
+nexo:disponibleEn a owl:ObjectProperty ;
+    rdfs:label "disponibleEn"@es ;
+    rdfs:comment "El videojuego puede ejecutarse en la plataforma indicada; no indica precio ni disponibilidad comercial actual."@es ;
+    rdfs:domain nexo:Videojuego ;
+    rdfs:range nexo:Plataforma .

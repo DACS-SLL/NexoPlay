@@ -1,0 +1,190 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix nexo: <https://example.org/nexoplay#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nexo:afirmacion-03f0469a1f41d687af63c1832d00c67d6644ae89fbaf24ff15ee6388144f2cba a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/413150/> ;
+    rdf:object <https://store.steampowered.com/app/413150/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-0e272c28512247d5da7d96d7d2f95f78159f0a7748e0cbb4d539c1a1952905a6 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object <https://www.igdb.com/games/terraria> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-1c913cbdd9e79677736e04c7be812a4f8de3961d6b5c2b6daa172dc3e338dca6 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/celeste> ;
+    rdf:object <https://rawg.io/games/celeste> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-2675972f21fdef81586c666183c0ebb7807f69d6a5e4888bebd97af5ef99cb08 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q28451532> ;
+    rdf:object <http://www.wikidata.org/entity/Q28451532> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-2a350b4376a6102f594c6e8f89787eb40d6ee711e133078b7a5eb8f3e0d2f566 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/portal-2> ;
+    rdf:object <https://rawg.io/games/portal-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-2de2d1fc52e96a477fb0a2ab82224acd8c9fe71b13b6a2724b0c4241d7ec5beb a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/hollow-knight> ;
+    rdf:object <https://rawg.io/games/hollow-knight> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-315c39beacbbb5c50006f11de75195ec620ea611c7036274dba29eb81f1d688f a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/terraria> ;
+    rdf:object <https://rawg.io/games/terraria> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-3c73dbf6d3f85de615eb4e507f5a16ed0cd3d61411f88d91a1e5c3f0c42536e1 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q23013817> ;
+    rdf:object <http://www.wikidata.org/entity/Q23013817> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-52579535ca58247cd2034a8bb1f646ce7b0769961d197f2bdf325873be260243 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q29300592> ;
+    rdf:object <http://www.wikidata.org/entity/Q29300592> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-5d9cf237d48898b34b0fdbb792ce61221df4078fa79c3cf019463ad4faa47003 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/620/> ;
+    rdf:object <https://store.steampowered.com/app/620/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-66ea2a61e7bc10d24bbd6b2b842c242fe42d2d4b7e4ffe50dfaef55fed2e9e68 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object <https://www.igdb.com/games/stardew-valley> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-701a4aea0747344987cef4ce2c952b1bb015991e4da326f67b0527666a7b52a4 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://rawg.io/games/stardew-valley> ;
+    rdf:object <https://rawg.io/games/stardew-valley> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:StardewValley .
+
+nexo:afirmacion-85b01208de61fd49db4b3c108297da65682a40091e0401635b76176d53b233f8 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object <https://www.igdb.com/games/portal-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-8b35cebe7054ce9c8f8413f6a8e5e66c058b167dd93459ad905928503bb72ce4 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q332697> ;
+    rdf:object <http://www.wikidata.org/entity/Q332697> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Terraria .
+
+nexo:afirmacion-a03b3f24404d9a6d7779ddc668c5cec382cbf4a08308ecc19631023ef888309f a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <http://www.wikidata.org/entity/Q279446> ;
+    rdf:object <http://www.wikidata.org/entity/Q279446> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Portal2 .
+
+nexo:afirmacion-b48d975580f3dbd7c1e31f320a46cd292f9b55480805f78f1a4bb4801b08f464 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object <https://www.igdb.com/games/hollow-knight> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-baf570daa1fbe376985d79c366b8e6707f2357e3fc41fcbfbab59b05509ae72d a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/504230/> ;
+    rdf:object <https://store.steampowered.com/app/504230/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-c4088447941c214de5686c60b1e51a9ae659aaa84ea955611a29a09f3a0795b9 a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object <https://www.igdb.com/games/celeste> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Celeste .
+
+nexo:afirmacion-de465401b53c5c24f68f399c954cc0a29203d15882bb8e2e66153166a441803b a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/367520/> ;
+    rdf:object <https://store.steampowered.com/app/367520/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:HollowKnight .
+
+nexo:afirmacion-e37e244c4b42d39f61433be94dfeb504d8404e2e137fe58af36fa2199c23d65c a rdf:Statement ;
+    dcterms:modified "2026-12-03T20:12:06.547118+00:00"^^xsd:dateTime ;
+    dcterms:source <https://store.steampowered.com/app/105600/> ;
+    rdf:object <https://store.steampowered.com/app/105600/> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject nexo:Terraria .
+
+nexo:Celeste rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q28451532>,
+        <https://rawg.io/games/celeste>,
+        <https://store.steampowered.com/app/504230/>,
+        <https://www.igdb.com/games/celeste> .
+
+nexo:HollowKnight rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q29300592>,
+        <https://rawg.io/games/hollow-knight>,
+        <https://store.steampowered.com/app/367520/>,
+        <https://www.igdb.com/games/hollow-knight> .
+
+nexo:Portal2 rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q279446>,
+        <https://rawg.io/games/portal-2>,
+        <https://store.steampowered.com/app/620/>,
+        <https://www.igdb.com/games/portal-2> .
+
+nexo:StardewValley rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q23013817>,
+        <https://rawg.io/games/stardew-valley>,
+        <https://store.steampowered.com/app/413150/>,
+        <https://www.igdb.com/games/stardew-valley> .
+
+nexo:Terraria rdfs:comment "Candidato Wikidata localizado por P1733; revisar entidad y edición antes de owl:sameAs."@es,
+        "Ficha IGDB localizada mediante el Steam App ID; enlace documental, sin owl:sameAs."@es,
+        "Ficha RAWG cuyo enlace a Steam coincide exactamente con el App ID local."@es,
+        "Ficha Steam verificada por App ID, tipo game y nombre concordante."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q332697>,
+        <https://rawg.io/games/terraria>,
+        <https://store.steampowered.com/app/105600/>,
+        <https://www.igdb.com/games/terraria> .
