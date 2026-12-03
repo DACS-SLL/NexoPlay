@@ -1,0 +1,7 @@
+SELECT DISTINCT ?campo ?id ?nombre WHERE {
+  VALUES (?clase ?campo) {
+    (nexo:Genero "genero") (nexo:Plataforma "plataforma") (nexo:ModoDeJuego "modo")
+  }
+  ?recurso a ?clase ; nexo:identificador ?id ; nexo:nombre ?nombre .
+}
+ORDER BY ?campo LCASE(STR(?nombre)) ?id

@@ -1,0 +1,22 @@
+SELECT DISTINCT ?nombre ?campo ?valor ?recursoId WHERE {
+  ?juego a nexo:Videojuego ; nexo:identificador ${id} ; nexo:nombre ?nombre .
+  OPTIONAL {
+    {
+      VALUES (?propiedad ?campo) {
+        (nexo:descripcion "descripcion") (nexo:fechaLanzamiento "fechaLanzamiento")
+        (nexo:idSteam "idSteam") (nexo:idRAWG "idRAWG") (dcterms:source "fuentes")
+        (rdfs:seeAlso "enlacesExternos")
+      }
+      ?juego ?propiedad ?valor .
+    } UNION {
+      VALUES (?relacion ?campo) {
+        (nexo:perteneceAGenero "generos") (nexo:disponibleEn "plataformas")
+        (nexo:tieneModo "modos") (nexo:desarrolladoPor "desarrolladores")
+        (nexo:publicadoPor "distribuidores")
+      }
+      ?juego ?relacion ?recurso .
+      ?recurso nexo:identificador ?recursoId ; nexo:nombre ?valor .
+    }
+  }
+}
+ORDER BY ?campo ?valor ?recursoId

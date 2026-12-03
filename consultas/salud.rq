@@ -1,0 +1,1 @@
+ASK { ?juego a nexo:Videojuego ; nexo:identificador ?id }
