@@ -127,7 +127,7 @@ Las respuestas consultadas se guardan localmente en `.cache/apis/`, excluida de 
 
 Una clonación nueva no incluye esa caché: primero hay que consultar las APIs. Si sólo probaste un juego, usa también `--limite 1` al repetir sin red. Para renovar respuestas usa `--refrescar`; la caché no caduca automáticamente. Puedes guardar tus pruebas sin modificar los resultados de referencia con `--salida resultados/mi_prueba`.
 
-La versión actual ejecuta un importador de consola; todavía no inicia un servidor HTTP de NexoPlay ni una interfaz web. Fuseki se configura aparte por el responsable del backend.
+El importador se ejecuta desde la consola. Para cargar el catálogo integrado en Fuseki e iniciar el servidor Express, sigue el [contrato de la API](contrato_api.md).
 
 ## 8. Resolver errores y entregar evidencia
 

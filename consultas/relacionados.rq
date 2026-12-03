@@ -1,0 +1,9 @@
+SELECT DISTINCT ?id ?nombre ?generoId ?genero WHERE {
+  ?origen a nexo:Videojuego ; nexo:identificador ${id} ;
+          nexo:perteneceAGenero/nexo:subgeneroDe* ?coincidencia .
+  ?juego a nexo:Videojuego ; nexo:identificador ?id ; nexo:nombre ?nombre ;
+         nexo:perteneceAGenero/nexo:subgeneroDe* ?coincidencia .
+  ?coincidencia nexo:identificador ?generoId ; nexo:nombre ?genero .
+  FILTER (?juego != ?origen)
+}
+ORDER BY ?id ?genero ?generoId

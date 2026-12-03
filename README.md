@@ -1,6 +1,6 @@
 # NexoPlay - avance semántico
 
-Primera representación semántica del recomendador de videojuegos propuesto en la semana 13. Esta entrega contiene una ontología, datos RDF, pruebas con Python y una alineación con un catálogo controlado de prueba. Se añade una importación independiente de Steam, IGDB, RAWG y Wikidata que enriquece el catálogo en RDF. No implementa todavía la aplicación web ni el modelo de lenguaje.
+Primera representación semántica del recomendador de videojuegos propuesto en la semana 13. Esta entrega contiene una ontología, datos RDF, pruebas con Python y una alineación con un catálogo controlado de prueba. Se añade una importación independiente de Steam, IGDB, RAWG y Wikidata que enriquece el catálogo en RDF. El backend de consulta del prototipo se describe en el [contrato de la API](docs/contrato_api.md), que incluye los pasos para cargar el dataset de Fuseki e iniciar Express.
 
 La revisión manual en Protégé fue realizada por el equipo. Se incorporan cuatro capturas suministradas por el usuario: clases, propiedades de objeto, propiedades de datos e individuos. La exportación guardada desde Protégé se conserva como `ontologia/nexoplay.rdf` y se utiliza también como entregable `ontologia/nexoplay.owl`, con su Turtle sincronizado. El informe contiene estas evidencias y las capturas del reporte de ejecución de Python.
 

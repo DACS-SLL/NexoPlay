@@ -1,0 +1,8 @@
+SELECT DISTINCT ?id ?nombre ?fechaLanzamiento WHERE {
+  ?juego a nexo:Videojuego ; nexo:identificador ?id ; nexo:nombre ?nombre .
+  OPTIONAL { ?juego nexo:fechaLanzamiento ?fechaLanzamiento }
+  # FILTROS
+}
+ORDER BY LCASE(STR(?nombre)) ?id
+LIMIT ${limite}
+OFFSET ${offset}
