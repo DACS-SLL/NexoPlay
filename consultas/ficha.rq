@@ -5,6 +5,9 @@ SELECT DISTINCT ?nombre ?campo ?valor ?recursoId WHERE {
       VALUES (?propiedad ?campo) {
         (nexo:descripcion "descripcion") (nexo:fechaLanzamiento "fechaLanzamiento")
         (nexo:idSteam "idSteam") (nexo:idRAWG "idRAWG") (dcterms:source "fuentes")
+        (nexo:idIGDB "idIGDB") (nexo:portada "portada") (nexo:imagenFondo "imagenFondo")
+        (nexo:idiomaDescripcion "idiomaDescripcion")
+        (nexo:fechaPrimerLanzamiento "fechaPrimerLanzamiento")
         (rdfs:seeAlso "enlacesExternos")
       }
       ?juego ?propiedad ?valor .

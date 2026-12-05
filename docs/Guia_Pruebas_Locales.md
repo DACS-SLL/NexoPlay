@@ -2,6 +2,8 @@
 
 Cada integrante puede ejecutar el importador en su computadora usando sus propias credenciales de Steam, IGDB y, opcionalmente, RAWG. Wikidata se consulta sin clave. El importador recupera información de servicios externos, conserva el catálogo curado y genera archivos RDF/Turtle para consultar con RDFLib o cargar en Fuseki.
 
+Esta guía corresponde al enriquecimiento de la muestra académica de cinco juegos. La aplicación cuenta ahora con un [catálogo ampliado de 200 títulos](Catalogo_Ampliado.md), separado en `resultados/catalogo/`. Su importador de descubrimiento utiliza únicamente las credenciales IGDB; la muestra y los comandos de esta guía conservan su uso para las pruebas originales.
+
 ## 1. Descargar el proyecto e instalar las dependencias
 
 Se necesita Git, conexión a Internet para la primera importación y Python 3.10 o superior. Estos comandos se ejecutan en PowerShell:

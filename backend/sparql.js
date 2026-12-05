@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const files = ['prefijos', 'salud', 'opciones', 'busqueda', 'ficha', 'relacionados'];
+const files = ['prefijos', 'salud', 'opciones', 'busqueda', 'conteo', 'ficha', 'relacionados', 'perfiles'];
 const templates = Object.fromEntries(files.map((name) => [
   name, readFileSync(new URL(`../consultas/${name}.rq`, import.meta.url), 'utf8'),
 ]));

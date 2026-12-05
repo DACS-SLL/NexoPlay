@@ -116,6 +116,12 @@ class Steam:
 
 
 class IGDB:
+    CAMPOS_CATALOGO = (
+        "name,url,summary,first_release_date,game_type,cover.image_id,screenshots.image_id,"
+        "genres.name,platforms.name,platforms.platform_family.name,game_modes.name,"
+        "involved_companies.company.name,involved_companies.developer,involved_companies.publisher"
+    )
+
     def __init__(self, http):
         self.http = http
         self.token = None
@@ -158,6 +164,55 @@ class IGDB:
         if len(games) != 1:
             raise ErrorFuente("igdb: no se recuperó la ficha verificada.")
         return games[0]
+
+    def fichas(self, ids):
+        """Fichas por ID de IGDB, en lotes acotados; no identifica juegos por nombre."""
+        ids = sorted({int(value) for value in ids})
+        games = []
+        for start in range(0, len(ids), 50):
+            values = ",".join(map(str, ids[start:start + 50]))
+            games.extend(self.consulta("games",
+                f"fields {self.CAMPOS_CATALOGO}; where id = ({values}); limit 50;"))
+        return games
+
+    def descubrir(self, tipo, fecha_corte, *, genero=None, offset=0, limite=50):
+        if not 1 <= limite <= 50 or offset < 0:
+            raise ValueError("Paginación de IGDB inválida.")
+        filters = (f"game_type = {int(tipo)} & first_release_date <= {int(fecha_corte)}"
+                   " & cover != null & genres != null & platforms != null & summary != null")
+        if genero is not None:
+            filters += f" & genres = ({int(genero)})"
+        return self.consulta("games", f"fields {self.CAMPOS_CATALOGO}; where {filters}; "
+            f"sort total_rating_count desc; limit {limite}; offset {offset};")
+
+    def enlaces_steam(self, *, steam_ids=None, game_ids=None):
+        """Correspondencias explícitas de external_games, conservando ambigüedades."""
+        if self.steam_source is None:
+            sources = self.consulta("external_game_sources", 'fields id,name; where name = "Steam"; limit 10;')
+            if len(sources) != 1:
+                raise ErrorFuente("igdb: no se identificó una fuente Steam única.")
+            self.steam_source = int(sources[0]["id"])
+        values = sorted(set(steam_ids if steam_ids is not None else game_ids or []), key=str)
+        records = []
+        for start in range(0, len(values), 50):
+            batch = values[start:start + 50]
+            if steam_ids is not None:
+                # Sólo IDs numéricos; no interpolar texto del usuario en APICalypse.
+                if any(not str(value).isdigit() for value in batch):
+                    raise ValueError("Steam App ID inválido.")
+                clause = "uid = (" + ",".join(json.dumps(str(value)) for value in batch) + ")"
+            else:
+                clause = "game = (" + ",".join(str(int(value)) for value in batch) + ")"
+            for offset in range(0, 5000, 500):
+                page = self.consulta("external_games", "fields uid,game; "
+                    f"where external_game_source = {self.steam_source} & {clause}; "
+                    f"sort id asc; limit 500; offset {offset};")
+                records.extend(page)
+                if len(page) < 500:
+                    break
+            else:
+                raise ErrorFuente("igdb: demasiadas correspondencias Steam; requiere revisión.")
+        return records
 
 
 class RAWG:
