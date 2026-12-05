@@ -1,0 +1,47 @@
+{
+  "estado": "APROBADO",
+  "alcance": "Catálogo RDF, importadores, backend, recomendaciones y comparación. Angular excluido por indicación del usuario.",
+  "suites": [
+    {
+      "nombre": "Python: importadores, identidad, confidencialidad y actualización",
+      "comando": "python -m unittest discover -s tests -v",
+      "aprobadas": 17,
+      "fallidas": 0
+    },
+    {
+      "nombre": "Backend de referencia y motor de afinidad",
+      "comando": "npm --prefix backend test",
+      "dataset": "resultados/apis/catalogo_integrado.ttl",
+      "aprobadas": 13,
+      "fallidas": 0
+    },
+    {
+      "nombre": "Integración con 200 juegos reales",
+      "comando": "npm --prefix backend run test:ampliado",
+      "dataset": "resultados/catalogo/catalogo_integrado.ttl",
+      "aprobadas": 5,
+      "fallidas": 0
+    }
+  ],
+  "total_aprobadas": 35,
+  "total_fallidas": 0,
+  "total_omitidas": 0,
+  "cobertura": [
+    "Preservación de datos curados y diferenciación de fechas",
+    "Identificadores únicos y rechazo de identidades Steam ambiguas",
+    "Paginación completa de los 200 títulos, conteos e imágenes",
+    "Afinidad por géneros, modos, desarrolladores y plataformas",
+    "Tratamiento de jerarquías y eliminación de evidencias duplicadas",
+    "Exclusión del origen, paginación de recomendaciones y filtros obligatorios",
+    "Comparación de dos y tres juegos con orden de selección preservado",
+    "Datos faltantes diferenciados de características diferentes",
+    "Errores de servicios, parámetros inválidos y contrato de interpretación"
+  ],
+  "observaciones": [
+    "La expectativa del orden anterior se actualizó al cálculo ponderado: Celeste, Terraria, Portal2 y StardewValley para HollowKnight en la muestra de referencia.",
+    "Las puntuaciones son puntos de afinidad definidos por reglas, no probabilidades.",
+    "Los proveedores externos no se consultaron durante las suites.",
+    "Las dos instancias temporales de Fuseki se detuvieron al finalizar.",
+    "Angular no se modificó, compiló, ejecutó ni probó en esta etapa."
+  ]
+}

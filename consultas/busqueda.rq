@@ -1,6 +1,10 @@
-SELECT DISTINCT ?id ?nombre ?fechaLanzamiento WHERE {
+SELECT DISTINCT ?id ?nombre ?fechaLanzamiento ?portada ?idSteam WHERE {
   ?juego a nexo:Videojuego ; nexo:identificador ?id ; nexo:nombre ?nombre .
-  OPTIONAL { ?juego nexo:fechaLanzamiento ?fechaLanzamiento }
+  OPTIONAL { ?juego nexo:fechaLanzamiento ?fechaCurada }
+  OPTIONAL { ?juego nexo:fechaPrimerLanzamiento ?fechaPrimera }
+  BIND(COALESCE(?fechaCurada, ?fechaPrimera) AS ?fechaLanzamiento)
+  OPTIONAL { ?juego nexo:portada ?portada }
+  OPTIONAL { ?juego nexo:idSteam ?idSteam }
   # FILTROS
 }
 ORDER BY LCASE(STR(?nombre)) ?id

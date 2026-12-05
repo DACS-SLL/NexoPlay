@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { z } from 'zod';
-import { createCatalogo, gameParams, interpretation, searchParams, text } from './catalogo.js';
+import { createCatalogo, gameParams, interpretation, searchParams, recommendationParams, comparisonParams, text } from './catalogo.js';
 import { ApiError, createSparql, requestJson } from './sparql.js';
 
 const input = z.strictObject({ texto: text });
@@ -34,9 +34,12 @@ export function createApp({
   });
   api.get('/opciones', async (_req, res) => res.json(await catalog.opciones()));
   api.get('/juegos', async (req, res) => res.json(await catalog.buscar(parse(searchParams, req.query))));
+  api.get('/comparar', async (req, res) => {
+    res.json(await catalog.comparacion(parse(comparisonParams, req.query).ids));
+  });
   api.get('/juegos/:id', async (req, res) => res.json(await catalog.ficha(parse(gameParams, req.params).id)));
   api.get('/juegos/:id/relacionados', async (req, res) => {
-    res.json(await catalog.relacionados(parse(gameParams, req.params).id));
+    res.json(await catalog.relacionados(parse(gameParams, req.params).id, parse(recommendationParams, req.query)));
   });
 
   api.post('/interpretar', express.json({ limit: '8kb' }), async (req, res) => {

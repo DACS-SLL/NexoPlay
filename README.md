@@ -4,6 +4,14 @@ Primera representación semántica del recomendador de videojuegos propuesto en 
 
 La revisión manual en Protégé fue realizada por el equipo. Se incorporan cuatro capturas suministradas por el usuario: clases, propiedades de objeto, propiedades de datos e individuos. La exportación guardada desde Protégé se conserva como `ontologia/nexoplay.rdf` y se utiliza también como entregable `ontologia/nexoplay.owl`, con su Turtle sincronizado. El informe contiene estas evidencias y las capturas del reporte de ejecución de Python.
 
+## Catálogo ampliado para la aplicación
+
+El [catálogo ampliado](resultados/catalogo/catalogo_integrado.ttl) contiene 200 videojuegos reales de IGDB, con los cinco ejemplos originales y 195 nuevos. Incluye portadas, géneros, plataformas, modos de juego, empresas y procedencia. La [guía de catálogo](docs/Catalogo_Ampliado.md) explica su carga en Fuseki y las actualizaciones; el [reporte de importación](resultados/catalogo/reporte_catalogo.json) detalla cobertura e incidencias. El nuevo importador es `src/ampliar_catalogo.py --total 200`.
+
+Para usar los 200 títulos, cargar `resultados/catalogo/catalogo_integrado.ttl` en Fuseki. La muestra anterior `resultados/apis/catalogo_integrado.ttl` conserva sus cinco juegos para reproducir la entrega académica y las pruebas existentes.
+
+El backend incorpora [recomendaciones explicables y comparación de dos o tres juegos](docs/Recomendaciones_Comparacion.md): afinidad ponderada por géneros, modos, desarrolladores y plataformas, desglose de evidencias, preferencias obligatorias y paginación. `GET /api/comparar?ids=HollowKnight,Celeste` devuelve coincidencias y diferencias del grafo. La integración visual de estas funciones en Angular se realizará después.
+
 ## Integrantes
 
 - Joel Robert Urday Jerí.

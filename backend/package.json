@@ -6,7 +6,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
-    "test": "node --test test/api.test.js"
+    "test": "node --test test/*.test.js",
+    "test:ampliado": "node --test test/catalogo-ampliado.integration.js"
   },
   "dependencies": {
     "express": "^5.2.1",

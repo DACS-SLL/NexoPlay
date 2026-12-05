@@ -1,0 +1,28 @@
+SELECT DISTINCT ?id ?nombre ?fechaLanzamiento ?fechaPrimerLanzamiento ?portada ?idSteam
+                ?campo ?valor ?etiqueta ?directo WHERE {
+  ?juego a nexo:Videojuego ; nexo:identificador ?id ; nexo:nombre ?nombre .
+  # FILTROS
+  OPTIONAL { ?juego nexo:fechaLanzamiento ?fechaCurada }
+  OPTIONAL { ?juego nexo:fechaPrimerLanzamiento ?fechaPrimerLanzamiento }
+  BIND(COALESCE(?fechaCurada, ?fechaPrimerLanzamiento) AS ?fechaLanzamiento)
+  OPTIONAL { ?juego nexo:portada ?portada }
+  OPTIONAL { ?juego nexo:idSteam ?idSteam }
+  OPTIONAL {
+    {
+      VALUES (?propiedad ?campo) {
+        (nexo:perteneceAGenero "generos") (nexo:tieneModo "modos")
+        (nexo:disponibleEn "plataformas") (nexo:desarrolladoPor "desarrolladores")
+        (nexo:publicadoPor "distribuidores")
+      }
+      ?juego ?propiedad ?concepto .
+      ?concepto nexo:identificador ?valor ; nexo:nombre ?etiqueta .
+      BIND(true AS ?directo)
+    } UNION {
+      ?juego nexo:perteneceAGenero/nexo:subgeneroDe+ ?concepto .
+      ?concepto nexo:identificador ?valor ; nexo:nombre ?etiqueta .
+      BIND("generos" AS ?campo)
+      BIND(false AS ?directo)
+    }
+  }
+}
+ORDER BY ?id ?campo ?valor DESC(?directo)

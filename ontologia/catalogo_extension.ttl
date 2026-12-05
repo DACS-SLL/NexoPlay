@@ -1,0 +1,25 @@
+@prefix nexo: <https://example.org/nexoplay#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nexo:ExtensionCatalogo a owl:Ontology ;
+    rdfs:label "Extensión para descubrimiento del catálogo"@es ;
+    rdfs:comment "Módulo adicional; conserva la ontología y los cinco ejemplos revisados en Protégé. Los videojuegos descubiertos pueden carecer de Steam App ID."@es .
+
+nexo:idIGDB a owl:DatatypeProperty ;
+    rdfs:label "Identificador de IGDB"@es ;
+    rdfs:domain nexo:Videojuego ; rdfs:range xsd:integer .
+nexo:fechaPrimerLanzamiento a owl:DatatypeProperty ;
+    rdfs:label "Primer lanzamiento registrado por IGDB"@es ;
+    rdfs:comment "Fecha first_release_date de IGDB; puede corresponder a otra plataforma o región. No sustituye la fecha curada de Steam."@es ;
+    rdfs:domain nexo:Videojuego ; rdfs:range xsd:date .
+nexo:portada a owl:DatatypeProperty ;
+    rdfs:label "URL de portada"@es ;
+    rdfs:domain nexo:Videojuego ; rdfs:range xsd:anyURI .
+nexo:imagenFondo a owl:DatatypeProperty ;
+    rdfs:label "URL de imagen panorámica"@es ;
+    rdfs:domain nexo:Videojuego ; rdfs:range xsd:anyURI .
+nexo:idiomaDescripcion a owl:DatatypeProperty ;
+    rdfs:label "Idioma de la descripción"@es ;
+    rdfs:domain nexo:Videojuego ; rdfs:range xsd:string .

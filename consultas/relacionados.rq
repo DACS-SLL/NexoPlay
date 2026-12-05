@@ -1,9 +1,11 @@
-SELECT DISTINCT ?id ?nombre ?generoId ?genero WHERE {
+SELECT DISTINCT ?id ?nombre ?generoId ?genero ?portada ?idSteam WHERE {
   ?origen a nexo:Videojuego ; nexo:identificador ${id} ;
           nexo:perteneceAGenero/nexo:subgeneroDe* ?coincidencia .
   ?juego a nexo:Videojuego ; nexo:identificador ?id ; nexo:nombre ?nombre ;
          nexo:perteneceAGenero/nexo:subgeneroDe* ?coincidencia .
   ?coincidencia nexo:identificador ?generoId ; nexo:nombre ?genero .
   FILTER (?juego != ?origen)
+  OPTIONAL { ?juego nexo:portada ?portada }
+  OPTIONAL { ?juego nexo:idSteam ?idSteam }
 }
 ORDER BY ?id ?genero ?generoId

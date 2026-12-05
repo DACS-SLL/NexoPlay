@@ -105,7 +105,9 @@ test('ficha y recomendaciones incluyen datos del grafo, motivos y casos vacíos'
     assert.equal((await json('/api/juegos/' + id)).fechaLanzamiento, fechaLanzamiento);
   }
   const related = await json('/api/juegos/HollowKnight/relacionados');
-  assert.deepEqual(related.items.map(({ id }) => id), ['Celeste', 'Portal2', 'Terraria', 'StardewValley']);
+  // La afinidad ponderada distingue Terraria de Portal 2; antes empataban por conteo de géneros.
+  assert.deepEqual(related.items.map(({ id }) => id), ['Celeste', 'Terraria', 'Portal2', 'StardewValley']);
+  assert.ok(related.items.every((game, index) => index === 0 || related.items[index - 1].puntuacion >= game.puntuacion));
   assert.deepEqual(related.items[0].coincidencias.map(({ id }) => id), ['Accion', 'Aventura', 'Plataformas']);
   assert.deepEqual(related.items[3].coincidencias.map(({ id }) => id), ['Aventura']);
   for (const route of ['/api/juegos/Desconocido', '/api/juegos/Desconocido/relacionados']) {

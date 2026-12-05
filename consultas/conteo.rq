@@ -1,0 +1,4 @@
+SELECT (COUNT(DISTINCT ?juego) AS ?total) WHERE {
+  ?juego a nexo:Videojuego ; nexo:identificador ?id ; nexo:nombre ?nombre .
+  # FILTROS
+}
