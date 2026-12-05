@@ -12,6 +12,10 @@ Para usar los 200 títulos, cargar `resultados/catalogo/catalogo_integrado.ttl` 
 
 El backend incorpora [recomendaciones explicables y comparación de dos o tres juegos](docs/Recomendaciones_Comparacion.md): afinidad ponderada por géneros, modos, desarrolladores y plataformas, desglose de evidencias, preferencias obligatorias y paginación. `GET /api/comparar?ids=HollowKnight,Celeste` devuelve coincidencias y diferencias del grafo. La integración visual de estas funciones en Angular se realizará después.
 
+## Intérprete de lenguaje natural
+
+El [servicio FastAPI con Ollama](interprete/README.md) interpreta búsquedas, fichas, recomendaciones con preferencias y comparación en lenguaje natural. Utiliza `lfm3:1.7b`, valida la salida contra los IDs reales del catálogo y deja las consultas SPARQL al backend. La guía incluye configuración, arranque y pruebas. Esta versión procesa consultas independientes; el contexto conversacional y la adaptación visual de Angular quedan para después.
+
 ## Integrantes
 
 - Joel Robert Urday Jerí.
