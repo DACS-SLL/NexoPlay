@@ -1,0 +1,37 @@
+{
+  "generado_utc": "2026-12-05T05:53:37.343222+00:00",
+  "estado": "APROBADO",
+  "alcance": "Intérprete básico FastAPI/Ollama, integración Express y regresión del catálogo. Angular excluido.",
+  "modelo": "lfm3:1.7b",
+  "ollama": "Instancia dedicada en puerto 11435; la instancia existente no se modifica.",
+  "suites": [
+    {
+      "nombre": "Importadores y RDF",
+      "aprobadas": 17
+    },
+    {
+      "nombre": "Intérprete con HTTP simulado",
+      "aprobadas": 15
+    },
+    {
+      "nombre": "Backend y motor de recomendaciones",
+      "aprobadas": 17
+    },
+    {
+      "nombre": "Integración de los 200 juegos",
+      "aprobadas": 5
+    }
+  ],
+  "automatizadas_aprobadas": 54,
+  "automatizadas_fallidas": 0,
+  "casos_reales_validados": 9,
+  "evaluacion_real": "evaluacion_llm.json",
+  "metodo": "Ollama produce intención y referencias; el código conserva filtros explícitos y Express ejecuta SPARQL.",
+  "observaciones": [
+    "El caso aventura/Switch fue repetido tras corregir su normalización; se conserva el historial en la evaluación.",
+    "La primera ejecución concurrente de suites encontró timeouts al calentar Fuseki bajo carga del modelo; la ejecución posterior pasó.",
+    "Las pruebas ASGI se ejecutaron fuera del aislamiento por el mecanismo de E/S local de Windows.",
+    "La versión final se midió con el modelo cargado: no se certifica la latencia de un arranque frío.",
+    "Los casos de demostración no estiman precisión general; hay límites de vocabulario y no hay memoria conversacional."
+  ]
+}

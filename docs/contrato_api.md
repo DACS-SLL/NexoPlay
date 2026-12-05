@@ -27,6 +27,7 @@ curl http://127.0.0.1:3000/api/salud
 | `FUSEKI_QUERY_URL` | Endpoint de lectura, por defecto `http://127.0.0.1:3030/nexoplay/query`. |
 | `INTERPRETADOR_URL` | Endpoint HTTP del servicio de Daniel. Si está vacío, las demás rutas siguen operativas. |
 | `INTERPRETADOR_TOKEN` | Token opcional enviado al servicio de interpretación mediante `Authorization: Bearer …`. |
+| `INTERPRETADOR_TIMEOUT_MS` | Timeout del servicio, 180000 ms por defecto; entre 1000 y 180000. |
 
 Las variables del proceso tienen prioridad sobre `backend/.env`. El archivo `.env` se excluye de Git.
 
@@ -66,10 +67,12 @@ Express reenvía el texto validado al endpoint de Daniel como `POST` con `Conten
 {"intencion":"buscar","parametros":{"modo":"Cooperativo"}}
 {"intencion":"ficha","parametros":{"id":"HollowKnight"}}
 {"intencion":"relacionados","parametros":{"id":"HollowKnight"}}
+{"intencion":"relacionados","parametros":{"id":"HollowKnight","modo":"Cooperativo"}}
+{"intencion":"comparar","parametros":{"ids":["HollowKnight","Celeste"]}}
 {"intencion":"aclarar","mensaje":"¿En qué plataforma quieres jugar?"}
 ```
 
-`buscar` admite los mismos filtros de contenido que la ruta GET, con la paginación predeterminada. Para las primeras tres intenciones, Express valida los parámetros y añade `resultado` con la respuesta de la ruta equivalente. Si el ID interpretado no existe o una opción no pertenece al catálogo, responde con una aclaración. La intención `aclarar` se devuelve directamente. El servicio recibe texto y produce datos estructurados, y Express ejecuta exclusivamente sus plantillas de lectura.
+`buscar` admite los mismos filtros de contenido que la ruta GET, con la paginación predeterminada. `relacionados` admite `id` y filtros opcionales `genero`, `plataforma` y `modo`. `comparar` exige dos o tres IDs distintos en un arreglo. Express valida los parámetros y añade `resultado` con la respuesta de la ruta equivalente. Si un ID no existe o una opción no pertenece al catálogo, responde con una aclaración. `aclarar` se devuelve directamente. El [intérprete local FastAPI/Ollama](../interprete/README.md) recibe texto y produce datos estructurados; Express ejecuta exclusivamente sus plantillas de lectura. Esta etapa no mantiene historial ni genera explicaciones libres a partir de los resultados.
 
 ## Errores
 
@@ -82,7 +85,7 @@ Formato común: `{"error":{"codigo":"PARAMETROS_INVALIDOS","mensaje":"Hay parám
 | 413 | `CUERPO_DEMASIADO_GRANDE` |
 | 500 | `ERROR_INTERNO` |
 | 502 | `INTERPRETACION_INVALIDA` |
-| 503 | `FUSEKI_NO_DISPONIBLE`, `CATALOGO_VACIO`, `INTERPRETADOR_NO_CONFIGURADO` |
+| 503 | `FUSEKI_NO_DISPONIBLE`, `CATALOGO_VACIO`, `INTERPRETADOR_NO_CONFIGURADO`, `INTERPRETADOR_NO_DISPONIBLE` |
 
 ## Pruebas de integración
 

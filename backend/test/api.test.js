@@ -141,3 +141,19 @@ test('interpretación ejecuta intenciones válidas, pide aclaración y rechaza f
   assert.equal((await json('/api/interpretar', 400, { ...options, body: '{' })).error.codigo, 'PARAMETROS_INVALIDOS');
   assert.equal((await json('/api/interpretar', 413, { ...options, body: JSON.stringify({ texto: 'a'.repeat(9000) }) })).error.codigo, 'CUERPO_DEMASIADO_GRANDE');
 });
+
+test('interpretación conecta comparación y recomendaciones con preferencias validadas', async () => {
+  const options = { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ texto: 'Busca un juego' }) };
+  interpreterResponse = { intencion: 'comparar', parametros: { ids: ['Celeste', 'HollowKnight'] } };
+  const comparison = await json('/api/interpretar', 200, options);
+  assert.deepEqual(comparison.resultado.ids, ['Celeste', 'HollowKnight']);
+  interpreterResponse = { intencion: 'relacionados', parametros: { id: 'HollowKnight', modo: 'Cooperativo' } };
+  const filtered = await json('/api/interpretar', 200, options);
+  assert.equal(filtered.resultado.items.length, 3);
+  assert.ok(!filtered.resultado.items.some((game) => game.id === 'Celeste'));
+  interpreterResponse = { intencion: 'comparar', parametros: { ids: ['Celeste', 'NoExiste'] } };
+  assert.equal((await json('/api/interpretar', 200, options)).intencion, 'aclarar');
+  interpreterResponse = { intencion: 'comparar', parametros: { ids: ['Celeste', 'Celeste'] } };
+  assert.equal((await json('/api/interpretar', 502, options)).error.codigo, 'INTERPRETACION_INVALIDA');
+});
