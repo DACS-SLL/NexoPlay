@@ -134,18 +134,32 @@ def build():
     g.serialize(ROOT/'datos/nexoplay.ttl',format='turtle')
     g.serialize(ROOT/'ontologia/nexoplay.owl',format='pretty-xml')
 
+    construir_alineacion()
+    print('Generados: ontologia/nexoplay.owl, datos/nexoplay.ttl, datos/catalogo_prueba.ttl y datos/correspondencias.ttl')
+
+
+def construir_alineacion():
+    """Segundo vocabulario de prueba y correspondencias con NexoPlay.
+
+    Se puede ejecutar por separado (--solo-alineacion) para no sobrescribir la
+    ontología revisada en Protégé.
+    """
     c = graph()
     c.add((C.Ontologia,RDF.type,OWL.Ontology))
-    label(c,C.Ontologia,'Catálogo de prueba controlado',
-          'Vocabulario alternativo creado por el equipo para la práctica; no representa a RAWG ni a Steam como ontología oficial.')
+    label(c,C.Ontologia,'Catálogo de juegos digitales (vocabulario de prueba)',
+          'Vocabulario alternativo creado por el equipo para la práctica de alineación; no representa a RAWG ni a Steam como ontología oficial. '
+          'Su alcance es más amplio que el de NexoPlay: cataloga cualquier juego que se juega en un dispositivo electrónico.')
     for name, desc in [
-        ('JuegoDigital','Misma definición que nexo:Videojuego: obra digital de videojuego; los ejemplos son juegos base, no documentos ni DLC.'),
-        ('EntornoEjecucion','Misma definición que nexo:Plataforma: entorno donde el videojuego puede ejecutarse.')]:
+        ('JuegoDigital','Juego que se juega en un dispositivo electrónico. Incluye los videojuegos y también las versiones digitales de juegos '
+                        'que existen fuera del medio electrónico (ajedrez, solitario, póker, bingo, juegos de mesa). No incluye DLC, '
+                        'bandas sonoras ni software que no sea un juego.'),
+        ('EntornoEjecucion','Plataforma de hardware o sistema operativo donde se ejecuta un juego digital (por ejemplo, PC con Windows o '
+                            'Nintendo Switch). No representa tiendas, fabricantes ni servicios de suscripción.')]:
         c.add((C[name],RDF.type,OWL.Class)); label(c,C[name],name,desc)
     for name, dom, ran, kind, desc in [
-        ('compatibleCon',C.JuegoDigital,C.EntornoEjecucion,OWL.ObjectProperty,'Misma relación que nexo:disponibleEn: un juego puede ejecutarse en un entorno; no significa crossplay.'),
-        ('steamAppId',C.JuegoDigital,XSD.string,OWL.DatatypeProperty,'Mismo Steam App ID textual del juego base que nexo:idSteam.'),
-        ('paginaFicha',C.JuegoDigital,XSD.anyURI,OWL.DatatypeProperty,'URL del documento de catálogo que describe el juego; no es la identidad del videojuego.')]:
+        ('compatibleCon',C.JuegoDigital,C.EntornoEjecucion,OWL.ObjectProperty,'El juego digital puede ejecutarse en el entorno indicado; no significa crossplay ni disponibilidad comercial.'),
+        ('steamAppId',C.JuegoDigital,XSD.string,OWL.DatatypeProperty,'Steam App ID, como texto, de un juego digital publicado en Steam.'),
+        ('paginaFicha',C.JuegoDigital,XSD.anyURI,OWL.DatatypeProperty,'URL del documento de catálogo que describe el juego; no es la identidad del juego.')]:
         c.add((C[name],RDF.type,kind)); c.add((C[name],RDFS.domain,dom)); c.add((C[name],RDFS.range,ran)); label(c,C[name],name,desc)
     c.add((C.WindowsPC,RDF.type,OWL.NamedIndividual)); c.add((C.WindowsPC,RDF.type,C.EntornoEjecucion)); label(c,C.WindowsPC,'PC con Windows')
     for uri,title,steam in [(C.app367520,'Hollow Knight','367520'),(C.app504230,'Celeste','504230')]:
@@ -153,27 +167,45 @@ def build():
         c.add((uri,C.steamAppId,Literal(steam,datatype=XSD.string)))
         c.add((uri,C.compatibleCon,C.WindowsPC))
         c.add((uri,C.paginaFicha,Literal('https://store.steampowered.com/app/'+steam+'/',datatype=XSD.anyURI)))
+    # Individuo de control: es un juego digital, pero no un videojuego en el sentido de NexoPlay.
+    c.add((C.ajedrezDigital,RDF.type,OWL.NamedIndividual)); c.add((C.ajedrezDigital,RDF.type,C.JuegoDigital))
+    label(c,C.ajedrezDigital,'Ajedrez digital (ejemplo de control)',
+          'Ejemplo de control: versión digital de un juego que existe fuera del medio electrónico. Es un cat:JuegoDigital, '
+          'pero no un nexo:Videojuego. Sirve para comprobar que la alineación no lo clasifica como videojuego.')
+    c.add((C.ajedrezDigital,C.compatibleCon,C.WindowsPC))
     c.serialize(ROOT/'datos/catalogo_prueba.ttl',format='turtle')
 
     a=graph()
     a.add((N.Alineacion,RDF.type,OWL.Ontology))
-    label(a,N.Alineacion,'Alineación de NexoPlay con el catálogo de prueba',
-          'Correspondencias manuales basadas en definiciones coincidentes e identidades revisadas. Cargar junto con ambos vocabularios; no descarga imports.')
-    axiom(a,N.Videojuego,OWL.equivalentClass,C.JuegoDigital,
-          'Ambas clases designan obras digitales de videojuego con la misma extensión prevista; se excluyen fichas web, licencias y DLC como recursos de ejemplo.')
+    label(a,N.Alineacion,'Alineación de NexoPlay con el catálogo de juegos digitales',
+          'Correspondencias manuales. Se usa equivalencia solo cuando coinciden definición, extensión y dominio/rango; si un concepto '
+          'es más amplio se usa subclase o subpropiedad. Cargar junto con ambos vocabularios; no descarga imports.')
+    axiom(a,N.Videojuego,RDFS.subClassOf,C.JuegoDigital,
+          'Todo videojuego es un juego que se juega en un dispositivo electrónico, pero no todo juego digital es un videojuego: '
+          'cat:JuegoDigital también incluye versiones digitales de juegos que existen fuera del medio (ajedrez, póker, bingo), que '
+          'NexoPlay no cataloga. Por eso la relación es de inclusión y no de equivalencia.')
     axiom(a,N.Plataforma,OWL.equivalentClass,C.EntornoEjecucion,
-          'Ambas clases designan exactamente entornos de ejecución, no fabricantes ni tiendas.')
-    axiom(a,N.disponibleEn,OWL.equivalentProperty,C.compatibleCon,
-          'Mismo sentido juego-entorno, dominios y rangos equivalentes, y mismo criterio de ejecutabilidad; no se refiere a crossplay ni a disponibilidad comercial.')
-    axiom(a,N.idSteam,OWL.equivalentProperty,C.steamAppId,
-          'Ambas propiedades asignan el Steam App ID del mismo juego base como cadena de texto; no son identificadores de RAWG ni de otra tienda.')
+          'Ambas clases designan la misma categoría de cosas: el hardware o sistema operativo donde se ejecuta un juego. '
+          'Una plataforma no cambia según el tipo de juego que ejecuta, así que restringir el juego a videojuegos no restringe '
+          'la clase de entornos. Ninguna incluye tiendas, fabricantes ni servicios.')
+    axiom(a,N.disponibleEn,RDFS.subPropertyOf,C.compatibleCon,
+          'Expresan la misma relación juego-entorno, pero nexo:disponibleEn solo se aplica a videojuegos (dominio nexo:Videojuego) '
+          'y cat:compatibleCon a cualquier juego digital. Una equivalencia haría que todo juego con cat:compatibleCon se infiriera '
+          'como nexo:Videojuego por el dominio de nexo:disponibleEn.')
+    axiom(a,N.idSteam,RDFS.subPropertyOf,C.steamAppId,
+          'Mismo sistema de identificación (Steam App ID como texto), pero nexo:idSteam solo identifica videojuegos. '
+          'Por el mismo motivo de dominio que disponibleEn, se declara subpropiedad y no equivalencia.')
     for local,remote,steam in [(N.HollowKnight,C.app367520,'367520'),(N.Celeste,C.app504230,'504230')]:
         axiom(a,local,OWL.sameAs,remote,
               f'Revisión manual: ambos recursos designan el mismo juego base para PC con Steam App ID {steam}, misma ficha oficial y metadatos concordantes; no basta la coincidencia del nombre.')
     axiom(a,N.PCWindows,OWL.sameAs,C.WindowsPC,
           'Ambos recursos designan el mismo entorno PC con Windows por definición explícita del catálogo de prueba; no se identifica con Steam ni con cualquier plataforma PC.')
     a.serialize(ROOT/'datos/correspondencias.ttl',format='turtle')
-    print('Generados: ontologia/nexoplay.owl, datos/nexoplay.ttl, datos/catalogo_prueba.ttl y datos/correspondencias.ttl')
 
 if __name__ == '__main__':
-    build()
+    import sys
+    if '--solo-alineacion' in sys.argv:
+        construir_alineacion()
+        print('Generados: datos/catalogo_prueba.ttl y datos/correspondencias.ttl')
+    else:
+        build()

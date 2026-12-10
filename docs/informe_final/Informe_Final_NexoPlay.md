@@ -82,7 +82,7 @@ Diseñar e implementar una aplicación que utilice una ontología y tecnologías
 2. Diseñar una ontología OWL con las clases, propiedades de objeto y de datos e individuos que representan el dominio.
 3. Representar un catálogo de videojuegos reales en RDF/Turtle, coherente con la ontología y con la procedencia de cada dato.
 4. Implementar consultas SPARQL que respondan las preguntas del usuario: búsqueda con filtros, fichas, juegos relacionados y análisis del catálogo.
-5. Establecer correspondencias justificadas con otro vocabulario (`owl:equivalentClass`, `owl:equivalentProperty`, `owl:sameAs`) y enlaces documentales con las fuentes externas.
+5. Establecer correspondencias justificadas con otro vocabulario (equivalencia, inclusión o identidad, según lo que permitan las definiciones) y enlaces documentales con las fuentes externas.
 6. Consumir información de IGDB, Steam y RAWG mediante API REST, y de Wikidata mediante su endpoint SPARQL.
 7. Desarrollar una aplicación web que muestre el catálogo, ejecute las consultas SPARQL y evidencie la integración entre los datos propios y los externos.
 
@@ -245,32 +245,88 @@ La reificación permite responder «¿de dónde salió este dato?» sin cambiar 
 
 # Alineación de esquemas y vinculación de datos
 
-## Correspondencias con un segundo vocabulario
+## Vocabulario de comparación
 
-Para demostrar la integración de esquemas se definió un catálogo de prueba con un vocabulario propio (`cat:`, en `datos/catalogo_prueba.ttl`) y se establecieron correspondencias en `datos/correspondencias.ttl`. Cada una lleva su justificación en una anotación `owl:Axiom`.
+Para practicar la alineación se definió un segundo vocabulario, `cat:` (`datos/catalogo_prueba.ttl`), que representa un **catálogo general de juegos digitales**. Es un vocabulario de prueba creado por el equipo; no se atribuye a Steam ni a RAWG. Su alcance es más amplio que el de NexoPlay: cataloga cualquier juego que se juega en un dispositivo electrónico, incluidas las versiones digitales de juegos de mesa, de cartas o de azar.
 
-| Correspondencia | Justificación semántica |
+| Elemento de `cat:` | Definición (`rdfs:comment`) |
 |---|---|
-| `nexo:Videojuego owl:equivalentClass cat:JuegoDigital` | Ambos vocabularios definen la misma clase de obras de videojuego digital; ninguna incluye fichas o licencias. |
-| `nexo:Plataforma owl:equivalentClass cat:EntornoEjecucion` | Las dos designan entornos donde el juego se ejecuta, no fabricantes ni tiendas. |
-| `nexo:disponibleEn owl:equivalentProperty cat:compatibleCon` | Misma relación juego → entorno, mismo sentido y dominios/rangos equivalentes. No significa *crossplay*. |
-| `nexo:idSteam owl:equivalentProperty cat:steamAppId` | Mismo sistema de identificación y mismo tipo de valor: el Steam App ID del juego base. |
-| `nexo:HollowKnight owl:sameAs cat:app367520` | Mismo juego base: App ID 367520, ficha oficial y metadatos concordantes. |
-| `nexo:Celeste owl:sameAs cat:app504230` | Mismo juego base: App ID 504230, ficha oficial y metadatos concordantes. |
-| `nexo:PCWindows owl:sameAs cat:WindowsPC` | El catálogo de prueba define explícitamente el mismo entorno PC con Windows. |
+| `cat:JuegoDigital` | Juego que se juega en un dispositivo electrónico. Incluye los videojuegos y las versiones digitales de juegos que existen fuera del medio electrónico (ajedrez, solitario, póker, bingo). No incluye DLC ni software que no sea un juego. |
+| `cat:EntornoEjecucion` | Hardware o sistema operativo donde se ejecuta un juego digital. No representa tiendas, fabricantes ni servicios. |
+| `cat:compatibleCon` | Relación `JuegoDigital → EntornoEjecucion`: el juego puede ejecutarse en ese entorno. |
+| `cat:steamAppId` | Steam App ID, como texto, de un juego digital publicado en Steam. |
+| `cat:paginaFicha` | URL del documento que describe el juego (no es el juego). |
 
-Ninguna correspondencia se basa solo en la semejanza de nombres. Las identidades `owl:sameAs` se revisaron manualmente contrastando el identificador, el sistema que lo emite y el referente.
+Tiene cuatro individuos: Hollow Knight y Celeste tal como los describe ese catálogo, el entorno «PC con Windows» y un **ejemplo de control**, «Ajedrez digital», que es un juego digital pero no un videojuego. El ejemplo de control sirve para comprobar que la alineación no clasifica como videojuego algo que no lo es.
+
+En el avance, `cat:JuegoDigital` se había definido con la misma definición que `nexo:Videojuego`, lo que hacía la equivalencia trivial y artificial: un vocabulario construido para coincidir no demuestra nada. Por eso se redefinió con el significado habitual del término y se revisó cada correspondencia con el criterio siguiente.
+
+## Criterio para elegir el tipo de correspondencia
+
+Cada par candidato se evaluó con tres preguntas, en este orden:
+
+1. **¿Las definiciones designan lo mismo?** Se comparan las definiciones de ambos vocabularios, no los nombres.
+2. **¿Tienen la misma extensión?** Se busca un contraejemplo: un recurso que pertenezca a un concepto y no al otro. Si hay contraejemplo en un solo sentido, la relación es de **inclusión** (`rdfs:subClassOf` o `rdfs:subPropertyOf`); si no lo hay en ningún sentido, es **equivalencia**.
+3. **¿Son verdaderas las inferencias?** Una equivalencia funciona en los dos sentidos: todo lo que se afirma de un lado se hereda en el otro, incluidos los dominios y rangos. Se comprueba con el razonador que no aparezcan hechos falsos.
+
+| Par candidato | Contraejemplo encontrado | Correspondencia |
+|---|---|---|
+| `nexo:Videojuego` / `cat:JuegoDigital` | Ajedrez digital es juego digital y no videojuego. En sentido contrario no hay: todo videojuego se juega en un dispositivo electrónico. | `nexo:Videojuego rdfs:subClassOf cat:JuegoDigital` |
+| `nexo:Plataforma` / `cat:EntornoEjecucion` | Ninguno: un entorno es el mismo sea cual sea el juego que ejecuta, y ninguna clase incluye tiendas ni fabricantes. | `owl:equivalentClass` |
+| `nexo:disponibleEn` / `cat:compatibleCon` | «Ajedrez digital es compatible con PC» no puede expresarse con `disponibleEn`, cuyo dominio es `nexo:Videojuego`. | `nexo:disponibleEn rdfs:subPropertyOf cat:compatibleCon` |
+| `nexo:idSteam` / `cat:steamAppId` | Un juego de cartas publicado en Steam tendría `steamAppId`, pero no `idSteam`. | `nexo:idSteam rdfs:subPropertyOf cat:steamAppId` |
+| `nexo:HollowKnight` / `cat:app367520` | Mismo referente: Steam App ID 367520, ficha oficial y metadatos concordantes. | `owl:sameAs` |
+| `nexo:Celeste` / `cat:app504230` | Mismo referente: Steam App ID 504230, ficha oficial y metadatos concordantes. | `owl:sameAs` |
+| `nexo:PCWindows` / `cat:WindowsPC` | Ambos designan el entorno PC con Windows; ninguno representa la tienda Steam. | `owl:sameAs` |
+
+El archivo `datos/correspondencias.ttl` contiene estas siete afirmaciones. Cada una lleva su justificación en una anotación `owl:Axiom`:
+
+```turtle
+nexo:Videojuego   rdfs:subClassOf     cat:JuegoDigital .
+nexo:Plataforma   owl:equivalentClass cat:EntornoEjecucion .
+nexo:disponibleEn rdfs:subPropertyOf  cat:compatibleCon .
+nexo:idSteam      rdfs:subPropertyOf  cat:steamAppId .
+nexo:HollowKnight owl:sameAs cat:app367520 .
+nexo:Celeste      owl:sameAs cat:app504230 .
+nexo:PCWindows    owl:sameAs cat:WindowsPC .
+
+[] a owl:Axiom ;
+   owl:annotatedSource nexo:Videojuego ;
+   owl:annotatedProperty rdfs:subClassOf ;
+   owl:annotatedTarget cat:JuegoDigital ;
+   rdfs:comment "Todo videojuego es un juego que se juega en un dispositivo
+     electrónico, pero no todo juego digital es un videojuego..."@es .
+```
+
+## Por qué Videojuego no es equivalente a JuegoDigital
+
+Un **videojuego** es un juego creado para el medio electrónico: sus reglas, su mundo y su forma de interacción existen solo en el software. Un **juego digital** es cualquier juego que se juega en un dispositivo, incluidas las adaptaciones de juegos que existen fuera de él, como el ajedrez, el póker o el solitario, cuyas reglas no dependen del programa. Por eso todo videojuego es un juego digital, pero no todo juego digital es un videojuego. NexoPlay cataloga solo videojuegos: sus géneros (plataformas, metroidvania, rol), sus modos y su sistema de recomendaciones están pensados para ese tipo de obra.
+
+El límite entre ambos conceptos no siempre es nítido: un ajedrez con campaña narrativa y diseño propio podría considerarse videojuego. Justamente por eso solo se afirma el sentido que se cumple en todos los casos (todo `nexo:Videojuego` es `cat:JuegoDigital`) y no el contrario. Esta jerarquía coincide con la de vocabularios reales: en schema.org, `VideoGame` es un subtipo de `Game` (Schema.org, 2026).
+
+**Consecuencias de la jerarquía.**
+
+- **Lo que se gana.** Una aplicación que use el vocabulario `cat:` ve los cinco juegos de NexoPlay como juegos digitales, con sus entornos (`compatibleCon`) y su Steam App ID, sin duplicar datos.
+- **Lo que no ocurre.** Un `cat:JuegoDigital` no pasa a ser `nexo:Videojuego`. Solo entra al catálogo si existe un `owl:sameAs` revisado, como en Hollow Knight y Celeste. Así el catálogo de NexoPlay no se contamina con recursos que no son videojuegos.
+- **Efecto sobre las propiedades.** La jerarquía entre clases obliga a usar subpropiedades. Si se declarara `nexo:disponibleEn owl:equivalentProperty cat:compatibleCon`, el triple `cat:ajedrezDigital cat:compatibleCon cat:WindowsPC` implicaría `cat:ajedrezDigital nexo:disponibleEn cat:WindowsPC` y, por el dominio de `disponibleEn`, `cat:ajedrezDigital a nexo:Videojuego`, que es falso. Ese es el error que habría producido la alineación del avance con un ejemplo como este; la prueba lo reproduce a propósito (sección 8.4).
+
+Por esta razón **no se declara ningún `owl:equivalentProperty`**: los pares candidatos tienen el mismo significado, pero distinto alcance. El enunciado no exige usar todos los mecanismos y advierte contra las correspondencias artificiales; forzar esta habría producido inferencias falsas.
 
 ## Verificación con un razonador
 
-RDFLib no aplica por sí mismo el significado de `owl:sameAs` ni de las equivalencias. `src/prueba_rdflib.py` carga los dos catálogos y las correspondencias, y ejecuta la consulta Q5 («fichas del catálogo de prueba asociadas a juegos de NexoPlay») antes y después del cierre deductivo:
+RDFLib no aplica por sí mismo el significado de `rdfs:subClassOf`, `owl:sameAs` ni de las equivalencias. `src/prueba_rdflib.py` carga los dos vocabularios y las correspondencias, calcula el cierre deductivo OWL-RL y comprueba cuatro cosas (el procedimiento completo está en la sección 12.1):
 
 ```python
 from owlrl import DeductiveClosure, OWLRL_Semantics
 DeductiveClosure(OWLRL_Semantics).expand(grafo_integrado)
 ```
 
-Antes del razonamiento Q5 devuelve **0 filas**; después devuelve **2** (Hollow Knight y Celeste con sus fichas). Esto demuestra que las correspondencias tienen efecto: el razonador propaga las propiedades de un recurso a su equivalente.
+1. **La jerarquía funciona en el sentido correcto.** Sin usar `sameAs`, el razonador infiere `nexo:HollowKnight a cat:JuegoDigital`, `nexo:HollowKnight cat:compatibleCon nexo:PCWindows` y su `cat:steamAppId`.
+2. **No funciona en el sentido incorrecto.** Ni el ejemplo de control ni `cat:app367520` (sin `sameAs`) se infieren como `nexo:Videojuego`.
+3. **Contraejemplo.** Sobre una copia aparte se declaran las equivalencias descartadas (`Videojuego ≡ JuegoDigital`, `disponibleEn ≡ compatibleCon`) y se comprueba que el razonador clasifica el ajedrez como videojuego. Así queda demostrado por qué se descartaron.
+4. **Integración por identidad.** La consulta Q5 («fichas del catálogo de prueba asociadas a juegos de NexoPlay») pasa de **0 a 2 filas**. La consulta Q6 (juegos digitales y si son videojuegos) pasa de 3 a 6 filas: los cinco juegos de NexoPlay aparecen como juegos digitales y videojuegos, y el ajedrez sigue apareciendo como no videojuego.
+
+![Figura 7. Consultas Q5 y Q6 antes y después del cierre OWL-RL (`resultados/reporte_ejecucion.html`).](img/python_integracion.png){width=5.4in}
 
 ## Vinculación con las fuentes externas
 
@@ -408,7 +464,7 @@ ORDER BY DESC(?juegos) ?genero
 
 **Resultado:** Aventura 115, Acción 113, Disparos 60, Rol 51, Rompecabezas 32, Estrategia 31, Plataformas 31, Carreras 28, Simulación 26, Deportes 18, Lucha 18, Hack and slash 16, Arcade 10.
 
-![Figura 7. Ejecución de C6 en la interfaz web de Apache Jena Fuseki.](img/sparql_fuseki_generos.png){width=6in}
+![Figura 8. Ejecución de C6 en la interfaz web de Apache Jena Fuseki.](img/sparql_fuseki_generos.png){width=6in}
 
 ## C7. Grafo de afinidad (`analisis_afinidad.rq`)
 
@@ -431,7 +487,7 @@ WHERE {
 
 ## Consultas de verificación con RDFLib
 
-Además, `src/prueba_rdflib.py` ejecuta cinco consultas sobre el grafo curado sin necesidad de Fuseki:
+Además, `src/prueba_rdflib.py` ejecuta seis consultas sobre el grafo curado sin necesidad de Fuseki. Su procedimiento se explica en la sección 12.1.
 
 | Consulta | Resultado obtenido |
 |---|---|
@@ -439,9 +495,8 @@ Además, `src/prueba_rdflib.py` ejecuta cinco consultas sobre el grafo curado si
 | Q2: cooperativos en PC | Portal 2, Stardew Valley, Terraria |
 | Q3: recorrido de subgéneros | Celeste, Hollow Knight |
 | Q4: relacionados con Hollow Knight | Celeste (Plataformas, Acción), Terraria (Aventura) |
-| Q5: integración antes / después de OWL-RL | 0 filas / 2 filas |
-
-![Figura 8. Salida de las consultas de verificación (`resultados/reporte_ejecucion.html`).](../capturas/04_python_consultas.png){width=5.6in}
+| Q5: fichas integradas antes / después de OWL-RL | 0 filas / 2 filas |
+| Q6: juegos digitales antes / después de OWL-RL | 3 filas / 6 filas; el ajedrez de control no es videojuego |
 
 # Integración de la fuente externa
 
@@ -554,7 +609,7 @@ Todas las pruebas se ejecutaron el 10 de diciembre de 2026 en Windows 11 con Pyt
 
 | Conjunto de pruebas | Qué verifica | Resultado |
 |---|---|---|
-| `src/prueba_rdflib.py` | Isomorfismo OWL ↔ Turtle, tipos, dominios y rangos, Q1–Q5, alineación y cierre OWL-RL | `ESTADO: CORRECTO` |
+| `src/prueba_rdflib.py` | Isomorfismo OWL ↔ Turtle, tipos, dominios y rangos, edición, Q1–Q6, alineación y cierre OWL-RL | `ESTADO: CORRECTO` |
 | `tests/`, `interprete/tests` (pytest) | Importador sin red, desambiguación, caché, errores HTTP sin filtrar secretos; intérprete y validación de intenciones | 32 aprobadas |
 | `backend/test/*.test.js` (dataset de 5 juegos) | Contrato de la API, validación de parámetros, errores 400/404/503, recomendaciones y comparación | 17/17 |
 | `backend/test/catalogo-ampliado.integration.js` | Consultas sobre los 200 juegos: totales, filtros, fichas y relacionados | 5/5 |
@@ -563,20 +618,89 @@ Todas las pruebas se ejecutaron el 10 de diciembre de 2026 en Windows 11 con Pyt
 | `scripts/evidencia_consultas.py` | Ejecución de C1–C7 sobre Fuseki | 7/7, entre 7 y 142 ms |
 | Prueba manual en el navegador | Catálogo, filtros, ficha, conexiones y asistente con el modelo local | Correcto; el asistente respondió en unos 13 s |
 
-**Resultados relevantes.**
+## Procedimiento de la verificación semántica con Python y RDFLib
+
+`src/prueba_rdflib.py` es la prueba principal del modelo semántico. No usa Fuseki, Internet ni modelos de lenguaje: solo los archivos del repositorio. Por eso cualquiera puede repetirla:
+
+```
+python -m pip install -r requirements.txt
+python src/prueba_rdflib.py
+```
+
+Cada comprobación pasa por una función `require(condición, mensaje)`. Si una falla, el script se detiene con ese mensaje y **no genera el reporte**. Por lo tanto, que exista `reporte_ejecucion.html` con «ESTADO: CORRECTO» significa que se superaron todas las comprobaciones. El proceso tiene diez etapas.
+
+**1. Carga y normalización de los dos formatos.** Se leen `datos/nexoplay.ttl` (Turtle) y `ontologia/nexoplay.owl` (RDF/XML guardado por Protégé) con `Graph().parse()`. Protégé omite el tipo `xsd:string` en los textos simples; según RDF 1.1, un literal sin tipo ni idioma es `xsd:string`. La función `normalizar_literales` lo hace explícito para poder comparar ambos grafos. *Resultado:* dos grafos de 287 triples.
+
+**2. Isomorfismo entre OWL y Turtle.** `rdflib.compare.isomorphic` compara los grafos teniendo en cuenta los nodos en blanco, cuyos identificadores cambian entre archivos. Garantiza que el archivo editado en Protégé y el Turtle que usan las consultas describen el mismo modelo. *Resultado:* isomorfos.
+
+**3. Conteo del esquema.** Se cuentan las clases, propiedades de objeto, propiedades de datos e individuos del espacio `nexo:` mediante `g.subjects(RDF.type, OWL.Class)` y equivalentes. *Resultado:* 6 clases, 6 propiedades de objeto, 8 de datos, 25 individuos y 5 videojuegos, por encima de los mínimos del enunciado.
+
+**4. Validación de dominios, rangos y literales.** En OWL, `rdfs:domain` y `rdfs:range` no validan: un triple mal hecho no da error, sino que hace inferir un tipo equivocado. El script los convierte en comprobaciones explícitas:
+
+```python
+for prop in object_props:
+    dom, ran = base.value(prop, RDFS.domain), base.value(prop, RDFS.range)
+    for s, o in base.subject_objects(prop):
+        require((s, RDF.type, dom) in base and (o, RDF.type, ran) in base, ...)
+for prop in data_props:
+    for s, o in base.subject_objects(prop):
+        require(o.datatype == base.value(prop, RDFS.range) and not o.ill_typed, ...)
+```
+
+*Resultado:* todas las relaciones unen recursos del tipo declarado y todos los literales tienen el tipo correcto y un valor válido (por ejemplo, fechas `xsd:date` bien formadas).
+
+**5. Completitud de los individuos.** Se comprueba que cada uno de los cinco videojuegos tenga nombre, Steam App ID, fecha, género, plataforma, desarrollador, distribuidor y modo. *Resultado:* ninguno incompleto.
+
+**6. Recorrido del grafo.** `base.predicate_objects(nexo:HollowKnight)` obtiene todas las propiedades del juego. El recorrido se guarda en `validacion.json` (campo `recorrido_HollowKnight`).
+
+**7. Manipulación del grafo.** Sobre una **copia**, para no alterar los archivos, se añade una anotación `rdfs:comment` y se comprueba que el grafo tiene un triple más. Luego se recupera el Steam App ID con `g.value()`, se elimina la anotación y se comprueba que la copia vuelve a ser isomorfa al original. Así se demuestran las operaciones de inserción, consulta y borrado de RDFLib.
+
+**8. Consultas SPARQL sobre el grafo curado.** `Graph.query()` ejecuta Q1–Q4 y el script compara cada resultado con el valor esperado, calculado a mano a partir de los datos:
+
+| Consulta | Qué demuestra | Esperado y obtenido |
+|---|---|---|
+| Q1 | Recuperar instancias con sus atributos | 5 juegos con fecha |
+| Q2 | Combinar dos relaciones (plataforma y modo) | Portal 2, Stardew Valley, Terraria |
+| Q3 | Ruta de propiedad `perteneceAGenero/subgeneroDe*` | Celeste y Hollow Knight (este, por ser Metroidvania) |
+| Q4 | Agregación con `GROUP_CONCAT` para explicar la relación | Celeste (Plataformas, Acción), Terraria (Aventura) |
+
+**9. Integración y razonamiento.** Es la parte que usa la alineación (sección 8):
+
+a. Se cargan `datos/catalogo_prueba.ttl` y `datos/correspondencias.ttl` y se cuentan las correspondencias por tipo: 1 `equivalentClass`, 0 `equivalentProperty`, 1 `subClassOf`, 2 `subPropertyOf` y 3 `sameAs`. Además se comprueba que no exista `Videojuego ≡ JuegoDigital`.
+
+b. Antes de confiar en los `owl:sameAs`, se comprueba que el Steam App ID de cada par coincida en ambos vocabularios. Si no coincidiera, el script se detiene.
+
+c. Se calcula el cierre **sin los `sameAs`**, para aislar el efecto del esquema, y se comprueba la jerarquía en ambos sentidos (sección 8.4).
+
+d. Sobre otra copia se declaran las equivalencias descartadas y se comprueba que producen el error esperado: el ajedrez de control pasa a ser `nexo:Videojuego`.
+
+e. Se ejecutan Q5 y Q6 sobre la unión de los grafos antes y después del cierre completo. Q5 pasa de 0 a 2 filas y Q6 de 3 a 6, con el ajedrez como único no videojuego. El grafo pasa de 376 a 971 triples. Ese aumento incluye los triples axiomáticos que OWL-RL añade sobre el propio vocabulario, así que no equivale a datos nuevos.
+
+**10. Salidas.** El script genera cuatro archivos en `resultados/`:
+
+- `validacion.json`: resumen, verificaciones y filas de cada consulta.
+- `salida_prueba.txt`: la misma salida de la consola.
+- `reporte_ejecucion.html`: el reporte que se muestra en las figuras 7 y 13.
+- `grafo_integrado_inferido.ttl`: el grafo resultante del razonamiento, para revisarlo en Protégé o en Fuseki.
+
+El script tiene un límite, y lo declara en el propio reporte: OWL-RL calcula consecuencias, pero **no es un verificador completo de consistencia OWL DL**. Esa comprobación requiere un razonador OWL DL, como HermiT, que se puede ejecutar desde Protégé.
+
+![Figura 13. Resumen de la ejecución de `src/prueba_rdflib.py` (10/12/2026, Python 3.14.6).](img/python_resumen.png){width=5.4in}
+
+## Resultados relevantes
+
 
 - La jerarquía de géneros aporta resultados que una búsqueda literal no encontraría: Hollow Knight se relaciona con 154 juegos gracias a `subgeneroDe*`, frente a 120 si solo se usan sus géneros directos (34 conexiones más).
-- Las correspondencias OWL tienen un efecto medible: Q5 pasa de 0 a 2 resultados tras el razonamiento.
+- Las correspondencias OWL tienen un efecto medible y acotado: Q5 pasa de 0 a 2 resultados tras el razonamiento, y la jerarquía `Videojuego ⊑ JuegoDigital` no clasifica como videojuego al ejemplo de control.
 - La importación cubre el 100 % de los juegos con género, modo y portada, sin incidencias abiertas.
 - Las consultas responden en milisegundos sobre 30 894 triples, suficiente para una interfaz interactiva.
 
-![Figura 13. Resumen de `resultados/reporte_ejecucion.html` registrado en el avance (Python 3.12.14); la ejecución del 10/12/2026 con Python 3.14.6 obtuvo el mismo resultado.](../capturas/03_python_resumen.png){width=5.4in}
 
 # Conclusiones
 
 1. **La ontología aporta significado que se aprovecha en las consultas.** La relación `subgeneroDe` y las rutas de propiedad de SPARQL permiten responder «juegos parecidos a este» con una explicación (los géneros compartidos), algo que un esquema relacional plano no expresa sin código adicional.
 2. **RDF facilita integrar fuentes heterogéneas.** Datos de IGDB, Steam, RAWG y Wikidata conviven en un mismo grafo bajo un vocabulario común, y las mismas consultas sirven para los juegos curados y los importados.
-3. **La vinculación exige criterio, no solo herramientas.** `owl:sameAs` es potente y por eso peligroso: se reservó para identidades verificadas y se usó `rdfs:seeAlso` para enlazar documentos. El razonador OWL-RL mostró que las correspondencias propagan hechos, lo que confirma la importancia de justificarlas.
+3. **La vinculación exige criterio, no solo herramientas.** Dos conceptos con nombres parecidos no son necesariamente equivalentes: `Videojuego` y `JuegoDigital` se relacionan por inclusión, y esa jerarquía obligó a usar subpropiedades. `owl:sameAs` se reservó para identidades verificadas y se usó `rdfs:seeAlso` para enlazar documentos. El razonador OWL-RL mostró que una equivalencia mal elegida propaga hechos falsos, lo que confirma la importancia de justificar cada correspondencia.
 4. **La procedencia es parte del modelo.** Registrar la fuente de cada afirmación permite que la aplicación cite de dónde viene cada dato y que el catálogo se audite.
 5. **Un modelo de lenguaje puede convivir con la Web Semántica sin reemplazarla.** El asistente solo interpreta la intención del usuario; los resultados siempre salen de SPARQL sobre el grafo, por lo que no inventa juegos.
 
@@ -597,6 +721,8 @@ Beckett, D., Berners-Lee, T., Prud'hommeaux, E., & Carothers, G. (Eds.). (2014).
 DCMI Usage Board. (2020). *DCMI metadata terms*. Dublin Core Metadata Initiative. <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/>
 
 RDFLib Team. (2026). *RDFLib documentation*. <https://rdflib.readthedocs.io/>
+
+Schema.org. (2026). *VideoGame* (versión 30.1). <https://schema.org/VideoGame>
 
 Herman, I. (2026). *OWL-RL: A simple implementation of the OWL 2 RL profile*. <https://owl-rl.readthedocs.io/>
 

@@ -17,7 +17,8 @@ from owlrl import DeductiveClosure, OWLRL_Semantics
 ROOT = Path(__file__).resolve().parents[1]
 N = Namespace('https://example.org/nexoplay#')
 C = Namespace('https://example.org/catalogo-prueba#')
-PREFIX = 'PREFIX nexo: <https://example.org/nexoplay#>\nPREFIX cat: <https://example.org/catalogo-prueba#>\n'
+PREFIX = ('PREFIX nexo: <https://example.org/nexoplay#>\nPREFIX cat: <https://example.org/catalogo-prueba#>\n'
+          'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n')
 
 QUERIES = {
     'Q1_catalogo': '''SELECT ?nombre ?fecha WHERE {
@@ -46,8 +47,17 @@ QUERIES = {
     'Q5_integracion_identidad': '''SELECT DISTINCT ?nombre ?ficha WHERE {
         VALUES ?juego { nexo:HollowKnight nexo:Celeste }
         ?juego nexo:nombre ?nombre; cat:paginaFicha ?ficha.
+    } ORDER BY ?nombre''',
+    # Juegos digitales del grafo integrado e indicación de si también son videojuegos.
+    'Q6_jerarquia_alineacion': '''SELECT DISTINCT ?nombre ?esVideojuego WHERE {
+        ?juego a cat:JuegoDigital.
+        OPTIONAL { ?juego nexo:nombre ?n }
+        OPTIONAL { ?juego rdfs:label ?l }
+        BIND(STR(COALESCE(?n, ?l)) AS ?nombre)
+        BIND(EXISTS { ?juego a nexo:Videojuego } AS ?esVideojuego)
     } ORDER BY ?nombre'''
 }
+INTEGRACION = ('Q5', 'Q6')
 
 def require(condition, message):
     if not condition:
@@ -120,7 +130,7 @@ def main():
     edited.remove(temporary)
     require(isomorphic(base,edited),'La copia debe volver a su estado inicial.')
 
-    results={name:query(base,body) for name,body in QUERIES.items() if not name.startswith('Q5')}
+    results={name:query(base,body) for name,body in QUERIES.items() if not name.startswith(INTEGRACION)}
     require(len(results['Q1_catalogo'])==5,'Q1: se esperaban cinco juegos.')
     expected = {
         'Q2_cooperativos_pc': {'Portal 2','Stardew Valley','Terraria'},
@@ -133,8 +143,13 @@ def main():
     links=Graph().parse(ROOT/'datos/correspondencias.ttl',format='turtle')
     equiv_classes=list(links.triples((None,OWL.equivalentClass,None)))
     equiv_props=list(links.triples((None,OWL.equivalentProperty,None)))
+    sub_classes=list(links.triples((None,RDFS.subClassOf,None)))
+    sub_props=list(links.triples((None,RDFS.subPropertyOf,None)))
     same_as=list(links.triples((None,OWL.sameAs,None)))
-    require(len(equiv_classes)==2 and len(equiv_props)==2 and len(same_as)==3,'Revisar las correspondencias explícitas.')
+    require(len(equiv_classes)==1 and len(equiv_props)==0 and len(sub_classes)==1
+            and len(sub_props)==2 and len(same_as)==3,'Revisar las correspondencias explícitas.')
+    require((N.Videojuego,OWL.equivalentClass,C.JuegoDigital) not in links,
+            'Videojuego y JuegoDigital no son equivalentes: se espera subClassOf.')
 
     # Verificar los criterios de identidad de los dos juegos antes del razonamiento.
     for local,remote,identifier in [(N.HollowKnight,C.app367520,'367520'),(N.Celeste,C.app504230,'504230')]:
@@ -148,9 +163,23 @@ def main():
     for triple in same_as:
         schema_only.remove(triple)
     DeductiveClosure(OWLRL_Semantics).expand(schema_only)
-    require((C.app367520,RDF.type,N.Videojuego) in schema_only,'No se aplicó equivalentClass.')
-    require((C.app367520,N.disponibleEn,C.WindowsPC) in schema_only,'No se aplicó equivalentProperty.')
-    require((C.app367520,N.idSteam,Literal('367520',datatype=XSD.string)) in schema_only,'No se alineó idSteam.')
+    # Sentido permitido: lo local se vuelve visible en el vocabulario más amplio.
+    require((N.HollowKnight,RDF.type,C.JuegoDigital) in schema_only,'No se aplicó subClassOf.')
+    require((N.HollowKnight,C.compatibleCon,N.PCWindows) in schema_only,'No se aplicó subPropertyOf (disponibleEn).')
+    require((N.HollowKnight,C.steamAppId,Literal('367520',datatype=XSD.string)) in schema_only,'No se aplicó subPropertyOf (idSteam).')
+    require((C.WindowsPC,RDF.type,N.Plataforma) in schema_only,'No se aplicó equivalentClass.')
+    # Sentido no permitido: un juego digital cualquiera no se convierte en videojuego.
+    require((C.ajedrezDigital,RDF.type,N.Videojuego) not in schema_only,'El ejemplo de control no debe ser videojuego.')
+    require((C.app367520,RDF.type,N.Videojuego) not in schema_only,'Sin sameAs, la ficha externa no debe ser videojuego.')
+
+    # Contraejemplo: con las equivalencias descartadas, el razonador clasificaría mal el ejemplo de control.
+    rechazada=copy_graph(base)
+    rechazada += external
+    rechazada.add((N.Videojuego,OWL.equivalentClass,C.JuegoDigital))
+    rechazada.add((N.disponibleEn,OWL.equivalentProperty,C.compatibleCon))
+    DeductiveClosure(OWLRL_Semantics).expand(rechazada)
+    require((C.ajedrezDigital,RDF.type,N.Videojuego) in rechazada,
+            'El contraejemplo debía mostrar el error de la equivalencia descartada.')
 
     merged=copy_graph(base)
     merged += external
@@ -158,12 +187,20 @@ def main():
     explicit_size=len(merged)
     before=query(merged,QUERIES['Q5_integracion_identidad'])
     require(before==[],'Q5 debe tener cero filas antes de aplicar razonamiento.')
+    jerarquia_antes=query(merged,QUERIES['Q6_jerarquia_alineacion'])
     inferred=copy_graph(merged)
     DeductiveClosure(OWLRL_Semantics).expand(inferred)
     after=query(inferred,QUERIES['Q5_integracion_identidad'])
     require({r['nombre'] for r in after}=={'Celeste','Hollow Knight'},'Q5 debe recuperar las dos fichas integradas.')
+    require((C.ajedrezDigital,RDF.type,N.Videojuego) not in inferred,'El ejemplo de control no debe ser videojuego.')
+    jerarquia=query(inferred,QUERIES['Q6_jerarquia_alineacion'])
+    videojuegos={r['nombre'] for r in jerarquia if r['esVideojuego']=='true'}
+    require(len(jerarquia_antes)==3 and len(jerarquia)==6,'Q6: se esperaban 3 juegos digitales antes y 6 después.')
+    require(videojuegos=={'Celeste','Hollow Knight','Portal 2','Stardew Valley','Terraria'},'Q6: videojuegos inesperados.')
     results['Q5_antes_OWL_RL']=before
     results['Q5_despues_OWL_RL']=after
+    results['Q6_antes_OWL_RL']=jerarquia_antes
+    results['Q6_despues_OWL_RL']=jerarquia
     inferred.serialize(out/'grafo_integrado_inferido.ttl',format='turtle')
 
     report={
@@ -174,18 +211,22 @@ def main():
                    'videojuegos':len(games),'triples_locales':len(base),
                    'triples_catalogo_prueba':len(external),'triples_correspondencias':len(links),
                    'equivalentClass':len(equiv_classes),'equivalentProperty':len(equiv_props),
+                   'subClassOf':len(sub_classes),'subPropertyOf':len(sub_props),
                    'sameAs_explicitos':len(same_as),'triples_integrados_antes':explicit_size,
                    'triples_integrados_despues':len(inferred)},
         'verificaciones':{'owl_ttl_isomorfos':True,'dominios_y_rangos_explicitos':True,
                           'literales_tipados':True,'insercion_recuperacion_eliminacion':True,
-                          'alineacion_sin_sameAs':True,'identidad_con_id_revisado':True},
+                          'alineacion_sin_sameAs':True,'identidad_con_id_revisado':True,
+                          'jerarquia_en_un_solo_sentido':True,'contraejemplo_equivalencia_descartada':True},
         'consultas':results,'recorrido_HollowKnight':visited,
         'nota':'RDFLib no aplica inferencias OWL automáticamente. El cierre se calcula explícitamente con owlrl; no es una comprobación general de consistencia OWL DL.'}
     (out/'validacion.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     lines=['NEXOPLAY | PRUEBA PYTHON + RDFLIB','ESTADO: CORRECTO',
            f"Python {report['entorno']['python']} | RDFLib {version('rdflib')} | OWL-RL {version('owlrl')}"]
     for key,value in report['resumen'].items(): lines.append(f'{key}: {value}')
-    lines += ['','Verificaciones: todas correctas.','Edición: añadir -> recuperar -> eliminar; grafo original intacto.']
+    lines += ['','Verificaciones: todas correctas.','Edición: añadir -> recuperar -> eliminar; grafo original intacto.',
+              'Alineación: Videojuego subClassOf JuegoDigital; el ejemplo de control no se clasifica como videojuego.']
+    resumen_fin=len(lines)
     for name,rows in results.items():
         lines += ['',f'{name}: {len(rows)} fila(s)']
         lines += [' | '.join(f'{k}={v}' for k,v in row.items()) for row in rows]
@@ -196,7 +237,7 @@ def main():
           '<h1>NexoPlay | evidencia de ejecución de Python</h1>',
           '<p class="ok"><b>ESTADO: CORRECTO.</b> Carga, recorrido, SPARQL, edición e integración verificadas.</p>',
           '<p>Este reporte se genera únicamente después de superar las comprobaciones del script.</p>',
-          '<pre>'+escape('\n'.join(lines[:19]))+'</pre>']
+          '<pre>'+escape('\n'.join(lines[:resumen_fin]))+'</pre>']
     for name,rows in results.items():
         html.append('<h2>'+escape(name)+f' ({len(rows)} filas)</h2>')
         if rows:

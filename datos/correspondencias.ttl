@@ -4,8 +4,8 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 nexo:Alineacion a owl:Ontology ;
-    rdfs:label "Alineación de NexoPlay con el catálogo de prueba"@es ;
-    rdfs:comment "Correspondencias manuales basadas en definiciones coincidentes e identidades revisadas. Cargar junto con ambos vocabularios; no descarga imports."@es .
+    rdfs:label "Alineación de NexoPlay con el catálogo de juegos digitales"@es ;
+    rdfs:comment "Correspondencias manuales. Se usa equivalencia solo cuando coinciden definición, extensión y dominio/rango; si un concepto es más amplio se usa subclase o subpropiedad. Cargar junto con ambos vocabularios; no descarga imports."@es .
 
 nexo:Celeste owl:sameAs cat:app504230 .
 
@@ -15,17 +15,17 @@ nexo:PCWindows owl:sameAs cat:WindowsPC .
 
 nexo:Plataforma owl:equivalentClass cat:EntornoEjecucion .
 
-nexo:Videojuego owl:equivalentClass cat:JuegoDigital .
+nexo:Videojuego rdfs:subClassOf cat:JuegoDigital .
 
-nexo:disponibleEn owl:equivalentProperty cat:compatibleCon .
+nexo:disponibleEn rdfs:subPropertyOf cat:compatibleCon .
 
-nexo:idSteam owl:equivalentProperty cat:steamAppId .
+nexo:idSteam rdfs:subPropertyOf cat:steamAppId .
 
 [] a owl:Axiom ;
-    rdfs:comment "Ambas clases designan exactamente entornos de ejecución, no fabricantes ni tiendas."@es ;
-    owl:annotatedProperty owl:equivalentClass ;
-    owl:annotatedSource nexo:Plataforma ;
-    owl:annotatedTarget cat:EntornoEjecucion .
+    rdfs:comment "Todo videojuego es un juego que se juega en un dispositivo electrónico, pero no todo juego digital es un videojuego: cat:JuegoDigital también incluye versiones digitales de juegos que existen fuera del medio (ajedrez, póker, bingo), que NexoPlay no cataloga. Por eso la relación es de inclusión y no de equivalencia."@es ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource nexo:Videojuego ;
+    owl:annotatedTarget cat:JuegoDigital .
 
 [] a owl:Axiom ;
     rdfs:comment "Ambos recursos designan el mismo entorno PC con Windows por definición explícita del catálogo de prueba; no se identifica con Steam ni con cualquier plataforma PC."@es ;
@@ -34,10 +34,22 @@ nexo:idSteam owl:equivalentProperty cat:steamAppId .
     owl:annotatedTarget cat:WindowsPC .
 
 [] a owl:Axiom ;
+    rdfs:comment "Expresan la misma relación juego-entorno, pero nexo:disponibleEn solo se aplica a videojuegos (dominio nexo:Videojuego) y cat:compatibleCon a cualquier juego digital. Una equivalencia haría que todo juego con cat:compatibleCon se infiriera como nexo:Videojuego por el dominio de nexo:disponibleEn."@es ;
+    owl:annotatedProperty rdfs:subPropertyOf ;
+    owl:annotatedSource nexo:disponibleEn ;
+    owl:annotatedTarget cat:compatibleCon .
+
+[] a owl:Axiom ;
     rdfs:comment "Revisión manual: ambos recursos designan el mismo juego base para PC con Steam App ID 504230, misma ficha oficial y metadatos concordantes; no basta la coincidencia del nombre."@es ;
     owl:annotatedProperty owl:sameAs ;
     owl:annotatedSource nexo:Celeste ;
     owl:annotatedTarget cat:app504230 .
+
+[] a owl:Axiom ;
+    rdfs:comment "Ambas clases designan la misma categoría de cosas: el hardware o sistema operativo donde se ejecuta un juego. Una plataforma no cambia según el tipo de juego que ejecuta, así que restringir el juego a videojuegos no restringe la clase de entornos. Ninguna incluye tiendas, fabricantes ni servicios."@es ;
+    owl:annotatedProperty owl:equivalentClass ;
+    owl:annotatedSource nexo:Plataforma ;
+    owl:annotatedTarget cat:EntornoEjecucion .
 
 [] a owl:Axiom ;
     rdfs:comment "Revisión manual: ambos recursos designan el mismo juego base para PC con Steam App ID 367520, misma ficha oficial y metadatos concordantes; no basta la coincidencia del nombre."@es ;
@@ -46,19 +58,8 @@ nexo:idSteam owl:equivalentProperty cat:steamAppId .
     owl:annotatedTarget cat:app367520 .
 
 [] a owl:Axiom ;
-    rdfs:comment "Mismo sentido juego-entorno, dominios y rangos equivalentes, y mismo criterio de ejecutabilidad; no se refiere a crossplay ni a disponibilidad comercial."@es ;
-    owl:annotatedProperty owl:equivalentProperty ;
-    owl:annotatedSource nexo:disponibleEn ;
-    owl:annotatedTarget cat:compatibleCon .
-
-[] a owl:Axiom ;
-    rdfs:comment "Ambas clases designan obras digitales de videojuego con la misma extensión prevista; se excluyen fichas web, licencias y DLC como recursos de ejemplo."@es ;
-    owl:annotatedProperty owl:equivalentClass ;
-    owl:annotatedSource nexo:Videojuego ;
-    owl:annotatedTarget cat:JuegoDigital .
-
-[] a owl:Axiom ;
-    rdfs:comment "Ambas propiedades asignan el Steam App ID del mismo juego base como cadena de texto; no son identificadores de RAWG ni de otra tienda."@es ;
-    owl:annotatedProperty owl:equivalentProperty ;
+    rdfs:comment "Mismo sistema de identificación (Steam App ID como texto), pero nexo:idSteam solo identifica videojuegos. Por el mismo motivo de dominio que disponibleEn, se declara subpropiedad y no equivalencia."@es ;
+    owl:annotatedProperty rdfs:subPropertyOf ;
     owl:annotatedSource nexo:idSteam ;
     owl:annotatedTarget cat:steamAppId .
+

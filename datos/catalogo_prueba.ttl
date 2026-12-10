@@ -4,8 +4,14 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 cat:Ontologia a owl:Ontology ;
-    rdfs:label "Catálogo de prueba controlado"@es ;
-    rdfs:comment "Vocabulario alternativo creado por el equipo para la práctica; no representa a RAWG ni a Steam como ontología oficial."@es .
+    rdfs:label "Catálogo de juegos digitales (vocabulario de prueba)"@es ;
+    rdfs:comment "Vocabulario alternativo creado por el equipo para la práctica de alineación; no representa a RAWG ni a Steam como ontología oficial. Su alcance es más amplio que el de NexoPlay: cataloga cualquier juego que se juega en un dispositivo electrónico."@es .
+
+cat:ajedrezDigital a owl:NamedIndividual,
+        cat:JuegoDigital ;
+    rdfs:label "Ajedrez digital (ejemplo de control)"@es ;
+    rdfs:comment "Ejemplo de control: versión digital de un juego que existe fuera del medio electrónico. Es un cat:JuegoDigital, pero no un nexo:Videojuego. Sirve para comprobar que la alineación no lo clasifica como videojuego."@es ;
+    cat:compatibleCon cat:WindowsPC .
 
 cat:app367520 a owl:NamedIndividual,
         cat:JuegoDigital ;
@@ -23,25 +29,25 @@ cat:app504230 a owl:NamedIndividual,
 
 cat:compatibleCon a owl:ObjectProperty ;
     rdfs:label "compatibleCon"@es ;
-    rdfs:comment "Misma relación que nexo:disponibleEn: un juego puede ejecutarse en un entorno; no significa crossplay."@es ;
+    rdfs:comment "El juego digital puede ejecutarse en el entorno indicado; no significa crossplay ni disponibilidad comercial."@es ;
     rdfs:domain cat:JuegoDigital ;
     rdfs:range cat:EntornoEjecucion .
 
 cat:paginaFicha a owl:DatatypeProperty ;
     rdfs:label "paginaFicha"@es ;
-    rdfs:comment "URL del documento de catálogo que describe el juego; no es la identidad del videojuego."@es ;
+    rdfs:comment "URL del documento de catálogo que describe el juego; no es la identidad del juego."@es ;
     rdfs:domain cat:JuegoDigital ;
     rdfs:range xsd:anyURI .
 
 cat:steamAppId a owl:DatatypeProperty ;
     rdfs:label "steamAppId"@es ;
-    rdfs:comment "Mismo Steam App ID textual del juego base que nexo:idSteam."@es ;
+    rdfs:comment "Steam App ID, como texto, de un juego digital publicado en Steam."@es ;
     rdfs:domain cat:JuegoDigital ;
     rdfs:range xsd:string .
 
 cat:EntornoEjecucion a owl:Class ;
     rdfs:label "EntornoEjecucion"@es ;
-    rdfs:comment "Misma definición que nexo:Plataforma: entorno donde el videojuego puede ejecutarse."@es .
+    rdfs:comment "Plataforma de hardware o sistema operativo donde se ejecuta un juego digital (por ejemplo, PC con Windows o Nintendo Switch). No representa tiendas, fabricantes ni servicios de suscripción."@es .
 
 cat:WindowsPC a owl:NamedIndividual,
         cat:EntornoEjecucion ;
@@ -49,4 +55,5 @@ cat:WindowsPC a owl:NamedIndividual,
 
 cat:JuegoDigital a owl:Class ;
     rdfs:label "JuegoDigital"@es ;
-    rdfs:comment "Misma definición que nexo:Videojuego: obra digital de videojuego; los ejemplos son juegos base, no documentos ni DLC."@es .
+    rdfs:comment "Juego que se juega en un dispositivo electrónico. Incluye los videojuegos y también las versiones digitales de juegos que existen fuera del medio electrónico (ajedrez, solitario, póker, bingo, juegos de mesa). No incluye DLC, bandas sonoras ni software que no sea un juego."@es .
+
