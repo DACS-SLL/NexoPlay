@@ -1,0 +1,1613 @@
+{
+  "estado": "CORRECTO",
+  "generado_utc": "2026-12-05T04:31:50.342281+00:00",
+  "fecha_corte": "2026-12-04",
+  "objetivo": 200,
+  "juegos_antes": 5,
+  "juegos_total": 200,
+  "juegos_nuevos": 195,
+  "juegos_actualizados": 200,
+  "triples": 30894,
+  "cobertura": {
+    "generos": {
+      "Aventura": 114,
+      "Disparos": 60,
+      "Rol": 51,
+      "Rompecabezas": 32,
+      "Plataformas": 31,
+      "Carreras": 28,
+      "Simulación": 26,
+      "Estrategia": 25,
+      "Lucha": 18,
+      "Deportes": 18,
+      "Hack and slash / Beat em up": 16,
+      "Arcade": 10,
+      "Táctica": 9,
+      "Estrategia por turnos": 7,
+      "Estrategia en tiempo real": 5,
+      "Point-and-click": 3,
+      "MOBA": 2,
+      "Metroidvania": 1,
+      "Plataformas de precisión": 1,
+      "Sandbox": 1,
+      "Simulación agrícola": 1,
+      "Cartas y juegos de tablero": 1
+    },
+    "plataformas": {
+      "PC con Windows": 153,
+      "PlayStation 4": 80,
+      "Mac": 79,
+      "PlayStation 3": 79,
+      "Xbox 360": 70,
+      "Xbox One": 68,
+      "Nintendo Switch": 41,
+      "PC con Linux": 37,
+      "PlayStation 5": 28,
+      "iOS": 26,
+      "Android": 25,
+      "Xbox Series X|S": 23,
+      "Wii U": 18,
+      "PlayStation 2": 15,
+      "Wii": 15,
+      "Google Stadia": 14,
+      "Xbox": 12,
+      "PlayStation Vita": 11,
+      "Nintendo Switch 2": 10,
+      "Arcade": 7,
+      "Nintendo GameCube": 6,
+      "Dreamcast": 5,
+      "PlayStation": 5,
+      "Nintendo 64": 5,
+      "Super Nintendo Entertainment System": 4,
+      "Nintendo 3DS": 3,
+      "Windows Phone": 3,
+      "DOS": 3,
+      "Super Famicom": 3,
+      "PlayStation VR": 3,
+      "SteamVR": 2,
+      "Family Computer": 2,
+      "Nintendo Entertainment System": 2,
+      "PlayStation Portable": 2,
+      "Satellaview": 2,
+      "New Nintendo 3DS": 2,
+      "Amiga": 2,
+      "Family Computer Disk System": 1,
+      "Ouya": 1,
+      "OnLive Game System": 1,
+      "64DD": 1,
+      "Nintendo DSi": 1,
+      "Sega 32X": 1,
+      "Sega Mega Drive/Genesis": 1,
+      "Sega Saturn": 1,
+      "PlayStation VR2": 1,
+      "Oculus Rift": 1,
+      "N-Gage": 1
+    },
+    "modos": {
+      "Un jugador": 193,
+      "Multijugador": 108,
+      "Cooperativo": 61,
+      "Pantalla dividida": 28,
+      "Battle royale": 3
+    }
+  },
+  "con_portada": 200,
+  "sin_steam": 94,
+  "sin_genero": 0,
+  "sin_modo": 0,
+  "incidencias": [],
+  "juegos": [
+    {
+      "id": "JuegoIGDB14",
+      "idIGDB": 14,
+      "nombre": "Fallout 2",
+      "idSteam": "38410",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB15",
+      "idIGDB": 15,
+      "nombre": "Fallout 3",
+      "idSteam": "22300",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB16",
+      "idIGDB": 16,
+      "nombre": "Fallout: New Vegas",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB18",
+      "idIGDB": 18,
+      "nombre": "Max Payne",
+      "idSteam": "12140",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB20",
+      "idIGDB": 20,
+      "nombre": "BioShock",
+      "idSteam": "7670",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB21",
+      "idIGDB": 21,
+      "nombre": "BioShock 2",
+      "idSteam": "8850",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB37",
+      "idIGDB": 37,
+      "nombre": "Dead Space",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB39",
+      "idIGDB": 39,
+      "nombre": "Mafia",
+      "idSteam": "40990",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB40",
+      "idIGDB": 40,
+      "nombre": "Mafia II",
+      "idSteam": "50130",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB43",
+      "idIGDB": 43,
+      "nombre": "Deus Ex: Human Revolution",
+      "idSteam": "28050",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB59",
+      "idIGDB": 59,
+      "nombre": "The Elder Scrolls IV: Oblivion",
+      "idSteam": "22330",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB71",
+      "idIGDB": 71,
+      "nombre": "Portal",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "Portal2",
+      "idIGDB": 72,
+      "nombre": "Portal 2",
+      "idSteam": "620",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB73",
+      "idIGDB": 73,
+      "nombre": "Mass Effect",
+      "idSteam": "17460",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB74",
+      "idIGDB": 74,
+      "nombre": "Mass Effect 2",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB75",
+      "idIGDB": 75,
+      "nombre": "Mass Effect 3",
+      "idSteam": "1238020",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB76",
+      "idIGDB": 76,
+      "nombre": "Dragon Age: Origins",
+      "idSteam": "17450",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB96",
+      "idIGDB": 96,
+      "nombre": "Need for Speed: Underground",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB97",
+      "idIGDB": 97,
+      "nombre": "Need for Speed: Underground 2",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB98",
+      "idIGDB": 98,
+      "nombre": "Need for Speed: Most Wanted",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB99",
+      "idIGDB": 99,
+      "nombre": "Need for Speed: Carbon",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB100",
+      "idIGDB": 100,
+      "nombre": "Need for Speed: ProStreet",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB109",
+      "idIGDB": 109,
+      "nombre": "L.A. Noire",
+      "idSteam": "110800",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB113",
+      "idIGDB": 113,
+      "nombre": "Assassin's Creed Brotherhood",
+      "idSteam": "48190",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB115",
+      "idIGDB": 115,
+      "nombre": "League of Legends",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB116",
+      "idIGDB": 116,
+      "nombre": "Star Wars: Knights of the Old Republic",
+      "idSteam": "32370",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB118",
+      "idIGDB": 118,
+      "nombre": "Star Wars: Knights of the Old Republic II - The Sith Lords",
+      "idSteam": "208580",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB119",
+      "idIGDB": 119,
+      "nombre": "Mortal Kombat",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB121",
+      "idIGDB": 121,
+      "nombre": "Minecraft: Java Edition",
+      "idSteam": null,
+      "valores_sin_mapeo": [
+        {
+          "campo": "game_modes",
+          "valor": "Massively Multiplayer Online (MMO)"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB124",
+      "idIGDB": 124,
+      "nombre": "Left 4 Dead 2",
+      "idSteam": "550",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB126",
+      "idIGDB": 126,
+      "nombre": "Diablo II",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB127",
+      "idIGDB": 127,
+      "nombre": "Assassin's Creed II",
+      "idSteam": "33230",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB128",
+      "idIGDB": 128,
+      "nombre": "Assassin's Creed",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB132",
+      "idIGDB": 132,
+      "nombre": "Warcraft III: Reign of Chaos",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB223",
+      "idIGDB": 223,
+      "nombre": "The Sims",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB224",
+      "idIGDB": 224,
+      "nombre": "The Sims 2",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB230",
+      "idIGDB": 230,
+      "nombre": "StarCraft",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB231",
+      "idIGDB": 231,
+      "nombre": "Half-Life",
+      "idSteam": "70",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB233",
+      "idIGDB": 233,
+      "nombre": "Half-Life 2",
+      "idSteam": "220",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB239",
+      "idIGDB": 239,
+      "nombre": "StarCraft II: Wings of Liberty",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB260",
+      "idIGDB": 260,
+      "nombre": "The Sims 3",
+      "idSteam": "47890",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB327",
+      "idIGDB": 327,
+      "nombre": "Age of Empires II: The Age of Kings",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB358",
+      "idIGDB": 358,
+      "nombre": "Super Mario Bros.",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB364",
+      "idIGDB": 364,
+      "nombre": "Heroes of Might and Magic III: The Restoration of Erathia",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB375",
+      "idIGDB": 375,
+      "nombre": "Metal Gear Solid",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB379",
+      "idIGDB": 379,
+      "nombre": "Metal Gear Solid 3: Snake Eater",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB431",
+      "idIGDB": 431,
+      "nombre": "Uncharted: Drake's Fortune",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB434",
+      "idIGDB": 434,
+      "nombre": "Red Dead Redemption",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB472",
+      "idIGDB": 472,
+      "nombre": "The Elder Scrolls V: Skyrim",
+      "idSteam": "72850",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB478",
+      "idIGDB": 478,
+      "nombre": "The Witcher 2: Assassins of Kings",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB481",
+      "idIGDB": 481,
+      "nombre": "Silent Hill 2",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB493",
+      "idIGDB": 493,
+      "nombre": "Heavy Rain",
+      "idSteam": "960910",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB500",
+      "idIGDB": 500,
+      "nombre": "Batman: Arkham Asylum",
+      "idSteam": "35010",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB501",
+      "idIGDB": 501,
+      "nombre": "Batman: Arkham City",
+      "idSteam": "57400",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB512",
+      "idIGDB": 512,
+      "nombre": "Uncharted 3: Drake's Deception",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB529",
+      "idIGDB": 529,
+      "nombre": "Far Cry 3",
+      "idSteam": "220240",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB533",
+      "idIGDB": 533,
+      "nombre": "Dishonored",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB537",
+      "idIGDB": 537,
+      "nombre": "Assassin's Creed Revelations",
+      "idSteam": "201870",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB538",
+      "idIGDB": 538,
+      "nombre": "BioShock Infinite",
+      "idSteam": "8870",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB545",
+      "idIGDB": 545,
+      "nombre": "Call of Duty: Black Ops",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB549",
+      "idIGDB": 549,
+      "nombre": "God of War",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB559",
+      "idIGDB": 559,
+      "nombre": "Call of Duty: Modern Warfare 2",
+      "idSteam": "10180",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB565",
+      "idIGDB": 565,
+      "nombre": "Uncharted 2: Among Thieves",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB620",
+      "idIGDB": 620,
+      "nombre": "Burnout Paradise",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB623",
+      "idIGDB": 623,
+      "nombre": "Call of Duty 4: Modern Warfare",
+      "idSteam": "7940",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB730",
+      "idIGDB": 730,
+      "nombre": "Grand Theft Auto III",
+      "idSteam": "12100",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB731",
+      "idIGDB": 731,
+      "nombre": "Grand Theft Auto IV",
+      "idSteam": "12210",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB732",
+      "idIGDB": 732,
+      "nombre": "Grand Theft Auto: San Andreas",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB733",
+      "idIGDB": 733,
+      "nombre": "Grand Theft Auto: Vice City",
+      "idSteam": "12110",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB819",
+      "idIGDB": 819,
+      "nombre": "Grand Theft Auto 2",
+      "idSteam": "12180",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB866",
+      "idIGDB": 866,
+      "nombre": "Sid Meier's Civilization V",
+      "idSteam": "8930",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB873",
+      "idIGDB": 873,
+      "nombre": "Saints Row: The Third",
+      "idSteam": "55230",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB913",
+      "idIGDB": 913,
+      "nombre": "Tony Hawk's Pro Skater 2",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB914",
+      "idIGDB": 914,
+      "nombre": "Tony Hawk's Pro Skater 3",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB960",
+      "idIGDB": 960,
+      "nombre": "Max Payne 3",
+      "idSteam": "204100",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB974",
+      "idIGDB": 974,
+      "nombre": "Resident Evil 4",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB979",
+      "idIGDB": 979,
+      "nombre": "Call of Duty: Modern Warfare 3",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB980",
+      "idIGDB": 980,
+      "nombre": "Grand Theft Auto",
+      "idSteam": "12170",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1009",
+      "idIGDB": 1009,
+      "nombre": "The Last of Us",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1011",
+      "idIGDB": 1011,
+      "nombre": "Borderlands 2",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1020",
+      "idIGDB": 1020,
+      "nombre": "Grand Theft Auto V",
+      "idSteam": "271590",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1026",
+      "idIGDB": 1026,
+      "nombre": "The Legend of Zelda: A Link to the Past",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1029",
+      "idIGDB": 1029,
+      "nombre": "The Legend of Zelda: Ocarina of Time",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1033",
+      "idIGDB": 1033,
+      "nombre": "The Legend of Zelda: The Wind Waker",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1051",
+      "idIGDB": 1051,
+      "nombre": "Mirror's Edge",
+      "idSteam": "17410",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1068",
+      "idIGDB": 1068,
+      "nombre": "Super Mario Bros. 3",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1070",
+      "idIGDB": 1070,
+      "nombre": "Super Mario World",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1074",
+      "idIGDB": 1074,
+      "nombre": "Super Mario 64",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1077",
+      "idIGDB": 1077,
+      "nombre": "Super Mario Galaxy",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1121",
+      "idIGDB": 1121,
+      "nombre": "Watch Dogs",
+      "idSteam": "243470",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1164",
+      "idIGDB": 1164,
+      "nombre": "Tomb Raider",
+      "idSteam": "203160",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1244",
+      "idIGDB": 1244,
+      "nombre": "Tekken 3",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1262",
+      "idIGDB": 1262,
+      "nombre": "South Park: The Stick of Truth",
+      "idSteam": "213670",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1266",
+      "idIGDB": 1266,
+      "nombre": "Assassin's Creed III",
+      "idSteam": "208480",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1277",
+      "idIGDB": 1277,
+      "nombre": "Plants vs. Zombies",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1279",
+      "idIGDB": 1279,
+      "nombre": "Hearthstone",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1318",
+      "idIGDB": 1318,
+      "nombre": "XCOM: Enemy Unknown",
+      "idSteam": "200510",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1331",
+      "idIGDB": 1331,
+      "nombre": "Limbo",
+      "idSteam": "48000",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB1352",
+      "idIGDB": 1352,
+      "nombre": "Journey",
+      "idSteam": "638230",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB1372",
+      "idIGDB": 1372,
+      "nombre": "Counter-Strike: Global Offensive",
+      "idSteam": "4465480",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1384",
+      "idIGDB": 1384,
+      "nombre": "Hotline Miami",
+      "idSteam": "219150",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB1618",
+      "idIGDB": 1618,
+      "nombre": "Mortal Kombat",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1619",
+      "idIGDB": 1619,
+      "nombre": "Mortal Kombat II",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1626",
+      "idIGDB": 1626,
+      "nombre": "Super Smash Bros.",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1627",
+      "idIGDB": 1627,
+      "nombre": "Super Smash Bros. Melee",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1628",
+      "idIGDB": 1628,
+      "nombre": "Super Smash Bros. Brawl",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1802",
+      "idIGDB": 1802,
+      "nombre": "Chrono Trigger",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1871",
+      "idIGDB": 1871,
+      "nombre": "The Walking Dead",
+      "idSteam": "207610",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1877",
+      "idIGDB": 1877,
+      "nombre": "Cyberpunk 2077",
+      "idSteam": "1091500",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "Terraria",
+      "idIGDB": 1879,
+      "nombre": "Terraria",
+      "idSteam": "105600",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB1887",
+      "idIGDB": 1887,
+      "nombre": "Dragon Age: Inquisition",
+      "idSteam": "1222690",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1905",
+      "idIGDB": 1905,
+      "nombre": "Fortnite",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1918",
+      "idIGDB": 1918,
+      "nombre": "Injustice: Gods Among Us",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1942",
+      "idIGDB": 1942,
+      "nombre": "The Witcher 3: Wild Hunt",
+      "idSteam": "292030",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1970",
+      "idIGDB": 1970,
+      "nombre": "Assassin's Creed IV Black Flag",
+      "idSteam": "242050",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1979",
+      "idIGDB": 1979,
+      "nombre": "Battlefield 4",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB1985",
+      "idIGDB": 1985,
+      "nombre": "Metal Gear Solid V: The Phantom Pain",
+      "idSteam": "287700",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2031",
+      "idIGDB": 2031,
+      "nombre": "Wolfenstein: The New Order",
+      "idSteam": "201810",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2153",
+      "idIGDB": 2153,
+      "nombre": "FIFA Soccer 13",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2155",
+      "idIGDB": 2155,
+      "nombre": "Dark Souls",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2181",
+      "idIGDB": 2181,
+      "nombre": "Wii Sports",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2182",
+      "idIGDB": 2182,
+      "nombre": "Wii Sports Resort",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2183",
+      "idIGDB": 2183,
+      "nombre": "Mario Kart Wii",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2207",
+      "idIGDB": 2207,
+      "nombre": "Shadow of the Colossus",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2254",
+      "idIGDB": 2254,
+      "nombre": "Dragon Ball Z: Budokai Tenkaichi 3",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2342",
+      "idIGDB": 2342,
+      "nombre": "Mario Kart 64",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2350",
+      "idIGDB": 2350,
+      "nombre": "Mario Kart 8",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2552",
+      "idIGDB": 2552,
+      "nombre": "Mad Max",
+      "idSteam": "234140",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2668",
+      "idIGDB": 2668,
+      "nombre": "FlatOut 2",
+      "idSteam": "2990",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2920",
+      "idIGDB": 2920,
+      "nombre": "FIFA 14",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2935",
+      "idIGDB": 2935,
+      "nombre": "Papers, Please",
+      "idSteam": "239030",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB2963",
+      "idIGDB": 2963,
+      "nombre": "Dota 2",
+      "idSteam": "570",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB2993",
+      "idIGDB": 2993,
+      "nombre": "The Wolf Among Us",
+      "idSteam": "250320",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB3025",
+      "idIGDB": 3025,
+      "nombre": "Middle-earth: Shadow of Mordor",
+      "idSteam": "241930",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB3186",
+      "idIGDB": 3186,
+      "nombre": "Street Fighter II",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB3212",
+      "idIGDB": 3212,
+      "nombre": "The Sims 4",
+      "idSteam": "1222670",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB3225",
+      "idIGDB": 3225,
+      "nombre": "No Man's Sky",
+      "idSteam": "275850",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB5503",
+      "idIGDB": 5503,
+      "nombre": "Batman: Arkham Knight",
+      "idSteam": "208650",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB6692",
+      "idIGDB": 6692,
+      "nombre": "Tony Hawk's Pro Skater",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB6801",
+      "idIGDB": 6801,
+      "nombre": "Far Cry 4",
+      "idSteam": "298110",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7292",
+      "idIGDB": 7292,
+      "nombre": "Mortal Kombat X",
+      "idSteam": "307780",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7323",
+      "idIGDB": 7323,
+      "nombre": "Rise of the Tomb Raider",
+      "idSteam": "391220",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7331",
+      "idIGDB": 7331,
+      "nombre": "Uncharted 4: A Thief's End",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7334",
+      "idIGDB": 7334,
+      "nombre": "Bloodborne",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7342",
+      "idIGDB": 7342,
+      "nombre": "Inside",
+      "idSteam": "304430",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB7344",
+      "idIGDB": 7344,
+      "nombre": "Ori and the Blind Forest",
+      "idSteam": "261570",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7346",
+      "idIGDB": 7346,
+      "nombre": "The Legend of Zelda: Breath of the Wild",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7351",
+      "idIGDB": 7351,
+      "nombre": "Doom",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7574",
+      "idIGDB": 7574,
+      "nombre": "FIFA 15",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB7599",
+      "idIGDB": 7599,
+      "nombre": "Life Is Strange",
+      "idSteam": "319630",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB7603",
+      "idIGDB": 7603,
+      "nombre": "Hellblade: Senua's Sacrifice",
+      "idSteam": "414340",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB8173",
+      "idIGDB": 8173,
+      "nombre": "Overwatch",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB9066",
+      "idIGDB": 9066,
+      "nombre": "Cities: Skylines",
+      "idSteam": "255710",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB9602",
+      "idIGDB": 9602,
+      "nombre": "Super Smash Bros. for Wii U",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB9630",
+      "idIGDB": 9630,
+      "nombre": "Fallout 4",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB9730",
+      "idIGDB": 9730,
+      "nombre": "Firewatch",
+      "idSteam": "383870",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB9927",
+      "idIGDB": 9927,
+      "nombre": "Persona 5",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB10233",
+      "idIGDB": 10233,
+      "nombre": "Brawlhalla",
+      "idSteam": "291550",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB11071",
+      "idIGDB": 11071,
+      "nombre": "FIFA 16",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB11133",
+      "idIGDB": 11133,
+      "nombre": "Dark Souls III",
+      "idSteam": "374320",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB11156",
+      "idIGDB": 11156,
+      "nombre": "Horizon Zero Dawn",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB11162",
+      "idIGDB": 11162,
+      "nombre": "For Honor",
+      "idSteam": "304390",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB11198",
+      "idIGDB": 11198,
+      "nombre": "Rocket League",
+      "idSteam": "252950",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB11208",
+      "idIGDB": 11208,
+      "nombre": "NieR:Automata",
+      "idSteam": "524220",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB11233",
+      "idIGDB": 11233,
+      "nombre": "What Remains of Edith Finch",
+      "idSteam": "501300",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB11397",
+      "idIGDB": 11397,
+      "nombre": "Yakuza 0",
+      "idSteam": "638970",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB11492",
+      "idIGDB": 11492,
+      "nombre": "Mafia III",
+      "idSteam": "360430",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB11737",
+      "idIGDB": 11737,
+      "nombre": "Outer Wilds",
+      "idSteam": "753640",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB12517",
+      "idIGDB": 12517,
+      "nombre": "Undertale",
+      "idSteam": "391540",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB14362",
+      "idIGDB": 14362,
+      "nombre": "Detroit: Become Human",
+      "idSteam": "1222140",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "HollowKnight",
+      "idIGDB": 14593,
+      "nombre": "Hollow Knight",
+      "idSteam": "367520",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "StardewValley",
+      "idIGDB": 17000,
+      "nombre": "Stardew Valley",
+      "idSteam": "413150",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB19130",
+      "idIGDB": 19130,
+      "nombre": "Sid Meier's Civilization VI",
+      "idSteam": "289070",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB19459",
+      "idIGDB": 19459,
+      "nombre": "FIFA 17",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB19470",
+      "idIGDB": 19470,
+      "nombre": "Injustice 2",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB19560",
+      "idIGDB": 19560,
+      "nombre": "God of War",
+      "idSteam": "1593500",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB19562",
+      "idIGDB": 19562,
+      "nombre": "Resident Evil 7: Biohazard",
+      "idSteam": "418370",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB19565",
+      "idIGDB": 19565,
+      "nombre": "Marvel's Spider-Man",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB25076",
+      "idIGDB": 25076,
+      "nombre": "Red Dead Redemption 2",
+      "idSteam": "1174180",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB26192",
+      "idIGDB": 26192,
+      "nombre": "The Last of Us Part II",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "Celeste",
+      "idIGDB": 26226,
+      "nombre": "Celeste",
+      "idSteam": "504230",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB26472",
+      "idIGDB": 26472,
+      "nombre": "Disco Elysium",
+      "idSteam": "632470",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB26758",
+      "idIGDB": 26758,
+      "nombre": "Super Mario Odyssey",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB27081",
+      "idIGDB": 27081,
+      "nombre": "FIFA 18",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB36662",
+      "idIGDB": 36662,
+      "nombre": "Need for Speed: Payback",
+      "idSteam": "1262580",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB75235",
+      "idIGDB": 75235,
+      "nombre": "Ghost of Tsushima",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB76882",
+      "idIGDB": 76882,
+      "nombre": "Sekiro: Shadows Die Twice",
+      "idSteam": "814380",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB82090",
+      "idIGDB": 82090,
+      "nombre": "Forza Horizon 4",
+      "idSteam": "1293830",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB90101",
+      "idIGDB": 90101,
+      "nombre": "Super Smash Bros. Ultimate",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB96209",
+      "idIGDB": 96209,
+      "nombre": "FIFA 19",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB109462",
+      "idIGDB": 109462,
+      "nombre": "Animal Crossing: New Horizons",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB112875",
+      "idIGDB": 112875,
+      "nombre": "God of War Ragnarök",
+      "idSteam": "2322010",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB112916",
+      "idIGDB": 112916,
+      "nombre": "Mortal Kombat 11",
+      "idSteam": "976310",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB113112",
+      "idIGDB": 113112,
+      "nombre": "Hades",
+      "idSteam": "1145360",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB119133",
+      "idIGDB": 119133,
+      "nombre": "Elden Ring",
+      "idSteam": "1245620",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB119161",
+      "idIGDB": 119161,
+      "nombre": "Need for Speed: Heat",
+      "idSteam": "1222680",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB119171",
+      "idIGDB": 119171,
+      "nombre": "Baldur's Gate III",
+      "idSteam": "1086940",
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB119313",
+      "idIGDB": 119313,
+      "nombre": "Fall Guys",
+      "idSteam": "1097150",
+      "valores_sin_mapeo": [
+        {
+          "campo": "genres",
+          "valor": "Indie"
+        }
+      ]
+    },
+    {
+      "id": "JuegoIGDB119388",
+      "idIGDB": 119388,
+      "nombre": "The Legend of Zelda: Tears of the Kingdom",
+      "idSteam": null,
+      "valores_sin_mapeo": []
+    },
+    {
+      "id": "JuegoIGDB135243",
+      "idIGDB": 135243,
+      "nombre": "It Takes Two",
+      "idSteam": "1426210",
+      "valores_sin_mapeo": []
+    }
+  ],
+  "identidad": "IDs de IGDB y correspondencias Steam explícitas. No se fusiona por nombre ni se genera owl:sameAs.",
+  "descripcion": "Se conserva el texto original de IGDB en inglés y las descripciones curadas existentes."
+}

@@ -1,0 +1,2005 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/nexoplay#afirmacion-00e5f7cc4816ea0e5ca64017225660ea6a1ef8f650fd3d14f2be6daed6e97185> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/red-dead-redemption-2> ;
+    rdf:object <https://www.igdb.com/games/red-dead-redemption-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB25076> .
+
+<https://example.org/nexoplay#afirmacion-047e9798b5e8a644c42e63b1cb0fc2f2d1ef5d129631ba90eb94338b1e65e19a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/xcom-enemy-unknown> ;
+    rdf:object <https://www.igdb.com/games/xcom-enemy-unknown> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1318> .
+
+<https://example.org/nexoplay#afirmacion-04ebd28a7a7eae701c640eb1ea13aee2b3aadb66a12a6e546246245220a79c7c> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/cities-skylines> ;
+    rdf:object <https://www.igdb.com/games/cities-skylines> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB9066> .
+
+<https://example.org/nexoplay#afirmacion-08b7a64afd564a7f95e071f4b0f9d7cba55d0339c8512ba3fbfce8ca97008494> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/shadow-of-the-colossus> ;
+    rdf:object <https://www.igdb.com/games/shadow-of-the-colossus> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2207> .
+
+<https://example.org/nexoplay#afirmacion-08f879b21d5c0b6f1a0d7765643f1a7f4a8fc401d648326af6fcd1a3143c7468> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/burnout-paradise> ;
+    rdf:object <https://www.igdb.com/games/burnout-paradise> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB620> .
+
+<https://example.org/nexoplay#afirmacion-0afba8652026797b10c74c6cab52095341ece1c9f3614be6f35aed64c755a0d8> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fifa-19> ;
+    rdf:object <https://www.igdb.com/games/fifa-19> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB96209> .
+
+<https://example.org/nexoplay#afirmacion-0b1a981381be63796e049285db6be4fdf8ecc2f6c6f9eb6cb7b9f450e1ef08b5> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-witcher-3-wild-hunt> ;
+    rdf:object <https://www.igdb.com/games/the-witcher-3-wild-hunt> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1942> .
+
+<https://example.org/nexoplay#afirmacion-0bc18e06db55543c065d10e4588d358dd22f9b749123b6cbf86485269808175d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-wolf-among-us> ;
+    rdf:object <https://www.igdb.com/games/the-wolf-among-us> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2993> .
+
+<https://example.org/nexoplay#afirmacion-0cb6963f0caffb1ee474902ef290390f187d55e5d3e7d93ed29f18b207149c5d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fortnite> ;
+    rdf:object <https://www.igdb.com/games/fortnite> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1905> .
+
+<https://example.org/nexoplay#afirmacion-0d90b68c07ae73f12dcff3cdb5af18e77a1056d56cf14a02e76f5b40e61fbb2d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-smash-bros-for-wii-u> ;
+    rdf:object <https://www.igdb.com/games/super-smash-bros-for-wii-u> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB9602> .
+
+<https://example.org/nexoplay#afirmacion-0e272c28512247d5da7d96d7d2f95f78159f0a7748e0cbb4d539c1a1952905a6> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/terraria> ;
+    rdf:object <https://www.igdb.com/games/terraria> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#Terraria> .
+
+<https://example.org/nexoplay#afirmacion-0ea8cf523285e0a0ede026752fb7d849788d46529a595881d617de96d875c689> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mad-max> ;
+    rdf:object <https://www.igdb.com/games/mad-max> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2552> .
+
+<https://example.org/nexoplay#afirmacion-0f601030fab2f362e4a3ee222f764b272c152d9b5eb185d2ee724e65ced30bd1> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/watch-dogs> ;
+    rdf:object <https://www.igdb.com/games/watch-dogs> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1121> .
+
+<https://example.org/nexoplay#afirmacion-0f9e1351188846a5c072398c8980b16ed4f6f1dbdf39d822991d70c5cf2f4afd> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/metal-gear-solid-v-the-phantom-pain> ;
+    rdf:object <https://www.igdb.com/games/metal-gear-solid-v-the-phantom-pain> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1985> .
+
+<https://example.org/nexoplay#afirmacion-105e236cb85b0e0c1f606d6533dca79b35d8343e48837a4266298a9f0c751bfb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/yakuza-0> ;
+    rdf:object <https://www.igdb.com/games/yakuza-0> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11397> .
+
+<https://example.org/nexoplay#afirmacion-11371a814d998443735bcbe97f33d522954ac4ca0710e633adba0c6695bfdfb4> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-sims> ;
+    rdf:object <https://www.igdb.com/games/the-sims> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB223> .
+
+<https://example.org/nexoplay#afirmacion-11954a8a455968217856c6b0ddf9dac7acd2668c903889dcd438b88d70e78d2b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/street-fighter-ii> ;
+    rdf:object <https://www.igdb.com/games/street-fighter-ii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB3186> .
+
+<https://example.org/nexoplay#afirmacion-12b296debf171e2dafaaa224ff0f8590663257b41735a59066ee2c2aea6df867> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/batman-arkham-knight> ;
+    rdf:object <https://www.igdb.com/games/batman-arkham-knight> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB5503> .
+
+<https://example.org/nexoplay#afirmacion-13a9b1ef8786949bffc6da81cdc754460bf0bd74251eabceebd4e5997c95f3e9> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/half-life> ;
+    rdf:object <https://www.igdb.com/games/half-life> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB231> .
+
+<https://example.org/nexoplay#afirmacion-14d6ab8cc73e03dbc8b92e0bfb9e5408d5fac24e7e98907a9226dd807299a959> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/bioshock-2> ;
+    rdf:object <https://www.igdb.com/games/bioshock-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB21> .
+
+<https://example.org/nexoplay#afirmacion-15838afb435e9ebf0c6a973974dee819ebb0406c333c12488a226260dfc26215> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/grand-theft-auto-san-andreas> ;
+    rdf:object <https://www.igdb.com/games/grand-theft-auto-san-andreas> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB732> .
+
+<https://example.org/nexoplay#afirmacion-184b745903e6f4d39f8f988bf3d5d1dd12c69f781125860e1f0f7f9da0ccfb26> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/persona-5> ;
+    rdf:object <https://www.igdb.com/games/persona-5> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB9927> .
+
+<https://example.org/nexoplay#afirmacion-1acae584163e8a5e009d6fca06062dfc173887f4811bb16caa111550b06f47e8> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fifa-18> ;
+    rdf:object <https://www.igdb.com/games/fifa-18> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB27081> .
+
+<https://example.org/nexoplay#afirmacion-1c98d8dc76e9932b1425359121eab21d43378483ee3654e472a3f9bede4057a8> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/far-cry-4> ;
+    rdf:object <https://www.igdb.com/games/far-cry-4> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB6801> .
+
+<https://example.org/nexoplay#afirmacion-1f5359e65f742f833b1cd9e3d6899a98a70d938c0bb0b71aa896ae7370a92ce4> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mortal-kombat-ii> ;
+    rdf:object <https://www.igdb.com/games/mortal-kombat-ii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1619> .
+
+<https://example.org/nexoplay#afirmacion-200cd150f0854b63fe65ccdf7a98a3849b2f3937437f13e6146122e12a66fb5f> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mario-kart-64> ;
+    rdf:object <https://www.igdb.com/games/mario-kart-64> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2342> .
+
+<https://example.org/nexoplay#afirmacion-21a58e5116bfb476eb855331b79c4a597720fc46092b3ec98ba69e95dda87920> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/firewatch> ;
+    rdf:object <https://www.igdb.com/games/firewatch> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB9730> .
+
+<https://example.org/nexoplay#afirmacion-22b53ccb5534f765d4ce066a2b6b5388ec0819aa0506a3abf896b608b55166b8> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/ghost-of-tsushima> ;
+    rdf:object <https://www.igdb.com/games/ghost-of-tsushima> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB75235> .
+
+<https://example.org/nexoplay#afirmacion-23e337c2b94a62028a13116296bbd82a9cac4e326c40be6ec8277269dcd5d5c6> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/bioshock> ;
+    rdf:object <https://www.igdb.com/games/bioshock> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB20> .
+
+<https://example.org/nexoplay#afirmacion-245d8ef10a85d83e972352c9792288819ecd5a2dfaa5b736abb30dee2413ce6c> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/red-dead-redemption> ;
+    rdf:object <https://www.igdb.com/games/red-dead-redemption> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB434> .
+
+<https://example.org/nexoplay#afirmacion-2664de7b841223095dc346085e1f9b6302fbd5a0b4d92ab63203faba6197b443> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/undertale> ;
+    rdf:object <https://www.igdb.com/games/undertale> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB12517> .
+
+<https://example.org/nexoplay#afirmacion-2774148f6d14b0d31a756379449b80ddf77c71948a6ee7ca1778116e981316c2> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/star-wars-knights-of-the-old-republic> ;
+    rdf:object <https://www.igdb.com/games/star-wars-knights-of-the-old-republic> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB116> .
+
+<https://example.org/nexoplay#afirmacion-279986e781bf0e7b2bd2f32d693fad7637fba64b786b09085f7ef7b31a39da35> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/heavy-rain> ;
+    rdf:object <https://www.igdb.com/games/heavy-rain> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB493> .
+
+<https://example.org/nexoplay#afirmacion-2853184efe4e04c492c1153c3999c78e847e436f19531fba888a349a1fb1fe25> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/borderlands-2> ;
+    rdf:object <https://www.igdb.com/games/borderlands-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1011> .
+
+<https://example.org/nexoplay#afirmacion-29046080ba6a2977264754eb8bb46e4bff2b84480023ae8d106eef051db302c9> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/journey> ;
+    rdf:object <https://www.igdb.com/games/journey> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1352> .
+
+<https://example.org/nexoplay#afirmacion-2970d49855f369d3c553d5c4605a72570c8fa04859da42ec4f080fece35ae45d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/heroes-of-might-and-magic-iii-the-restoration-of-erathia> ;
+    rdf:object <https://www.igdb.com/games/heroes-of-might-and-magic-iii-the-restoration-of-erathia> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB364> .
+
+<https://example.org/nexoplay#afirmacion-2ac0752bcc231e0bc8312284d2a842ce8c41746461b6c26fa6bd2442ea85c4bf> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/grand-theft-auto-vice-city> ;
+    rdf:object <https://www.igdb.com/games/grand-theft-auto-vice-city> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB733> .
+
+<https://example.org/nexoplay#afirmacion-2ac7bf23a786b8c3304fad3bf28d158bd4bcb4e48dba0907eafcf49f837aa18d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-mario-galaxy> ;
+    rdf:object <https://www.igdb.com/games/super-mario-galaxy> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1077> .
+
+<https://example.org/nexoplay#afirmacion-2bd1e96703a6f3655849fb8319f73142371a9776c6ab7acb4ef4b8331ccfee50> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/wii-sports-resort> ;
+    rdf:object <https://www.igdb.com/games/wii-sports-resort> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2182> .
+
+<https://example.org/nexoplay#afirmacion-2d7b0d0fd7b1397b7099f10ac4d7463f481b8fc2b35c4c2946884ebbf6c21e98> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-mario-64> ;
+    rdf:object <https://www.igdb.com/games/super-mario-64> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1074> .
+
+<https://example.org/nexoplay#afirmacion-2e3ce75df8110884e4aadb68f37b3b63adb550be7a014fc8121d0eaba6f64ebd> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/middle-earth-shadow-of-mordor> ;
+    rdf:object <https://www.igdb.com/games/middle-earth-shadow-of-mordor> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB3025> .
+
+<https://example.org/nexoplay#afirmacion-2e4c8de85c84dac033f9be3d60b041054afd30554c1c479a53249fbdd346c1f4> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/dishonored> ;
+    rdf:object <https://www.igdb.com/games/dishonored> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB533> .
+
+<https://example.org/nexoplay#afirmacion-2f4050820bfde564f57a3db78e937d63a6f30df1fbeae6703270f439e90b867a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-smash-bros-melee> ;
+    rdf:object <https://www.igdb.com/games/super-smash-bros-melee> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1627> .
+
+<https://example.org/nexoplay#afirmacion-3092577647fb96838b00d60006dd2f88bfb551cdc4f31d142a0e8c09388a1703> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hearthstone> ;
+    rdf:object <https://www.igdb.com/games/hearthstone> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1279> .
+
+<https://example.org/nexoplay#afirmacion-30d45bba76244ceb790921ff62bcd4edc4894722bca1f884a7d0f9fb3fa5c3b9> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mass-effect-3> ;
+    rdf:object <https://www.igdb.com/games/mass-effect-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB75> .
+
+<https://example.org/nexoplay#afirmacion-320fe8c2f315127eb9b07558811e952c4f860e4dddc1d141c0932ccb1404dcf8> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/dragon-ball-z-budokai-tenkaichi-3> ;
+    rdf:object <https://www.igdb.com/games/dragon-ball-z-budokai-tenkaichi-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2254> .
+
+<https://example.org/nexoplay#afirmacion-3482f886d3641069fc08272909a4cb211e6ac3333e74fbab56caeb60690dba7d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mortal-kombat-x> ;
+    rdf:object <https://www.igdb.com/games/mortal-kombat-x> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7292> .
+
+<https://example.org/nexoplay#afirmacion-3561d8c23dd60cfaeb10800c54816c24c1beabc8a0f6ecd5a0213a83fc947a04> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/dark-souls> ;
+    rdf:object <https://www.igdb.com/games/dark-souls> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2155> .
+
+<https://example.org/nexoplay#afirmacion-3677de6dfbb9f0a543daf88d2afc1ff000e517f695a5cd6aaa1de1cf81669d8e> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-witcher-2-assassins-of-kings> ;
+    rdf:object <https://www.igdb.com/games/the-witcher-2-assassins-of-kings> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB478> .
+
+<https://example.org/nexoplay#afirmacion-377e382d7f145e937bc90adeea7ffa3ea431d7957380f55ea72d9b3952fcc89b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/horizon-zero-dawn> ;
+    rdf:object <https://www.igdb.com/games/horizon-zero-dawn> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11156> .
+
+<https://example.org/nexoplay#afirmacion-38c6e997bbbc81b59ab5caee3de884f3d63900078c570f4c26d087e229f20815> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/call-of-duty-modern-warfare-3> ;
+    rdf:object <https://www.igdb.com/games/call-of-duty-modern-warfare-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB979> .
+
+<https://example.org/nexoplay#afirmacion-39dd75345b106cd8ad4e8515538f7b7d56a02887ca01d3a2508e4686b0ade11b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fifa-16> ;
+    rdf:object <https://www.igdb.com/games/fifa-16> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11071> .
+
+<https://example.org/nexoplay#afirmacion-3b24781b1ad16d83155028d85fff9126f992fb2d27438454bbcc213f6ff2f342> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-smash-bros-ultimate> ;
+    rdf:object <https://www.igdb.com/games/super-smash-bros-ultimate> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB90101> .
+
+<https://example.org/nexoplay#afirmacion-3e3bff44bf49e3eb8b1193145ae0ec077ffb0bb94a0192dc3c6bb1cfc88443f8> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/max-payne> ;
+    rdf:object <https://www.igdb.com/games/max-payne> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB18> .
+
+<https://example.org/nexoplay#afirmacion-3e9a34a540642b336a2c437558d2eb3a01c66ad8963cb3317041e99bf8c033b6> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mario-kart-wii> ;
+    rdf:object <https://www.igdb.com/games/mario-kart-wii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2183> .
+
+<https://example.org/nexoplay#afirmacion-423fe78878cf6e96c6e335dfaebacc5bbdcf93fbd2ce958923de431b01843bc0> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-mario-bros> ;
+    rdf:object <https://www.igdb.com/games/super-mario-bros> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB358> .
+
+<https://example.org/nexoplay#afirmacion-45abd6dd1110a970e9783e37b15453df4e785296955d7b208c707347621cc373> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/disco-elysium> ;
+    rdf:object <https://www.igdb.com/games/disco-elysium> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB26472> .
+
+<https://example.org/nexoplay#afirmacion-48622a1b8ce64a5bf5e1d89b0f82c5528b6d56424f604008ff97ed3d2f622617> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/need-for-speed-carbon> ;
+    rdf:object <https://www.igdb.com/games/need-for-speed-carbon> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB99> .
+
+<https://example.org/nexoplay#afirmacion-4af4abce019f7f7967ce40f405bbe3ba6433231b3d315fc6296bd817542b90d6> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/dragon-age-origins> ;
+    rdf:object <https://www.igdb.com/games/dragon-age-origins> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB76> .
+
+<https://example.org/nexoplay#afirmacion-4c32ec938263bb0e6721348cccf04d39974c2ed427489761d9995fd5c0f7f06d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/grand-theft-auto-v> ;
+    rdf:object <https://www.igdb.com/games/grand-theft-auto-v> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1020> .
+
+<https://example.org/nexoplay#afirmacion-4e99d396722a604f05b7368913d8955d8d35b665dfe209a8553245ddfce94f17> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/marvels-spider-man> ;
+    rdf:object <https://www.igdb.com/games/marvels-spider-man> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB19565> .
+
+<https://example.org/nexoplay#afirmacion-504a9414c347aa7c10c24fc522828fff63078cea243f641b690dd1ae3cf12bfb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fifa-17> ;
+    rdf:object <https://www.igdb.com/games/fifa-17> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB19459> .
+
+<https://example.org/nexoplay#afirmacion-54ef9eaa3e069a1b2424e0e725222437c822c648725f370e7b2ab185525d9c62> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/grand-theft-auto> ;
+    rdf:object <https://www.igdb.com/games/grand-theft-auto> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB980> .
+
+<https://example.org/nexoplay#afirmacion-563ce6599c9c4a64e92c5d191631850d7c4d957b980c6098273eeb5750829044> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/no-man-s-sky> ;
+    rdf:object <https://www.igdb.com/games/no-man-s-sky> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB3225> .
+
+<https://example.org/nexoplay#afirmacion-567b8221c6e8b4aa8da142b38ccca708be6d950f88adb0e17c1fcb252ab84716> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/uncharted-2-among-thieves> ;
+    rdf:object <https://www.igdb.com/games/uncharted-2-among-thieves> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB565> .
+
+<https://example.org/nexoplay#afirmacion-56f08a4d86222802fd263c019121263a170caccbacdfbbe1c7340c9cd477dc58> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mortal-kombat--2> ;
+    rdf:object <https://www.igdb.com/games/mortal-kombat--2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1618> .
+
+<https://example.org/nexoplay#afirmacion-588d6a9774d672803197d2c2b9ecf98d8ad5f4d09db494069d94aed5f68852f8> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/tekken-3> ;
+    rdf:object <https://www.igdb.com/games/tekken-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1244> .
+
+<https://example.org/nexoplay#afirmacion-590ec48dbaa7d4347d9df1cd536146458b332a8e8b4e188bb85420e0dc83a8eb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/god-of-war--1> ;
+    rdf:object <https://www.igdb.com/games/god-of-war--1> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB19560> .
+
+<https://example.org/nexoplay#afirmacion-5936252a37d825205d4d94e6fbc26318e718fbaf91fee428bac80b4f72fb7261> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fifa-soccer-13> ;
+    rdf:object <https://www.igdb.com/games/fifa-soccer-13> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2153> .
+
+<https://example.org/nexoplay#afirmacion-5a357cc4513ee2cf762797c48c47841052dce1670e34485e01a8c7e9344c3915> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-legend-of-zelda-the-wind-waker> ;
+    rdf:object <https://www.igdb.com/games/the-legend-of-zelda-the-wind-waker> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1033> .
+
+<https://example.org/nexoplay#afirmacion-61a697d0dd552d349ebcdc129a9609841bc6df862ff863bc73e894df3ada7af9> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mass-effect> ;
+    rdf:object <https://www.igdb.com/games/mass-effect> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB73> .
+
+<https://example.org/nexoplay#afirmacion-62aac75997073c9566739433a6c72aebcf3f489e128bfb63ea9c364eaaa0662c> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/flatout-2> ;
+    rdf:object <https://www.igdb.com/games/flatout-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2668> .
+
+<https://example.org/nexoplay#afirmacion-66ea2a61e7bc10d24bbd6b2b842c242fe42d2d4b7e4ffe50dfaef55fed2e9e68> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/stardew-valley> ;
+    rdf:object <https://www.igdb.com/games/stardew-valley> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#StardewValley> .
+
+<https://example.org/nexoplay#afirmacion-68ceb11048665a9c60b8db9a2e1b884e001cbf3eaff20dbbd1aa68fd55eb9341> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/deus-ex-human-revolution> ;
+    rdf:object <https://www.igdb.com/games/deus-ex-human-revolution> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB43> .
+
+<https://example.org/nexoplay#afirmacion-691e49c2a29b4cb080f8f298609d5ab770fb5ad6f169e7be0671fe4ade8ae1fc> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/sid-meier-s-civilization-v> ;
+    rdf:object <https://www.igdb.com/games/sid-meier-s-civilization-v> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB866> .
+
+<https://example.org/nexoplay#afirmacion-69f8250a4c6e518f036a89f020c87120cdaa7c5b8b91407bd4e45bcf0fe632e2> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/assassins-creed-iv-black-flag> ;
+    rdf:object <https://www.igdb.com/games/assassins-creed-iv-black-flag> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1970> .
+
+<https://example.org/nexoplay#afirmacion-6b238b03f28d71fa73e3ef819deaad54720e3022c1ff32f6594c6db1152d1494> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/baldurs-gate-iii> ;
+    rdf:object <https://www.igdb.com/games/baldurs-gate-iii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB119171> .
+
+<https://example.org/nexoplay#afirmacion-6ca3641c802c2f11fd51bbd90096e512fc232957f54d2edc7db13e3283115d8a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/starcraft-ii-wings-of-liberty> ;
+    rdf:object <https://www.igdb.com/games/starcraft-ii-wings-of-liberty> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB239> .
+
+<https://example.org/nexoplay#afirmacion-6f27e4f82fa33f54c4530048909a9a0a70114fb220dd044bacc6e6dca982e15a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-mario-bros-3> ;
+    rdf:object <https://www.igdb.com/games/super-mario-bros-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1068> .
+
+<https://example.org/nexoplay#afirmacion-71a1038ee5f5ac767de9681b77f3ec2d3b52ba733fe68f4fbe4bb344c9de9307> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/uncharted-4-a-thief-s-end> ;
+    rdf:object <https://www.igdb.com/games/uncharted-4-a-thief-s-end> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7331> .
+
+<https://example.org/nexoplay#afirmacion-733990b86101d6dfd4729c1b356f274d5082af3ffd735951852311fd183bec5e> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/uncharted-3-drake-s-deception> ;
+    rdf:object <https://www.igdb.com/games/uncharted-3-drake-s-deception> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB512> .
+
+<https://example.org/nexoplay#afirmacion-74ad27380e3d23a9b09085bd91b5b2378b6819d739ebeaa52d532e5f7f83706b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/what-remains-of-edith-finch> ;
+    rdf:object <https://www.igdb.com/games/what-remains-of-edith-finch> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11233> .
+
+<https://example.org/nexoplay#afirmacion-74dd483033e21e878b18ca5df58b84712ccd1af98bab7a57d1080c0048b2f20c> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fifa-15> ;
+    rdf:object <https://www.igdb.com/games/fifa-15> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7574> .
+
+<https://example.org/nexoplay#afirmacion-751acc5d0110f3ecc186b0fff106b0e89dadcf7a8517247f1fed57681c861640> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/silent-hill-2> ;
+    rdf:object <https://www.igdb.com/games/silent-hill-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB481> .
+
+<https://example.org/nexoplay#afirmacion-7a08f3a60f1dad3dd8ca79ea86fa42c9ffb7dae169802641e6f7913aeba90a45> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-mario-world> ;
+    rdf:object <https://www.igdb.com/games/super-mario-world> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1070> .
+
+<https://example.org/nexoplay#afirmacion-7a7d39dd40d42e4556988ff59f60d84ef1b85e82d6983760193ce0cac74ee000> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fifa-14> ;
+    rdf:object <https://www.igdb.com/games/fifa-14> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2920> .
+
+<https://example.org/nexoplay#afirmacion-7a98b3e196f69ae612b43fb330cd731de916ef92bd418cb41a0f24cf004ebd6b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/need-for-speed-most-wanted> ;
+    rdf:object <https://www.igdb.com/games/need-for-speed-most-wanted> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB98> .
+
+<https://example.org/nexoplay#afirmacion-7aa51f666990196711421f2d01c5b82eb95f677f8635c64917406438c999a7ac> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-sims-4> ;
+    rdf:object <https://www.igdb.com/games/the-sims-4> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB3212> .
+
+<https://example.org/nexoplay#afirmacion-7bfd89f2c78cb19796eed64fe44694040b78e1329d0a5d97129977bd1a1fc98a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/sekiro-shadows-die-twice> ;
+    rdf:object <https://www.igdb.com/games/sekiro-shadows-die-twice> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB76882> .
+
+<https://example.org/nexoplay#afirmacion-7d05b7c93e1c029ed8fefad6a25f1f97eb723f2114eaee148f02e2668f8c179a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mario-kart-8> ;
+    rdf:object <https://www.igdb.com/games/mario-kart-8> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2350> .
+
+<https://example.org/nexoplay#afirmacion-7d2905458bedffcc83c57504021a1752850476969d9312e3201fd9b4d828dbfd> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mafia-iii> ;
+    rdf:object <https://www.igdb.com/games/mafia-iii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11492> .
+
+<https://example.org/nexoplay#afirmacion-7f3c35afee351a404c26456e7b62336be7a8ee3a3dc9aabe3105e908604ae06a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/l-a-noire> ;
+    rdf:object <https://www.igdb.com/games/l-a-noire> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB109> .
+
+<https://example.org/nexoplay#afirmacion-825278e623f2d850926f15c3046499710155c37ea9df3956c68381a840d0ca0d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/animal-crossing-new-horizons> ;
+    rdf:object <https://www.igdb.com/games/animal-crossing-new-horizons> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB109462> .
+
+<https://example.org/nexoplay#afirmacion-826344f5a4549a447ef7cc22cc3a6d1ef123b6ae1b99670673eb01571d48d0d0> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/need-for-speed-underground> ;
+    rdf:object <https://www.igdb.com/games/need-for-speed-underground> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB96> .
+
+<https://example.org/nexoplay#afirmacion-84228080abc986a85acda7168dfdde590b425a37371615c07d8f14c03ff37671> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/call-of-duty-modern-warfare-2> ;
+    rdf:object <https://www.igdb.com/games/call-of-duty-modern-warfare-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB559> .
+
+<https://example.org/nexoplay#afirmacion-85b01208de61fd49db4b3c108297da65682a40091e0401635b76176d53b233f8> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal-2> ;
+    rdf:object <https://www.igdb.com/games/portal-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#Portal2> .
+
+<https://example.org/nexoplay#afirmacion-870f6c159a1863e27aa9f028f248c8375a79f6c5e82f38d710f6cd69fa99a4fe> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/ori-and-the-blind-forest> ;
+    rdf:object <https://www.igdb.com/games/ori-and-the-blind-forest> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7344> .
+
+<https://example.org/nexoplay#afirmacion-883625223acf28840141858e25659347b6d3aa53fe52468bb44fa9be34476035> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/south-park-the-stick-of-truth> ;
+    rdf:object <https://www.igdb.com/games/south-park-the-stick-of-truth> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1262> .
+
+<https://example.org/nexoplay#afirmacion-89b60c8d140264e3bce02a7d08f5cbbf785b72d2fac3d6f271c4f8d08638f572> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/metal-gear-solid> ;
+    rdf:object <https://www.igdb.com/games/metal-gear-solid> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB375> .
+
+<https://example.org/nexoplay#afirmacion-8d0d8329ea7c3f3df01b9d4b08d14581229246c76b989464cedde35a4d13ad1d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/limbo> ;
+    rdf:object <https://www.igdb.com/games/limbo> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1331> .
+
+<https://example.org/nexoplay#afirmacion-8d9ba46c217eca6851791c0948feaaa14c60d8692a705b70d2155b3c4fad580d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fallout-new-vegas> ;
+    rdf:object <https://www.igdb.com/games/fallout-new-vegas> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB16> .
+
+<https://example.org/nexoplay#afirmacion-8f63ed097309c999f3fc47a2f4ade3f442b39ceadae7bf9c26fe36b21e96e7f6> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/assassin-s-creed> ;
+    rdf:object <https://www.igdb.com/games/assassin-s-creed> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB128> .
+
+<https://example.org/nexoplay#afirmacion-8f68e1bd1402e2050977d175a9f66fdc9cbb2f1c35d289e4fbcd8f1047d442da> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/life-is-strange> ;
+    rdf:object <https://www.igdb.com/games/life-is-strange> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7599> .
+
+<https://example.org/nexoplay#afirmacion-902ae2a1db0c33d87e7e2d77c4e476b894a9931bfc22196bc9865d97856d4bfb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/nier-automata> ;
+    rdf:object <https://www.igdb.com/games/nier-automata> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11208> .
+
+<https://example.org/nexoplay#afirmacion-92d701631b5a385f032dbede05dc49ae4558aee8bf1c896233ed8c6f8c9e2f05> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-sims-3> ;
+    rdf:object <https://www.igdb.com/games/the-sims-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB260> .
+
+<https://example.org/nexoplay#afirmacion-93b0c3fd2d3be94109a18975430f315eea152410f5a91c5bb6a65ef0486c990a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/overwatch> ;
+    rdf:object <https://www.igdb.com/games/overwatch> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB8173> .
+
+<https://example.org/nexoplay#afirmacion-93daece8dff7eba5b7de9c42d1a8d4ac4213d644f1e08dee967d67e3012cce34> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/brawlhalla> ;
+    rdf:object <https://www.igdb.com/games/brawlhalla> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB10233> .
+
+<https://example.org/nexoplay#afirmacion-94949217a4270a6eaee20585f2b2626e4782d6b703e6a2c829deec1dbe817466> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/age-of-empires-ii-the-age-of-kings> ;
+    rdf:object <https://www.igdb.com/games/age-of-empires-ii-the-age-of-kings> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB327> .
+
+<https://example.org/nexoplay#afirmacion-98879889b9e2e95abe48fd48110f9fc973cf792514e5642e43e2c1bb513188da> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/need-for-speed-prostreet> ;
+    rdf:object <https://www.igdb.com/games/need-for-speed-prostreet> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB100> .
+
+<https://example.org/nexoplay#afirmacion-98ac4c86d54c91ed255c7023ca13816186c98758c57751b32ee94aa996f20f2b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/need-for-speed-payback> ;
+    rdf:object <https://www.igdb.com/games/need-for-speed-payback> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB36662> .
+
+<https://example.org/nexoplay#afirmacion-9cdc27196900491442f0d24e92077202f1aca06dd915438e5400759ece750c7c> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/counter-strike-global-offensive> ;
+    rdf:object <https://www.igdb.com/games/counter-strike-global-offensive> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1372> .
+
+<https://example.org/nexoplay#afirmacion-9d67648ec21d1f947639b2cb8b2a628bb30e8d7ba8e05a158375c91584ab05f4> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-smash-bros> ;
+    rdf:object <https://www.igdb.com/games/super-smash-bros> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1626> .
+
+<https://example.org/nexoplay#afirmacion-9e339dd3607df9eb65226392e5da9adc9a9a12185409cbaa289135704d42ef73> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/dead-space> ;
+    rdf:object <https://www.igdb.com/games/dead-space> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB37> .
+
+<https://example.org/nexoplay#afirmacion-9e45f18ad5d31001a717a9e8040e283213c37c16ae1c63f62d45cc5158965278> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/max-payne-3> ;
+    rdf:object <https://www.igdb.com/games/max-payne-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB960> .
+
+<https://example.org/nexoplay#afirmacion-9f178d2a10fb5ac0869c7357ab1df55a8808b07a50b43f120ff9f870473d5f40> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/left-4-dead-2> ;
+    rdf:object <https://www.igdb.com/games/left-4-dead-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB124> .
+
+<https://example.org/nexoplay#afirmacion-a3e9153e7af7dfa1b4f6a4811af4527708c45eba74942df8ebf56e80991b99f3> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/assassin-s-creed-iii> ;
+    rdf:object <https://www.igdb.com/games/assassin-s-creed-iii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1266> .
+
+<https://example.org/nexoplay#afirmacion-a48be905271a276ce60866691e7253647edee723c80e9a4735f5cf653a3698cb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/injustice-gods-among-us> ;
+    rdf:object <https://www.igdb.com/games/injustice-gods-among-us> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1918> .
+
+<https://example.org/nexoplay#afirmacion-a5d923d32017658997f3ac89332339fe1415ec7b1d7db2254b94d1c6d6993c79> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/assassins-creed-brotherhood> ;
+    rdf:object <https://www.igdb.com/games/assassins-creed-brotherhood> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB113> .
+
+<https://example.org/nexoplay#afirmacion-a7cbd5208645cbb07e8b8e02dd0098ea0425aa02dc3d50634872e18cdf2b272b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/uncharted-drake-s-fortune> ;
+    rdf:object <https://www.igdb.com/games/uncharted-drake-s-fortune> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB431> .
+
+<https://example.org/nexoplay#afirmacion-a9bb1cb9fa618f0df36bb4bb1e71f092787c9f1d991363cf2a316b5ee37a57bf> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/sid-meiers-civilization-vi> ;
+    rdf:object <https://www.igdb.com/games/sid-meiers-civilization-vi> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB19130> .
+
+<https://example.org/nexoplay#afirmacion-aa4af20d28b33464a3ca2b6b98cf0de0b66778f8e8145c7cca95058915ceeddb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-last-of-us> ;
+    rdf:object <https://www.igdb.com/games/the-last-of-us> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1009> .
+
+<https://example.org/nexoplay#afirmacion-ab72f0fdeb050ef42eb1f526fbf48f40b2c17defc20fe6d66d85eb09462d306a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/forza-horizon-4> ;
+    rdf:object <https://www.igdb.com/games/forza-horizon-4> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB82090> .
+
+<https://example.org/nexoplay#afirmacion-ab8f483bd00261bf869cc6c6befc622ce86004378297e3a3e682c208e0d29c7f> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/grand-theft-auto-iv> ;
+    rdf:object <https://www.igdb.com/games/grand-theft-auto-iv> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB731> .
+
+<https://example.org/nexoplay#afirmacion-ae91cfa24e52b5f4219dd92c23b27f668a327dd25ab233d2ed1af2447070d4e7> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/tony-hawk-s-pro-skater-2> ;
+    rdf:object <https://www.igdb.com/games/tony-hawk-s-pro-skater-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB913> .
+
+<https://example.org/nexoplay#afirmacion-af1c51b4fd06b71294439d8ab609945d734886d82b7b1e21eebf17d379eae43a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/grand-theft-auto-2> ;
+    rdf:object <https://www.igdb.com/games/grand-theft-auto-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB819> .
+
+<https://example.org/nexoplay#afirmacion-af87205484551068f929f290e0ece8bfdb707a2ca68e8481f06d41d316d520bb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/god-of-war-ragnarok> ;
+    rdf:object <https://www.igdb.com/games/god-of-war-ragnarok> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB112875> .
+
+<https://example.org/nexoplay#afirmacion-b1f35305879c51d528e0c6d2af554467bf6b4366e99220bee1dda78de7a71fd3> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fallout-2> ;
+    rdf:object <https://www.igdb.com/games/fallout-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB14> .
+
+<https://example.org/nexoplay#afirmacion-b27ce86e9e786434fcef06e866611ca0a5d7614ec7a0eb61d939be7e4686d75f> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/metal-gear-solid-3-snake-eater> ;
+    rdf:object <https://www.igdb.com/games/metal-gear-solid-3-snake-eater> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB379> .
+
+<https://example.org/nexoplay#afirmacion-b2dd206c7780c207cb32109236bcbe8ffaab1fddb8be686e02974abbf30bf2c1> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/bioshock-infinite> ;
+    rdf:object <https://www.igdb.com/games/bioshock-infinite> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB538> .
+
+<https://example.org/nexoplay#afirmacion-b33d829539ccc686794b0bfae88f52ae45af1ea3932211e2f26009a8faae5134> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/it-takes-two> ;
+    rdf:object <https://www.igdb.com/games/it-takes-two> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB135243> .
+
+<https://example.org/nexoplay#afirmacion-b47d2a89ccba0e3501ca7a4c2458b9610282a27bae589fd94719c3fcfbd591ea> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/star-wars-knights-of-the-old-republic-ii-the-sith-lords> ;
+    rdf:object <https://www.igdb.com/games/star-wars-knights-of-the-old-republic-ii-the-sith-lords> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB118> .
+
+<https://example.org/nexoplay#afirmacion-b48d975580f3dbd7c1e31f320a46cd292f9b55480805f78f1a4bb4801b08f464> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hollow-knight> ;
+    rdf:object <https://www.igdb.com/games/hollow-knight> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#HollowKnight> .
+
+<https://example.org/nexoplay#afirmacion-b4c8728ff061435b81d0c7e10f9e07bd28781fd766be4e29271ecabf5c2549ba> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-last-of-us-part-ii> ;
+    rdf:object <https://www.igdb.com/games/the-last-of-us-part-ii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB26192> .
+
+<https://example.org/nexoplay#afirmacion-b500adc145b12043fbc8c547cdf2760372c19bc709e9700013f9adf2ea358a10> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-elder-scrolls-v-skyrim> ;
+    rdf:object <https://www.igdb.com/games/the-elder-scrolls-v-skyrim> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB472> .
+
+<https://example.org/nexoplay#afirmacion-b524116dde8071f73186df8850e36718ad24e8e19c283f63b1df6e5f43de728e> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-legend-of-zelda-breath-of-the-wild> ;
+    rdf:object <https://www.igdb.com/games/the-legend-of-zelda-breath-of-the-wild> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7346> .
+
+<https://example.org/nexoplay#afirmacion-b7a05962e6a58f04051d27d9e18d52173cc7ad00b94aa927b7d0a0bbdb18075a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mafia> ;
+    rdf:object <https://www.igdb.com/games/mafia> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB39> .
+
+<https://example.org/nexoplay#afirmacion-b887419ca6c7db83700bd73824a4a394ee753d2d3aa0be5cda8d9a995b9b6ebe> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/half-life-2> ;
+    rdf:object <https://www.igdb.com/games/half-life-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB233> .
+
+<https://example.org/nexoplay#afirmacion-b9a1f984a841cffe662ff06e43e23706f254cd827fca93f1daceea27425ec890> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/rise-of-the-tomb-raider> ;
+    rdf:object <https://www.igdb.com/games/rise-of-the-tomb-raider> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7323> .
+
+<https://example.org/nexoplay#afirmacion-b9d1e0e37c25befcbfca6b99eeb5cb75c348fe72f9574da0d788c7971955e324> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hades--1> ;
+    rdf:object <https://www.igdb.com/games/hades--1> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB113112> .
+
+<https://example.org/nexoplay#afirmacion-bb3adec304b506e293e8d18690e48814c4cfd3c00f770ecbb2507e416885e13c> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/doom--2> ;
+    rdf:object <https://www.igdb.com/games/doom--2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7351> .
+
+<https://example.org/nexoplay#afirmacion-bc25bebc4abd1bf5d637c4aa54d74931ea0481d4f3000529d096f2b169e97645> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/outer-wilds> ;
+    rdf:object <https://www.igdb.com/games/outer-wilds> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11737> .
+
+<https://example.org/nexoplay#afirmacion-bc7f460425c95f1dd87cc1154ccb66f7fab95569088b25f6c1cbeacccf30d70e> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/grand-theft-auto-iii> ;
+    rdf:object <https://www.igdb.com/games/grand-theft-auto-iii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB730> .
+
+<https://example.org/nexoplay#afirmacion-be431945e8ee9be2eb71534b0744cfc08a7d9b1279d16e08a4feec643a37cf43> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fall-guys> ;
+    rdf:object <https://www.igdb.com/games/fall-guys> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB119313> .
+
+<https://example.org/nexoplay#afirmacion-be791c3fa32a70f4ed3b6f5fc1b55daa799ea0a85ef1484f1e0bc815e75a0901> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/need-for-speed-heat> ;
+    rdf:object <https://www.igdb.com/games/need-for-speed-heat> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB119161> .
+
+<https://example.org/nexoplay#afirmacion-bf14db2c78eefb4b20041d554b8afb5fbe44f4195e9cfcbb19a1dfa576ddcfee> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mirror-s-edge> ;
+    rdf:object <https://www.igdb.com/games/mirror-s-edge> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1051> .
+
+<https://example.org/nexoplay#afirmacion-c0480c1fadbb522731b8259ffea01f59f39eb1d9cb9088c74b0d08162c22ab37> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/papers-please> ;
+    rdf:object <https://www.igdb.com/games/papers-please> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2935> .
+
+<https://example.org/nexoplay#afirmacion-c11dbb05276f7e3644f4b76526279093c269520dc9f8c6c4a359d29a8f5e4a7a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mafia-ii> ;
+    rdf:object <https://www.igdb.com/games/mafia-ii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB40> .
+
+<https://example.org/nexoplay#afirmacion-c36a598c376109b39a939bb3e3188385cd0e07fe88b4201b28517c467244609b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-legend-of-zelda-a-link-to-the-past> ;
+    rdf:object <https://www.igdb.com/games/the-legend-of-zelda-a-link-to-the-past> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1026> .
+
+<https://example.org/nexoplay#afirmacion-c4088447941c214de5686c60b1e51a9ae659aaa84ea955611a29a09f3a0795b9> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/celeste> ;
+    rdf:object <https://www.igdb.com/games/celeste> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#Celeste> .
+
+<https://example.org/nexoplay#afirmacion-c497e0ce049a8fcd9af1d6da04668f8aa53b970ab7ed1783d507f8db8ea4aa53> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/batman-arkham-asylum> ;
+    rdf:object <https://www.igdb.com/games/batman-arkham-asylum> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB500> .
+
+<https://example.org/nexoplay#afirmacion-c57a5e8be40348208af26a0ac2ebfb88c86346b587c653d2b5f8f4545bc69baa> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mass-effect-2> ;
+    rdf:object <https://www.igdb.com/games/mass-effect-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB74> .
+
+<https://example.org/nexoplay#afirmacion-c5fc8ebe9edd536f47265c5b61475fa610cf17d8e58e72819be4ea5fe441d704> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mortal-kombat-11> ;
+    rdf:object <https://www.igdb.com/games/mortal-kombat-11> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB112916> .
+
+<https://example.org/nexoplay#afirmacion-c7e9b8f84df4d4ab1192cc68ebfb10761e0c68f7ce8571c554a6d67dc05e3fd7> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/diablo-ii> ;
+    rdf:object <https://www.igdb.com/games/diablo-ii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB126> .
+
+<https://example.org/nexoplay#afirmacion-caf9ce814c2a7d048cb8e50932b740e947e399c8bb6032cc71328e6f9b40a087> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/dark-souls-iii> ;
+    rdf:object <https://www.igdb.com/games/dark-souls-iii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11133> .
+
+<https://example.org/nexoplay#afirmacion-cc42d7b00381ad7cc96ea1cb463ba341d1f7d540d3915309f08767f50b509d77> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/tony-hawk-s-pro-skater> ;
+    rdf:object <https://www.igdb.com/games/tony-hawk-s-pro-skater> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB6692> .
+
+<https://example.org/nexoplay#afirmacion-cccc1793415eed9ba6476925e636259c3c5966537a3a86fd4c81f584b5ab6617> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/need-for-speed-underground-2> ;
+    rdf:object <https://www.igdb.com/games/need-for-speed-underground-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB97> .
+
+<https://example.org/nexoplay#afirmacion-cfdf7cc8bdeafe0ecaa4fa25a70e47479c9df6fe5dd090e8d4127bcd760bb802> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/plants-vs-zombies> ;
+    rdf:object <https://www.igdb.com/games/plants-vs-zombies> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1277> .
+
+<https://example.org/nexoplay#afirmacion-d04702167e0ebd21ccb6fddb684d64278e73f4a8c886c73f0735cc9f3bdd80d1> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/call-of-duty-black-ops> ;
+    rdf:object <https://www.igdb.com/games/call-of-duty-black-ops> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB545> .
+
+<https://example.org/nexoplay#afirmacion-d13c7f300fa2e7d35be6e518de53187c3643aea3a84a9e970497dfb513dd8e02> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-mario-odyssey> ;
+    rdf:object <https://www.igdb.com/games/super-mario-odyssey> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB26758> .
+
+<https://example.org/nexoplay#afirmacion-d1ed2d968a8b4cf6c2a314aec7bbd2ba4da7f19bedab0a4650942c8bcce16747> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/resident-evil-4> ;
+    rdf:object <https://www.igdb.com/games/resident-evil-4> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB974> .
+
+<https://example.org/nexoplay#afirmacion-d2e6894687df2a06821f754e86e25350463ec85d35722e67ec1b6b4aa1b30528> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hellblade-senuas-sacrifice> ;
+    rdf:object <https://www.igdb.com/games/hellblade-senuas-sacrifice> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7603> .
+
+<https://example.org/nexoplay#afirmacion-d3d0c975a411b0f4088daf63a90388e6d4475cf0550f0a10bae49d477fee91a5> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/assassins-creed-revelations> ;
+    rdf:object <https://www.igdb.com/games/assassins-creed-revelations> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB537> .
+
+<https://example.org/nexoplay#afirmacion-d4b13c648319430f64310943e001e8567088894b8a61361402555e192e2096cb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/hotline-miami> ;
+    rdf:object <https://www.igdb.com/games/hotline-miami> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1384> .
+
+<https://example.org/nexoplay#afirmacion-d82a8caba3feebae050ba2a8d58caca61cddb750f12f1a03e6d53ff87b7463a0> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/minecraft-java-edition> ;
+    rdf:object <https://www.igdb.com/games/minecraft-java-edition> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB121> .
+
+<https://example.org/nexoplay#afirmacion-d91e3a851d0a42f6bea171762db12a69eb630a0e062c0826ef83606a11f59e51> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/batman-arkham-city> ;
+    rdf:object <https://www.igdb.com/games/batman-arkham-city> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB501> .
+
+<https://example.org/nexoplay#afirmacion-d9d46f133d01498dc57d667b3e6240f93aa1b18f7ae6f80e4f824a34dd2dbb66> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-legend-of-zelda-tears-of-the-kingdom> ;
+    rdf:object <https://www.igdb.com/games/the-legend-of-zelda-tears-of-the-kingdom> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB119388> .
+
+<https://example.org/nexoplay#afirmacion-daa670ff888a8a316a9ce37ac0a0fadc352cca72d06a93dc9efc0d820efdbbd0> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/cyberpunk-2077> ;
+    rdf:object <https://www.igdb.com/games/cyberpunk-2077> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1877> .
+
+<https://example.org/nexoplay#afirmacion-db2d6422d2739b7547fcee957bc13fff070682d0579ebe08ef935466a3c198ef> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-sims-2> ;
+    rdf:object <https://www.igdb.com/games/the-sims-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB224> .
+
+<https://example.org/nexoplay#afirmacion-dc54b2cb994d5cb1021cef994183562039331e33e07a5d5bdbe789bbe1676b4a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/saints-row-the-third> ;
+    rdf:object <https://www.igdb.com/games/saints-row-the-third> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB873> .
+
+<https://example.org/nexoplay#afirmacion-dd630b1dd884938552316cf69879e6bc78abbbb6eaf28054c7c19f4461860812> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/starcraft> ;
+    rdf:object <https://www.igdb.com/games/starcraft> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB230> .
+
+<https://example.org/nexoplay#afirmacion-df4fe67c986132a8f3b67e149fe24cb3947820d2187877a4b993d96a847c1356> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/wii-sports> ;
+    rdf:object <https://www.igdb.com/games/wii-sports> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2181> .
+
+<https://example.org/nexoplay#afirmacion-e0535cd4f4d017ab2bd21e8c89898b5dc49c3ea9220d28a5217d2cc23b8967f2> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/bloodborne> ;
+    rdf:object <https://www.igdb.com/games/bloodborne> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7334> .
+
+<https://example.org/nexoplay#afirmacion-e28908a1759500110128b898c4bb58f5d97d22e2f8c7b2a2989fb8a52218a1db> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-legend-of-zelda-ocarina-of-time> ;
+    rdf:object <https://www.igdb.com/games/the-legend-of-zelda-ocarina-of-time> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1029> .
+
+<https://example.org/nexoplay#afirmacion-e2fe8716a0ea08ab04d78afd94fae38b00e1efa202330814e4d9a00d8ef09cfa> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/rocket-league> ;
+    rdf:object <https://www.igdb.com/games/rocket-league> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11198> .
+
+<https://example.org/nexoplay#afirmacion-e34101639e3c37cdcf62e656e21d854c6b9099e90aeb2aced7729a6e15b016f6> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/battlefield-4> ;
+    rdf:object <https://www.igdb.com/games/battlefield-4> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1979> .
+
+<https://example.org/nexoplay#afirmacion-e3d7e18a4ac5c2ceabf9488e50236a7513175c6b846ae721a6df1029884de1fe> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/dragon-age-inquisition> ;
+    rdf:object <https://www.igdb.com/games/dragon-age-inquisition> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1887> .
+
+<https://example.org/nexoplay#afirmacion-e5127b50c0ece6fe02008ac51b8f10486c381919410847bf55faa37e8632602e> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/super-smash-bros-brawl> ;
+    rdf:object <https://www.igdb.com/games/super-smash-bros-brawl> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1628> .
+
+<https://example.org/nexoplay#afirmacion-e5468f3bd09e777c16cdc8941640dbda0b7198af24defbde239ce100c05720b5> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/portal> ;
+    rdf:object <https://www.igdb.com/games/portal> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB71> .
+
+<https://example.org/nexoplay#afirmacion-e5857eb37d8fbd6ea64e571045d6c47e7345efe16921ac104e00f228f1119d67> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-walking-dead> ;
+    rdf:object <https://www.igdb.com/games/the-walking-dead> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1871> .
+
+<https://example.org/nexoplay#afirmacion-eab4388780fdc37a70c09643a99f3b515f40aa9cc20a82b3e19849a98704199b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/mortal-kombat> ;
+    rdf:object <https://www.igdb.com/games/mortal-kombat> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB119> .
+
+<https://example.org/nexoplay#afirmacion-eb9e986a4e6e8b4af5d9a8a093edb0c0ecb9b531a7b97afd613556a9f770af4a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/wolfenstein-the-new-order> ;
+    rdf:object <https://www.igdb.com/games/wolfenstein-the-new-order> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2031> .
+
+<https://example.org/nexoplay#afirmacion-ed5cec5269efe6da16119fcdb5fb0659370fc5622f4d7030de746dbf83b54be4> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/god-of-war> ;
+    rdf:object <https://www.igdb.com/games/god-of-war> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB549> .
+
+<https://example.org/nexoplay#afirmacion-eedf2cd14cf87a0dca09af582ab8dcf490f6567a1f0c527c18eb14ff2e8ebfa4> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/injustice-2> ;
+    rdf:object <https://www.igdb.com/games/injustice-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB19470> .
+
+<https://example.org/nexoplay#afirmacion-ef0c5b0f44f0fab636cab8fdd3f94119b463c4c3ad8c7b8c3c740a22c688e069> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fallout-4> ;
+    rdf:object <https://www.igdb.com/games/fallout-4> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB9630> .
+
+<https://example.org/nexoplay#afirmacion-eff7ce5322fe7d7384b9aa53b647fea8808fa5d74fc86c3f23986a15bf3f32f1> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/resident-evil-7-biohazard> ;
+    rdf:object <https://www.igdb.com/games/resident-evil-7-biohazard> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB19562> .
+
+<https://example.org/nexoplay#afirmacion-f1766173b369196bfddbe499556a20974481e9ded9afaba7e7999f88a98e66be> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/call-of-duty-4-modern-warfare> ;
+    rdf:object <https://www.igdb.com/games/call-of-duty-4-modern-warfare> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB623> .
+
+<https://example.org/nexoplay#afirmacion-f2b7596e8e3938d7da3aa682e8bf91eaefc6f2c983d33cc63428e202d6a1f1c0> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/detroit-become-human--1> ;
+    rdf:object <https://www.igdb.com/games/detroit-become-human--1> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB14362> .
+
+<https://example.org/nexoplay#afirmacion-f2e74049c7498234aceec9a216d2717ee01a327f72ef31424e0534375e9f7692> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/for-honor> ;
+    rdf:object <https://www.igdb.com/games/for-honor> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB11162> .
+
+<https://example.org/nexoplay#afirmacion-f411b46005ec8f073ce1e18707a051dcfa97653228d2ebbf727a01acbff37cfb> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/dota-2> ;
+    rdf:object <https://www.igdb.com/games/dota-2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB2963> .
+
+<https://example.org/nexoplay#afirmacion-f66fae69d2c9a995525a4e127b63338cb49760c259c14c99cd13f2544abd10fa> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/chrono-trigger> ;
+    rdf:object <https://www.igdb.com/games/chrono-trigger> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1802> .
+
+<https://example.org/nexoplay#afirmacion-f71f8cf70882d3bc2d3d98105db710c26ae2555ce88386a1982a28d6d5cb22d9> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/warcraft-iii-reign-of-chaos> ;
+    rdf:object <https://www.igdb.com/games/warcraft-iii-reign-of-chaos> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB132> .
+
+<https://example.org/nexoplay#afirmacion-f76c1ddec5ab6bae5adced4ef075ea90b5fc644472d7013e292cd899f463c05c> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/tony-hawk-s-pro-skater-3> ;
+    rdf:object <https://www.igdb.com/games/tony-hawk-s-pro-skater-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB914> .
+
+<https://example.org/nexoplay#afirmacion-f91da87a538607f34599137beda2015569477508c9b53bff27a7e75e699e699f> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/fallout-3> ;
+    rdf:object <https://www.igdb.com/games/fallout-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB15> .
+
+<https://example.org/nexoplay#afirmacion-fc0bc74a3f8ad44f579884d62641077ded6fbfc25d67240987bebea103f8919a> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/elden-ring> ;
+    rdf:object <https://www.igdb.com/games/elden-ring> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB119133> .
+
+<https://example.org/nexoplay#afirmacion-fdd0f35aac9dddfe7d50e29e16c34a5cc6e0deabbd61609ecd4d59c6da9e666d> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/far-cry-3> ;
+    rdf:object <https://www.igdb.com/games/far-cry-3> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB529> .
+
+<https://example.org/nexoplay#afirmacion-fdd57a59012cf131771b47131f941b3d3166a498a29252f2c1384c890f5cb8e9> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/league-of-legends> ;
+    rdf:object <https://www.igdb.com/games/league-of-legends> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB115> .
+
+<https://example.org/nexoplay#afirmacion-fe1dc7d75fdf4ef23aecd39c445bbe3824d14a27ade435c038fb1f8e143624db> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/tomb-raider--2> ;
+    rdf:object <https://www.igdb.com/games/tomb-raider--2> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB1164> .
+
+<https://example.org/nexoplay#afirmacion-fe9e7b2d7b6b1e2b50a74db86b6d83822ac622520f4725af2ee91b0f8f315c25> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/the-elder-scrolls-iv-oblivion> ;
+    rdf:object <https://www.igdb.com/games/the-elder-scrolls-iv-oblivion> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB59> .
+
+<https://example.org/nexoplay#afirmacion-feaa825689d1bba0a1efec775ff000f900ef3618f78b502214f5e810d793829b> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/assassin-s-creed-ii> ;
+    rdf:object <https://www.igdb.com/games/assassin-s-creed-ii> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB127> .
+
+<https://example.org/nexoplay#afirmacion-ff7c305002beb085b9561c33d3416788c7ced8a82b3e502b25e6f138d28ece21> a rdf:Statement ;
+    dcterms:modified "2026-12-05T04:31:50.342281+00:00"^^xsd:dateTime ;
+    dcterms:source <https://www.igdb.com/games/inside> ;
+    rdf:object <https://www.igdb.com/games/inside> ;
+    rdf:predicate rdfs:seeAlso ;
+    rdf:subject <https://example.org/nexoplay#JuegoIGDB7342> .
+
+<https://example.org/nexoplay#Celeste> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/celeste> .
+
+<https://example.org/nexoplay#HollowKnight> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/hollow-knight> .
+
+<https://example.org/nexoplay#JuegoIGDB100> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/need-for-speed-prostreet> .
+
+<https://example.org/nexoplay#JuegoIGDB1009> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-last-of-us> .
+
+<https://example.org/nexoplay#JuegoIGDB1011> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/borderlands-2> .
+
+<https://example.org/nexoplay#JuegoIGDB1020> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/grand-theft-auto-v> .
+
+<https://example.org/nexoplay#JuegoIGDB10233> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/brawlhalla> .
+
+<https://example.org/nexoplay#JuegoIGDB1026> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-legend-of-zelda-a-link-to-the-past> .
+
+<https://example.org/nexoplay#JuegoIGDB1029> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-legend-of-zelda-ocarina-of-time> .
+
+<https://example.org/nexoplay#JuegoIGDB1033> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-legend-of-zelda-the-wind-waker> .
+
+<https://example.org/nexoplay#JuegoIGDB1051> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mirror-s-edge> .
+
+<https://example.org/nexoplay#JuegoIGDB1068> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-mario-bros-3> .
+
+<https://example.org/nexoplay#JuegoIGDB1070> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-mario-world> .
+
+<https://example.org/nexoplay#JuegoIGDB1074> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-mario-64> .
+
+<https://example.org/nexoplay#JuegoIGDB1077> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-mario-galaxy> .
+
+<https://example.org/nexoplay#JuegoIGDB109> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/l-a-noire> .
+
+<https://example.org/nexoplay#JuegoIGDB109462> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/animal-crossing-new-horizons> .
+
+<https://example.org/nexoplay#JuegoIGDB11071> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fifa-16> .
+
+<https://example.org/nexoplay#JuegoIGDB11133> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/dark-souls-iii> .
+
+<https://example.org/nexoplay#JuegoIGDB11156> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/horizon-zero-dawn> .
+
+<https://example.org/nexoplay#JuegoIGDB11162> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/for-honor> .
+
+<https://example.org/nexoplay#JuegoIGDB11198> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/rocket-league> .
+
+<https://example.org/nexoplay#JuegoIGDB11208> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/nier-automata> .
+
+<https://example.org/nexoplay#JuegoIGDB1121> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/watch-dogs> .
+
+<https://example.org/nexoplay#JuegoIGDB11233> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/what-remains-of-edith-finch> .
+
+<https://example.org/nexoplay#JuegoIGDB112875> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/god-of-war-ragnarok> .
+
+<https://example.org/nexoplay#JuegoIGDB112916> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mortal-kombat-11> .
+
+<https://example.org/nexoplay#JuegoIGDB113> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/assassins-creed-brotherhood> .
+
+<https://example.org/nexoplay#JuegoIGDB113112> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/hades--1> .
+
+<https://example.org/nexoplay#JuegoIGDB11397> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/yakuza-0> .
+
+<https://example.org/nexoplay#JuegoIGDB11492> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mafia-iii> .
+
+<https://example.org/nexoplay#JuegoIGDB115> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/league-of-legends> .
+
+<https://example.org/nexoplay#JuegoIGDB116> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/star-wars-knights-of-the-old-republic> .
+
+<https://example.org/nexoplay#JuegoIGDB1164> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/tomb-raider--2> .
+
+<https://example.org/nexoplay#JuegoIGDB11737> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/outer-wilds> .
+
+<https://example.org/nexoplay#JuegoIGDB118> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/star-wars-knights-of-the-old-republic-ii-the-sith-lords> .
+
+<https://example.org/nexoplay#JuegoIGDB119> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mortal-kombat> .
+
+<https://example.org/nexoplay#JuegoIGDB119133> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/elden-ring> .
+
+<https://example.org/nexoplay#JuegoIGDB119161> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/need-for-speed-heat> .
+
+<https://example.org/nexoplay#JuegoIGDB119171> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/baldurs-gate-iii> .
+
+<https://example.org/nexoplay#JuegoIGDB119313> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fall-guys> .
+
+<https://example.org/nexoplay#JuegoIGDB119388> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-legend-of-zelda-tears-of-the-kingdom> .
+
+<https://example.org/nexoplay#JuegoIGDB121> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/minecraft-java-edition> .
+
+<https://example.org/nexoplay#JuegoIGDB124> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/left-4-dead-2> .
+
+<https://example.org/nexoplay#JuegoIGDB1244> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/tekken-3> .
+
+<https://example.org/nexoplay#JuegoIGDB12517> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/undertale> .
+
+<https://example.org/nexoplay#JuegoIGDB126> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/diablo-ii> .
+
+<https://example.org/nexoplay#JuegoIGDB1262> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/south-park-the-stick-of-truth> .
+
+<https://example.org/nexoplay#JuegoIGDB1266> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/assassin-s-creed-iii> .
+
+<https://example.org/nexoplay#JuegoIGDB127> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/assassin-s-creed-ii> .
+
+<https://example.org/nexoplay#JuegoIGDB1277> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/plants-vs-zombies> .
+
+<https://example.org/nexoplay#JuegoIGDB1279> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/hearthstone> .
+
+<https://example.org/nexoplay#JuegoIGDB128> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/assassin-s-creed> .
+
+<https://example.org/nexoplay#JuegoIGDB1318> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/xcom-enemy-unknown> .
+
+<https://example.org/nexoplay#JuegoIGDB132> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/warcraft-iii-reign-of-chaos> .
+
+<https://example.org/nexoplay#JuegoIGDB1331> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/limbo> .
+
+<https://example.org/nexoplay#JuegoIGDB1352> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/journey> .
+
+<https://example.org/nexoplay#JuegoIGDB135243> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/it-takes-two> .
+
+<https://example.org/nexoplay#JuegoIGDB1372> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/counter-strike-global-offensive> .
+
+<https://example.org/nexoplay#JuegoIGDB1384> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/hotline-miami> .
+
+<https://example.org/nexoplay#JuegoIGDB14> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fallout-2> .
+
+<https://example.org/nexoplay#JuegoIGDB14362> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/detroit-become-human--1> .
+
+<https://example.org/nexoplay#JuegoIGDB15> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fallout-3> .
+
+<https://example.org/nexoplay#JuegoIGDB16> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fallout-new-vegas> .
+
+<https://example.org/nexoplay#JuegoIGDB1618> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mortal-kombat--2> .
+
+<https://example.org/nexoplay#JuegoIGDB1619> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mortal-kombat-ii> .
+
+<https://example.org/nexoplay#JuegoIGDB1626> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-smash-bros> .
+
+<https://example.org/nexoplay#JuegoIGDB1627> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-smash-bros-melee> .
+
+<https://example.org/nexoplay#JuegoIGDB1628> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-smash-bros-brawl> .
+
+<https://example.org/nexoplay#JuegoIGDB18> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/max-payne> .
+
+<https://example.org/nexoplay#JuegoIGDB1802> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/chrono-trigger> .
+
+<https://example.org/nexoplay#JuegoIGDB1871> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-walking-dead> .
+
+<https://example.org/nexoplay#JuegoIGDB1877> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/cyberpunk-2077> .
+
+<https://example.org/nexoplay#JuegoIGDB1887> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/dragon-age-inquisition> .
+
+<https://example.org/nexoplay#JuegoIGDB1905> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fortnite> .
+
+<https://example.org/nexoplay#JuegoIGDB19130> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/sid-meiers-civilization-vi> .
+
+<https://example.org/nexoplay#JuegoIGDB1918> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/injustice-gods-among-us> .
+
+<https://example.org/nexoplay#JuegoIGDB1942> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-witcher-3-wild-hunt> .
+
+<https://example.org/nexoplay#JuegoIGDB19459> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fifa-17> .
+
+<https://example.org/nexoplay#JuegoIGDB19470> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/injustice-2> .
+
+<https://example.org/nexoplay#JuegoIGDB19560> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/god-of-war--1> .
+
+<https://example.org/nexoplay#JuegoIGDB19562> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/resident-evil-7-biohazard> .
+
+<https://example.org/nexoplay#JuegoIGDB19565> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/marvels-spider-man> .
+
+<https://example.org/nexoplay#JuegoIGDB1970> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/assassins-creed-iv-black-flag> .
+
+<https://example.org/nexoplay#JuegoIGDB1979> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/battlefield-4> .
+
+<https://example.org/nexoplay#JuegoIGDB1985> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/metal-gear-solid-v-the-phantom-pain> .
+
+<https://example.org/nexoplay#JuegoIGDB20> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/bioshock> .
+
+<https://example.org/nexoplay#JuegoIGDB2031> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/wolfenstein-the-new-order> .
+
+<https://example.org/nexoplay#JuegoIGDB21> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/bioshock-2> .
+
+<https://example.org/nexoplay#JuegoIGDB2153> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fifa-soccer-13> .
+
+<https://example.org/nexoplay#JuegoIGDB2155> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/dark-souls> .
+
+<https://example.org/nexoplay#JuegoIGDB2181> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/wii-sports> .
+
+<https://example.org/nexoplay#JuegoIGDB2182> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/wii-sports-resort> .
+
+<https://example.org/nexoplay#JuegoIGDB2183> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mario-kart-wii> .
+
+<https://example.org/nexoplay#JuegoIGDB2207> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/shadow-of-the-colossus> .
+
+<https://example.org/nexoplay#JuegoIGDB223> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-sims> .
+
+<https://example.org/nexoplay#JuegoIGDB224> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-sims-2> .
+
+<https://example.org/nexoplay#JuegoIGDB2254> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/dragon-ball-z-budokai-tenkaichi-3> .
+
+<https://example.org/nexoplay#JuegoIGDB230> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/starcraft> .
+
+<https://example.org/nexoplay#JuegoIGDB231> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/half-life> .
+
+<https://example.org/nexoplay#JuegoIGDB233> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/half-life-2> .
+
+<https://example.org/nexoplay#JuegoIGDB2342> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mario-kart-64> .
+
+<https://example.org/nexoplay#JuegoIGDB2350> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mario-kart-8> .
+
+<https://example.org/nexoplay#JuegoIGDB239> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/starcraft-ii-wings-of-liberty> .
+
+<https://example.org/nexoplay#JuegoIGDB25076> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/red-dead-redemption-2> .
+
+<https://example.org/nexoplay#JuegoIGDB2552> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mad-max> .
+
+<https://example.org/nexoplay#JuegoIGDB260> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-sims-3> .
+
+<https://example.org/nexoplay#JuegoIGDB26192> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-last-of-us-part-ii> .
+
+<https://example.org/nexoplay#JuegoIGDB26472> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/disco-elysium> .
+
+<https://example.org/nexoplay#JuegoIGDB2668> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/flatout-2> .
+
+<https://example.org/nexoplay#JuegoIGDB26758> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-mario-odyssey> .
+
+<https://example.org/nexoplay#JuegoIGDB27081> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fifa-18> .
+
+<https://example.org/nexoplay#JuegoIGDB2920> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fifa-14> .
+
+<https://example.org/nexoplay#JuegoIGDB2935> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/papers-please> .
+
+<https://example.org/nexoplay#JuegoIGDB2963> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/dota-2> .
+
+<https://example.org/nexoplay#JuegoIGDB2993> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-wolf-among-us> .
+
+<https://example.org/nexoplay#JuegoIGDB3025> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/middle-earth-shadow-of-mordor> .
+
+<https://example.org/nexoplay#JuegoIGDB3186> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/street-fighter-ii> .
+
+<https://example.org/nexoplay#JuegoIGDB3212> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-sims-4> .
+
+<https://example.org/nexoplay#JuegoIGDB3225> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/no-man-s-sky> .
+
+<https://example.org/nexoplay#JuegoIGDB327> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/age-of-empires-ii-the-age-of-kings> .
+
+<https://example.org/nexoplay#JuegoIGDB358> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-mario-bros> .
+
+<https://example.org/nexoplay#JuegoIGDB364> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/heroes-of-might-and-magic-iii-the-restoration-of-erathia> .
+
+<https://example.org/nexoplay#JuegoIGDB36662> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/need-for-speed-payback> .
+
+<https://example.org/nexoplay#JuegoIGDB37> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/dead-space> .
+
+<https://example.org/nexoplay#JuegoIGDB375> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/metal-gear-solid> .
+
+<https://example.org/nexoplay#JuegoIGDB379> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/metal-gear-solid-3-snake-eater> .
+
+<https://example.org/nexoplay#JuegoIGDB39> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mafia> .
+
+<https://example.org/nexoplay#JuegoIGDB40> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mafia-ii> .
+
+<https://example.org/nexoplay#JuegoIGDB43> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/deus-ex-human-revolution> .
+
+<https://example.org/nexoplay#JuegoIGDB431> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/uncharted-drake-s-fortune> .
+
+<https://example.org/nexoplay#JuegoIGDB434> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/red-dead-redemption> .
+
+<https://example.org/nexoplay#JuegoIGDB472> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-elder-scrolls-v-skyrim> .
+
+<https://example.org/nexoplay#JuegoIGDB478> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-witcher-2-assassins-of-kings> .
+
+<https://example.org/nexoplay#JuegoIGDB481> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/silent-hill-2> .
+
+<https://example.org/nexoplay#JuegoIGDB493> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/heavy-rain> .
+
+<https://example.org/nexoplay#JuegoIGDB500> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/batman-arkham-asylum> .
+
+<https://example.org/nexoplay#JuegoIGDB501> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/batman-arkham-city> .
+
+<https://example.org/nexoplay#JuegoIGDB512> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/uncharted-3-drake-s-deception> .
+
+<https://example.org/nexoplay#JuegoIGDB529> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/far-cry-3> .
+
+<https://example.org/nexoplay#JuegoIGDB533> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/dishonored> .
+
+<https://example.org/nexoplay#JuegoIGDB537> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/assassins-creed-revelations> .
+
+<https://example.org/nexoplay#JuegoIGDB538> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/bioshock-infinite> .
+
+<https://example.org/nexoplay#JuegoIGDB545> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/call-of-duty-black-ops> .
+
+<https://example.org/nexoplay#JuegoIGDB549> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/god-of-war> .
+
+<https://example.org/nexoplay#JuegoIGDB5503> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/batman-arkham-knight> .
+
+<https://example.org/nexoplay#JuegoIGDB559> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/call-of-duty-modern-warfare-2> .
+
+<https://example.org/nexoplay#JuegoIGDB565> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/uncharted-2-among-thieves> .
+
+<https://example.org/nexoplay#JuegoIGDB59> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-elder-scrolls-iv-oblivion> .
+
+<https://example.org/nexoplay#JuegoIGDB620> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/burnout-paradise> .
+
+<https://example.org/nexoplay#JuegoIGDB623> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/call-of-duty-4-modern-warfare> .
+
+<https://example.org/nexoplay#JuegoIGDB6692> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/tony-hawk-s-pro-skater> .
+
+<https://example.org/nexoplay#JuegoIGDB6801> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/far-cry-4> .
+
+<https://example.org/nexoplay#JuegoIGDB71> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/portal> .
+
+<https://example.org/nexoplay#JuegoIGDB7292> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mortal-kombat-x> .
+
+<https://example.org/nexoplay#JuegoIGDB73> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mass-effect> .
+
+<https://example.org/nexoplay#JuegoIGDB730> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/grand-theft-auto-iii> .
+
+<https://example.org/nexoplay#JuegoIGDB731> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/grand-theft-auto-iv> .
+
+<https://example.org/nexoplay#JuegoIGDB732> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/grand-theft-auto-san-andreas> .
+
+<https://example.org/nexoplay#JuegoIGDB7323> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/rise-of-the-tomb-raider> .
+
+<https://example.org/nexoplay#JuegoIGDB733> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/grand-theft-auto-vice-city> .
+
+<https://example.org/nexoplay#JuegoIGDB7331> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/uncharted-4-a-thief-s-end> .
+
+<https://example.org/nexoplay#JuegoIGDB7334> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/bloodborne> .
+
+<https://example.org/nexoplay#JuegoIGDB7342> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/inside> .
+
+<https://example.org/nexoplay#JuegoIGDB7344> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/ori-and-the-blind-forest> .
+
+<https://example.org/nexoplay#JuegoIGDB7346> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/the-legend-of-zelda-breath-of-the-wild> .
+
+<https://example.org/nexoplay#JuegoIGDB7351> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/doom--2> .
+
+<https://example.org/nexoplay#JuegoIGDB74> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mass-effect-2> .
+
+<https://example.org/nexoplay#JuegoIGDB75> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/mass-effect-3> .
+
+<https://example.org/nexoplay#JuegoIGDB75235> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/ghost-of-tsushima> .
+
+<https://example.org/nexoplay#JuegoIGDB7574> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fifa-15> .
+
+<https://example.org/nexoplay#JuegoIGDB7599> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/life-is-strange> .
+
+<https://example.org/nexoplay#JuegoIGDB76> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/dragon-age-origins> .
+
+<https://example.org/nexoplay#JuegoIGDB7603> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/hellblade-senuas-sacrifice> .
+
+<https://example.org/nexoplay#JuegoIGDB76882> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/sekiro-shadows-die-twice> .
+
+<https://example.org/nexoplay#JuegoIGDB8173> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/overwatch> .
+
+<https://example.org/nexoplay#JuegoIGDB819> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/grand-theft-auto-2> .
+
+<https://example.org/nexoplay#JuegoIGDB82090> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/forza-horizon-4> .
+
+<https://example.org/nexoplay#JuegoIGDB866> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/sid-meier-s-civilization-v> .
+
+<https://example.org/nexoplay#JuegoIGDB873> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/saints-row-the-third> .
+
+<https://example.org/nexoplay#JuegoIGDB90101> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-smash-bros-ultimate> .
+
+<https://example.org/nexoplay#JuegoIGDB9066> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/cities-skylines> .
+
+<https://example.org/nexoplay#JuegoIGDB913> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/tony-hawk-s-pro-skater-2> .
+
+<https://example.org/nexoplay#JuegoIGDB914> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/tony-hawk-s-pro-skater-3> .
+
+<https://example.org/nexoplay#JuegoIGDB96> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/need-for-speed-underground> .
+
+<https://example.org/nexoplay#JuegoIGDB960> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/max-payne-3> .
+
+<https://example.org/nexoplay#JuegoIGDB9602> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/super-smash-bros-for-wii-u> .
+
+<https://example.org/nexoplay#JuegoIGDB96209> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fifa-19> .
+
+<https://example.org/nexoplay#JuegoIGDB9630> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/fallout-4> .
+
+<https://example.org/nexoplay#JuegoIGDB97> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/need-for-speed-underground-2> .
+
+<https://example.org/nexoplay#JuegoIGDB9730> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/firewatch> .
+
+<https://example.org/nexoplay#JuegoIGDB974> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/resident-evil-4> .
+
+<https://example.org/nexoplay#JuegoIGDB979> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/call-of-duty-modern-warfare-3> .
+
+<https://example.org/nexoplay#JuegoIGDB98> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/need-for-speed-most-wanted> .
+
+<https://example.org/nexoplay#JuegoIGDB980> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/grand-theft-auto> .
+
+<https://example.org/nexoplay#JuegoIGDB99> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/need-for-speed-carbon> .
+
+<https://example.org/nexoplay#JuegoIGDB9927> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/persona-5> .
+
+<https://example.org/nexoplay#Portal2> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/portal-2> .
+
+<https://example.org/nexoplay#StardewValley> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/stardew-valley> .
+
+<https://example.org/nexoplay#Terraria> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
+    rdfs:seeAlso <https://www.igdb.com/games/terraria> .
+
