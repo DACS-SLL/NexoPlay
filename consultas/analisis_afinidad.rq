@@ -1,0 +1,11 @@
+CONSTRUCT {
+  ?origen nexo:compartePerfilCon ?otro .
+} WHERE {
+  ?origen a nexo:Videojuego ; nexo:identificador "HollowKnight" ;
+          nexo:tieneModo ?modo ; nexo:perteneceAGenero ?genero .
+  ?otro a nexo:Videojuego ; nexo:tieneModo ?modo ; nexo:perteneceAGenero ?genero ;
+        nexo:disponibleEn ?plataforma .
+  ?plataforma nexo:identificador "PCWindows" .
+  ?genero nexo:identificador "Plataformas" .
+  FILTER (?otro != ?origen)
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B5573"/></marker>
+    <style>
+      .c{fill:#E9F6EC;stroke:#3E8E57;stroke-width:1.8}
+      .t{font-size:18px;font-weight:700;fill:#172B45}
+      .p{font-size:12.5px;fill:#52657A}
+      .l{stroke:#3B5573;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .lab{font-size:14px;fill:#244B75;font-weight:600}
+      .note{font-size:13px;fill:#52657A}
+    </style>
+  </defs>
+  <rect width="1100" height="560" fill="#fff"/>
+
+  <!-- Videojuego centro -->
+  <rect x="400" y="200" width="300" height="160" rx="12" class="c"/>
+  <text x="550" y="230" text-anchor="middle" class="t">Videojuego</text>
+  <text x="420" y="256" class="p">identificador, nombre : string</text>
+  <text x="420" y="276" class="p">descripcion : string</text>
+  <text x="420" y="296" class="p">fechaLanzamiento : date</text>
+  <text x="420" y="316" class="p">idSteam : string · idRAWG : integer</text>
+  <text x="420" y="336" class="p">idIGDB, portada, fechaPrimerLanzamiento*</text>
+
+  <rect x="60" y="40" width="230" height="80" rx="12" class="c"/>
+  <text x="175" y="72" text-anchor="middle" class="t">Genero</text>
+  <text x="175" y="96" text-anchor="middle" class="p">identificador, nombre</text>
+
+  <rect x="810" y="40" width="230" height="80" rx="12" class="c"/>
+  <text x="925" y="72" text-anchor="middle" class="t">Plataforma</text>
+  <text x="925" y="96" text-anchor="middle" class="p">familia, sitioWeb</text>
+
+  <rect x="60" y="440" width="230" height="80" rx="12" class="c"/>
+  <text x="175" y="472" text-anchor="middle" class="t">Desarrollador</text>
+  <text x="175" y="496" text-anchor="middle" class="p">identificador, nombre</text>
+
+  <rect x="435" y="440" width="230" height="80" rx="12" class="c"/>
+  <text x="550" y="472" text-anchor="middle" class="t">Distribuidor</text>
+  <text x="550" y="496" text-anchor="middle" class="p">identificador, nombre</text>
+
+  <rect x="810" y="440" width="230" height="80" rx="12" class="c"/>
+  <text x="925" y="472" text-anchor="middle" class="t">ModoDeJuego</text>
+  <text x="925" y="496" text-anchor="middle" class="p">identificador, nombre</text>
+
+  <path d="M420,200 L240,120" class="l"/><text x="140" y="190" class="lab">perteneceAGenero</text>
+  <path d="M680,200 L860,120" class="l"/><text x="800" y="190" class="lab">disponibleEn</text>
+  <path d="M420,360 L240,440" class="l"/><text x="196" y="405" class="lab">desarrolladoPor</text>
+  <path d="M550,360 L550,440" class="l"/><text x="558" y="405" class="lab">publicadoPor</text>
+  <path d="M680,360 L860,440" class="l"/><text x="790" y="405" class="lab">tieneModo</text>
+  <path d="M62,62 C10,62 10,102 60,102" class="l"/><text x="20" y="146" class="lab">subgeneroDe (jerarquía)</text>
+
+  <text x="550" y="548" text-anchor="middle" class="note">Prefijo nexo: https://example.org/nexoplay# · * propiedades de ontologia/catalogo_extension.ttl</text>
+</svg>
