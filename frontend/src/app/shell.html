@@ -1,0 +1,66 @@
+<a class="skip-link" [href]="router.url.split('#')[0] + '#contenido'" (click)="skip($event)"
+  >Saltar al contenido</a
+>
+<div class="nexo-backdrop" aria-hidden="true">
+  <div class="tech-grid"></div>
+  <np-icon class="floating-symbol symbol-game" name="game" /><np-icon
+    class="floating-symbol symbol-gem"
+    name="gem"
+  /><np-icon class="floating-symbol symbol-sword" name="sword" /><np-icon
+    class="floating-symbol symbol-heart"
+    name="heart"
+  />
+</div>
+<header class="hub-header">
+  <div class="hub-container" #hubContainer>
+    <button
+      #hubTrigger
+      class="hub-trigger"
+      type="button"
+      [attr.aria-expanded]="hubOpen()"
+      aria-controls="nexo-hub"
+      aria-label="Abrir navegación Nexo Hub"
+      (click)="hubOpen.set(!hubOpen())"
+    >
+      <span class="brand-mark"><np-icon name="nexo" /></span>
+      <span class="hub-logo">NexoPlay</span><span class="hub-current">{{ sectionLabel() }}</span
+      ><np-icon name="radar" />
+    </button>
+    @if (hubOpen()) {
+      <nav id="nexo-hub" class="hub-panel" aria-label="Nexo Hub">
+        <p>NEXO HUB · RUTAS</p>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+          ><np-icon name="grid" />Catálogo</a
+        ><a routerLink="/conexiones" routerLinkActive="active"><np-icon name="nodes" />Conexiones</a
+        ><a class="hub-about" routerLink="/acerca"><np-icon name="book" />Cómo funciona NexoPlay</a>
+      </nav>
+    }
+  </div>
+  <div class="header-actions">
+    <form class="header-search" (ngSubmit)="search()">
+      <label class="sr-only" for="header-query">Buscar videojuegos por nombre</label
+      ><input
+        id="header-query"
+        name="q"
+        [(ngModel)]="headerQuery"
+        type="search"
+        maxlength="120"
+        placeholder="Buscar título…"
+      /><button type="submit" aria-label="Buscar"><np-icon name="search" /></button>
+    </form>
+  </div>
+</header>
+@if (navigating()) {
+  <div class="navigation-progress" role="status" aria-label="Cargando página"></div>
+}
+<main id="contenido" tabindex="-1" [attr.aria-busy]="navigating()"><router-outlet /></main>
+<footer class="page-footer">
+  <a routerLink="/acerca">NexoPlay · Un buen juego lleva a otro.</a
+  ><span>Conexiones reales. Nuevas partidas.</span>
+</footer>
+<nav class="mobile-nav" aria-label="Navegación móvil">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+    ><np-icon name="grid" />Catálogo</a
+  ><a routerLink="/conexiones" routerLinkActive="active"><np-icon name="nodes" />Conexiones</a
+  ><a routerLink="/acerca" routerLinkActive="active"><np-icon name="book" />Acerca</a>
+</nav>

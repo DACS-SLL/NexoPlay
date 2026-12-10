@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexoPlay — Cuéntanos qué te apetece jugar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-lime': '#A3E635',
+        'accent-ice': '#7BD1FA',
+        'accent-lavender': '#D7CBFF',
+        'light-primary': '#446900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A3E635',
+        'light-on-primary-container': '#416400',
+        'light-secondary': '#006686',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7ED4FD',
+        'light-on-secondary-container': '#005B78',
+        'light-tertiary': '#625595',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D7CBFF',
+        'light-on-tertiary-container': '#5D5091',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#1A1C20',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D9D9DF',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F9',
+        'light-surface-container': '#EDEDF3',
+        'light-surface-container-high': '#E8E8ED',
+        'light-surface-container-highest': '#E2E2E8',
+        'light-on-surface': '#1A1C20',
+        'light-surface-variant': '#DEE6CB',
+        'light-on-surface-variant': '#424936',
+        'light-outline': '#727A64',
+        'light-outline-variant': '#C2CAB0',
+        'light-inverse-surface': '#2F3035',
+        'light-inverse-on-surface': '#F0F0F6',
+        'light-inverse-primary': '#98DA27',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CCFF80',
+        'dark-on-primary': '#213600',
+        'dark-primary-container': '#A3E635',
+        'dark-on-primary-container': '#213600',
+        'dark-secondary': '#7BD1FA',
+        'dark-on-secondary': '#003547',
+        'dark-secondary-container': '#004D66',
+        'dark-on-secondary-container': '#E1F3FF',
+        'dark-tertiary': '#D7CBFF',
+        'dark-on-tertiary': '#332664',
+        'dark-tertiary-container': '#4A3D7C',
+        'dark-on-tertiary-container': '#F5EEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111317',
+        'dark-on-background': '#F0EFE9',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C20',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#F0EFE9',
+        'dark-surface-variant': '#2C3036',
+        'dark-on-surface-variant': '#C2C5CC',
+        'dark-outline': '#8B9099',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#F0EFE9',
+        'dark-inverse-on-surface': '#1A1C20',
+        'dark-inverse-primary': '#446900',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .nexo-tech-grid {
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none'%3E%3Crect x='16' y='24' width='36' height='20' rx='10' stroke='%23A3E635' stroke-opacity='0.22' stroke-width='1.5'/%3E%3Cpath d='M26 30V38M22 34H30' stroke='%23A3E635' stroke-opacity='0.22' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='31' r='1.6' fill='%23A3E635' fill-opacity='0.25'/%3E%3Ccircle cx='45' cy='35' r='1.6' fill='%23A3E635' fill-opacity='0.25'/%3E%3Cpolygon points='118,16 132,28 118,50 104,28' stroke='%237BD1FA' stroke-opacity='0.22' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M29 96H39V107H50V117H39V128H29V117H18V107H29V96Z' stroke='%23D7CBFF' stroke-opacity='0.22' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cellipse cx='120' cy='114' rx='11' ry='17' stroke='%23A3E635' stroke-opacity='0.20' stroke-width='1.5'/%3E%3Cellipse cx='120' cy='114' rx='6' ry='10' stroke='%237BD1FA' stroke-opacity='0.20' stroke-width='1.2' stroke-dasharray='3 3'/%3E%3C/svg%3E"),
+        radial-gradient(rgba(163, 230, 53, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(123, 209, 250, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(123, 209, 250, 0.035) 1px, transparent 1px);
+      background-size: 160px 160px, 32px 32px, 64px 64px, 64px 64px;
+    }
+    @keyframes nexo-float-a { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, -14px, 0) rotate(6deg); } }
+    @keyframes nexo-float-b { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, 12px, 0) rotate(-6deg); } }
+    .nexo-icon-a { animation: nexo-float-a 14s ease-in-out infinite; will-change: transform; }
+    .nexo-icon-b { animation: nexo-float-b 18s ease-in-out infinite; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) { .nexo-icon-a, .nexo-icon-b { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden nexo-tech-grid">
+    <svg class="absolute top-28 left-6 w-14 h-14 text-accent-lime opacity-40 nexo-icon-a" viewBox="0 0 48 48" fill="none">
+      <rect x="6" y="14" width="36" height="20" rx="10" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 20V28M12 24H20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+      <circle cx="31" cy="21" r="1.8" fill="currentColor"></circle><circle cx="35" cy="25" r="1.8" fill="currentColor"></circle>
+    </svg>
+    <svg class="absolute top-36 right-8 w-12 h-12 text-accent-ice opacity-40 nexo-icon-b" viewBox="0 0 48 48" fill="none">
+      <polygon points="24,6 38,18 24,42 10,18" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></polygon>
+    </svg>
+    <svg class="absolute bottom-24 left-8 w-12 h-12 text-accent-lavender opacity-40 nexo-icon-b" style="animation-delay: -5s;" viewBox="0 0 48 48" fill="none">
+      <path d="M19 8H29V19H40V29H29V40H19V29H8V19H19V8Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+    </svg>
+    <svg class="absolute bottom-20 right-10 w-12 h-12 text-accent-lime opacity-40 nexo-icon-a" style="animation-delay: -8s;" viewBox="0 0 48 48" fill="none">
+      <path d="M36 8L18 26M36 8L38 14L22 30M14 22L26 34M16 32L10 38" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+
+  <div class="relative z-10 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Cabecera disruptiva: Cápsula radial Nexo Hub -->
+    <header class="sticky top-4 z-40 mx-auto max-w-[1280px] w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] mt-4 flex flex-wrap items-center justify-between gap-4 pointer-events-none">
+      <div class="relative pointer-events-auto group">
+        <button type="button" aria-expanded="false" aria-controls="nexo-hub-radial" class="inline-flex items-center gap-3 min-h-[48px] pl-3.5 pr-4 py-2 rounded-full bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border border-accent-lime/70 hover:border-accent-lime text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="14" fill="#282A2E"></rect>
+            <circle cx="9" cy="14" r="3.5" fill="#A3E635"></circle>
+            <circle cx="19" cy="9" r="3" fill="#7BD1FA"></circle>
+            <circle cx="19" cy="19" r="3" fill="#D7CBFF"></circle>
+            <path d="M12 12.5L16.5 10.2M12 15.5L16.5 17.8" stroke="#F0EFE9" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">NexoPlay</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm">Describir</span>
+          <span class="material-symbols-outlined text-title-md text-accent-lime" aria-hidden="true">radar</span>
+        </button>
+
+        <nav id="nexo-hub-radial" aria-label="Navegación radial Nexo Hub" class="hidden group-hover:flex flex-col gap-2 absolute left-0 top-14 w-64 p-3 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant z-50">
+          <span class="px-2 font-mono text-mono-sm text-accent-ice" data-design-text-token="mono-sm">NEXO HUB · RUTAS</span>
+          <a href="../explorar-catalogo-escritorio/ExplorarCatalogoEscritorio.html" class="flex items-center justify-between min-h-[44px] px-3.5 py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-accent-lime font-label text-label-md">
+            <span class="inline-flex items-center gap-2.5"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">grid_view</span><span>Catálogo</span></span>
+            <span class="font-mono text-mono-sm">01</span>
+          </a>
+          <a href="../explorar-conexiones-escritorio/ExplorarConexionesEscritorio.html" class="ml-3 flex items-center justify-between min-h-[44px] px-3.5 py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-accent-ice font-label text-label-md">
+            <span class="inline-flex items-center gap-2.5"><span class="material-symbols-outlined text-label-lg text-accent-ice" aria-hidden="true">hub</span><span>Conexiones</span></span>
+            <span class="font-mono text-mono-sm">02</span>
+          </a>
+          <a href="BuscarLenguajeNaturalEscritorio.html" aria-current="page" class="flex items-center justify-between min-h-[44px] px-3.5 py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-accent-lime/60 text-light-primary dark:text-dark-primary font-label text-label-md">
+            <span class="inline-flex items-center gap-2.5"><span class="material-symbols-outlined text-label-lg text-accent-lavender" aria-hidden="true">chat_bubble_outline</span><span>Describir juego</span></span>
+            <span class="font-mono text-mono-sm">03</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="../explorar-catalogo-escritorio/ExplorarCatalogoEscritorio.html" class="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-accent-lime font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Volver al catálogo</span>
+      </a>
+    </header>
+
+    <!-- Contenido principal -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <main class="flex-1 px-8 py-10 max-w-4xl w-full mx-auto flex flex-col gap-8">
+        <!-- Panel principal -->
+        <section aria-labelledby="nl-heading" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <h1 id="nl-heading" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">
+              Cuéntanos qué te apetece jugar
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Describe con tus palabras qué plataforma, modo o estilo buscas. Interpretaremos tu petición contra los datos reales del catálogo.
+            </p>
+          </div>
+
+          <form id="nl-form" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-2">
+              <label for="nl-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Tu petición</label>
+              <textarea id="nl-input" rows="3" placeholder="Ej. Quiero un juego cooperativo para PC..." class="w-full p-4 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-accent-lime focus:ring-1 focus:ring-accent-lime">Quiero un juego cooperativo para PC</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Ejemplos:</span>
+                <button type="button" data-example="Quiero un juego cooperativo para PC" class="example-btn min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+                  «Quiero un juego cooperativo para PC»
+                </button>
+                <button type="button" data-example="Busco algo parecido a Hollow Knight" class="example-btn min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+                  «Busco algo parecido a Hollow Knight»
+                </button>
+              </div>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+                <span data-design-text-token="label-lg">Interpretar búsqueda</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Selector de estados del servicio -->
+        <div class="flex flex-wrap items-center justify-between gap-3 py-2 border-y border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Estado de respuesta:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Estados de búsqueda por lenguaje natural">
+            <button type="button" role="tab" aria-selected="true" data-nl-tab="results" class="nl-tab min-h-[32px] px-3 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">Resultados</button>
+            <button type="button" role="tab" aria-selected="false" data-nl-tab="loading" class="nl-tab min-h-[32px] px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Solicitud en curso</button>
+            <button type="button" role="tab" aria-selected="false" data-nl-tab="clarify" class="nl-tab min-h-[32px] px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Petición de aclaración</button>
+            <button type="button" role="tab" aria-selected="false" data-nl-tab="offline" class="nl-tab min-h-[32px] px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Servicio no disponible</button>
+          </div>
+        </div>
+
+        <!-- Estado 1: Resultados -->
+        <section id="nl-results" aria-live="polite" class="flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+              Resultados para «Quiero un juego cooperativo para PC»
+            </h2>
+            <span class="font-mono text-mono-sm text-accent-ice" data-design-text-token="mono-sm">3 coincidencias</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <a href="../ficha-videojuego-escritorio/FichaVideojuegoEscritorio.html" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container overflow-hidden flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+              <div class="aspect-[3/4] w-full bg-light-surface-container dark:bg-dark-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1GNXmBYBjo-kFvFrE9pAjvDmbiXkJezHoA4IOlT83i7cMa07zhIuhkc5CMQ2lggtb-JFuxi6JiMHjoS6bHEkeCjjYlbdAr8MGuO_H5kW5tIfRTOwREFLDlTgO9GBn8xIgNLiUv9qEonMJqwL2mYIXWHHKO9DOvPaNeqbWkcogwly4BHKGq_xCBoWG5nfPbwdVH_X524xub5zgk6uss1Yyv_0tACfNJAtZcKpvULxQWX2Y-uJeFgs" alt="Carátula de Portal 2" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Portal 2</h3>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2011</span>
+                </div>
+                <p class="font-label text-label-sm text-accent-lavender">Cooperativo · Disponible en PC</p>
+              </div>
+            </a>
+
+            <a href="../ficha-videojuego-escritorio/FichaVideojuegoEscritorio.html" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container overflow-hidden flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+              <div class="aspect-[3/4] w-full bg-light-surface-container dark:bg-dark-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHi4LZzoYYbDbaBCOJ6QCxjc-BRL2uI-KDC4Z9ifCGk1xp7j4WwuHz3i9Cp1rmFmlb-MM0EBwvz6eWPYZfW9WX8TUxed6C1Ovnp--uK4bsSnWnzh5WmOzN80p9bBP0nzXL3lQaLT-3LQ4k23FycK3Fb5LqC2BDqS1DywKF20KbigCQbkBsZcr4Nnnr6JKNWbKf6iw7x7fQMDQKOwX75jpqiNQ5PwNM2wFFtamy8darPhATP5T9rwIZedecJ8-K" alt="Carátula de Stardew Valley" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Stardew Valley</h3>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2016</span>
+                </div>
+                <p class="font-label text-label-sm text-accent-lavender">Cooperativo · Disponible en PC</p>
+              </div>
+            </a>
+
+            <a href="../ficha-videojuego-escritorio/FichaVideojuegoEscritorio.html" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container overflow-hidden flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+              <div class="aspect-[3/4] w-full bg-light-surface-container dark:bg-dark-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBI4rUG9F_c0rQt6qmwQCxEd1S4C9UiCLhxd_MDMR5D5aCSc8aPTjKbpYu3ZHe4ZhdtGBixt43iTERhSkIW2TPd03D8_TB8PDkmY8jj7gB6OgwVIhs08R6gYZEzgrsgv0gZoPZ4D9Nflk5PfqHUub3yYDqzfNAFgOIeYsttIrR45_pzgpkcn9AlVB_C5rVi0sFuz1EOc5WjVVNb9CfG0A1KguTIXBhjzMcaYWD8Q_jMHJde4k28jA" alt="Carátula de Terraria" class="w-full h-full object-cover">
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Terraria</h3>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2011</span>
+                </div>
+                <p class="font-label text-label-sm text-accent-lavender">Cooperativo · Disponible en PC</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Estado 2: Solicitud en curso -->
+        <section id="nl-loading" class="hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-8 flex items-center gap-4" aria-busy="true">
+          <span class="material-symbols-outlined text-headline-lg text-accent-lime animate-spin" aria-hidden="true">progress_activity</span>
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Interpretando tu petición…</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Buscando coincidencias por género, plataforma y modo de juego.</p>
+          </div>
+        </section>
+
+        <!-- Estado 3: Petición de aclaración (mensaje para reformular el texto, sin elecciones obligatorias inventadas) -->
+        <section id="nl-clarify" class="hidden rounded-md bg-light-tertiary-container/25 dark:bg-dark-tertiary-container/25 border border-accent-lavender p-6 flex items-start gap-4">
+          <span class="material-symbols-outlined text-headline-md text-accent-lavender shrink-0 mt-0.5" aria-hidden="true">help_outline</span>
+          <div class="flex flex-col gap-2">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Necesitamos un poco más de detalle</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+              Tu descripción es demasiado abierta para filtrarla con precisión. Prueba a reformular el texto indicando si buscas jugar en solitario o en cooperativo, una plataforma concreta o un título de referencia como Hollow Knight.
+            </p>
+          </div>
+        </section>
+
+        <!-- Estado 4: Servicio todavía no disponible (catálogo y filtros siguen operativos) -->
+        <section id="nl-offline" class="hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-4">
+          <div class="flex items-start gap-4">
+            <span class="material-symbols-outlined text-headline-md text-accent-ice shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+            <div class="flex flex-col gap-1.5">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">La búsqueda por descripción no está conectada todavía</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+                El catálogo y los filtros por género, plataforma y modo de juego siguen completamente operativos mientras activamos este servicio.
+              </p>
+            </div>
+          </div>
+          <div>
+            <a href="../explorar-catalogo-escritorio/ExplorarCatalogoEscritorio.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime">
+              <span>Ir al catálogo con filtros</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const nlInput = document.getElementById('nl-input');
+    const sections = {
+      results: document.getElementById('nl-results'),
+      loading: document.getElementById('nl-loading'),
+      clarify: document.getElementById('nl-clarify'),
+      offline: document.getElementById('nl-offline')
+    };
+
+    function setNlTab(target) {
+      Object.entries(sections).forEach(([k, el]) => {
+        el.classList.toggle('hidden', k !== target);
+      });
+      document.querySelectorAll('.nl-tab').forEach(tab => {
+        const active = tab.getAttribute('data-nl-tab') === target;
+        tab.setAttribute('aria-selected', String(active));
+        tab.className = active
+          ? 'nl-tab min-h-[32px] px-3 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container'
+          : 'nl-tab min-h-[32px] px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant';
+      });
+    }
+
+    document.querySelectorAll('.nl-tab').forEach(tab => {
+      tab.addEventListener('click', () => setNlTab(tab.getAttribute('data-nl-tab')));
+    });
+
+    document.querySelectorAll('.example-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        nlInput.value = btn.getAttribute('data-example');
+        setNlTab('results');
+      });
+    });
+
+    document.getElementById('nl-form').addEventListener('submit', e => {
+      e.preventDefault();
+      setNlTab('results');
+    });
+
+    (function initNexoHub() {
+      const trigger = document.querySelector('[aria-controls="nexo-hub-radial"]');
+      const menu = document.getElementById('nexo-hub-radial');
+      if (!trigger || !menu) return;
+      function setOpen(open) {
+        trigger.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('hidden', !open);
+        menu.classList.toggle('flex', open);
+      }
+      trigger.addEventListener('click', e => {
+        e.stopPropagation();
+        setOpen(trigger.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('click', e => {
+        if (!menu.contains(e.target) && !trigger.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

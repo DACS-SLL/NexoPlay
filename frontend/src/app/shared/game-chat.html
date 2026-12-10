@@ -1,0 +1,110 @@
+<section class="home-chat" aria-labelledby="chat-title">
+  <div class="chat-intro">
+    <span class="chat-brand"><np-icon name="nexo" /></span>
+    <p class="eyebrow">TU PRÓXIMA PARTIDA EMPIEZA AQUÍ</p>
+    <h2 id="chat-title">Conversa con <br />NexoPlay</h2>
+    <p>Cuéntanos qué te apetece jugar. Conectamos tus preferencias con los juegos del catálogo.</p>
+    <div class="chat-capabilities">
+      <span><np-icon name="search" />Buscar a tu manera</span>
+      <span><np-icon name="nodes" />Encontrar juegos relacionados</span>
+      <span><np-icon name="game" />Consultar una ficha</span>
+    </div>
+  </div>
+  <div class="chat-panel">
+    <div class="chat-toolbar">
+      <span><np-icon name="chat" />Asistente de videojuegos</span>
+      @if (messages().length) {
+        <button type="button" [disabled]="pending()" (click)="clear()">Limpiar conversación</button>
+      }
+    </div>
+    <div
+      #chatLog
+      class="chat-log"
+      role="log"
+      aria-label="Conversación con NexoPlay"
+      aria-live="polite"
+      aria-relevant="additions"
+      tabindex="0"
+    >
+      @if (!messages().length) {
+        <div class="welcome">
+          <span class="assistant-avatar"><np-icon name="nexo" /></span>
+          <div>
+            <p class="message-author">NexoPlay</p>
+            <p>¿Qué te gustaría jugar hoy?</p>
+            <p class="welcome-hint">
+              Dime una plataforma, un estilo o un juego que te guste para empezar.
+            </p>
+          </div>
+        </div>
+      }
+      @for (message of messages(); track message.id) {
+        <article
+          class="chat-message"
+          [class.user-message]="message.role === 'user'"
+          [class.message-warning]="message.status === 'unavailable' || message.status === 'error'"
+        >
+          <p class="message-author">{{ message.role === 'user' ? 'Tú' : 'NexoPlay' }}</p>
+          <p class="message-text">{{ message.text }}</p>
+          @if (message.status === 'clarify') {
+            <p class="message-help">
+              Envía una consulta completa con los criterios que quieras conservar.
+            </p>
+          }
+          @if (message.games?.length) {
+            <div class="chat-results">
+              @for (game of message.games; track game.id) {
+                <np-game-card class="mobile-list-card" [game]="game" />
+              }
+            </div>
+          }
+          @if (message.retryText) {
+            <button
+              class="retry-message"
+              type="button"
+              [disabled]="pending()"
+              (click)="submit(message.retryText || '')"
+            >
+              <np-icon name="reload" />Reintentar consulta
+            </button>
+          }
+        </article>
+      }
+      @if (pending()) {
+        <p class="chat-pending" role="status"><span></span>Consultando el catálogo…</p>
+      }
+    </div>
+    @if (!messages().length) {
+      <div class="chat-examples" aria-label="Ideas para empezar">
+        @for (example of examples; track example) {
+          <button type="button" (click)="useExample(example)">
+            {{ example }}<np-icon name="chevron" />
+          </button>
+        }
+      </div>
+    }
+    <form class="chat-composer" (ngSubmit)="submit()">
+      <label class="sr-only" for="chat-text">Tu consulta sobre videojuegos</label>
+      <textarea
+        #composer
+        id="chat-text"
+        name="texto"
+        [(ngModel)]="texto"
+        maxlength="500"
+        rows="2"
+        required
+        placeholder="Por ejemplo: quiero un juego cooperativo para PC…"
+        aria-describedby="chat-hint"
+      ></textarea>
+      <div class="composer-actions">
+        <span>{{ texto.length }}/500</span>
+        <button class="button" type="submit" [disabled]="!texto.trim() || pending()">
+          <np-icon name="send" />{{ pending() ? 'Consultando…' : 'Enviar' }}
+        </button>
+      </div>
+    </form>
+    <p id="chat-hint" class="chat-hint">
+      Cada consulta se interpreta por separado. Las respuestas usan información del catálogo.
+    </p>
+  </div>
+</section>
