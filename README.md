@@ -1,8 +1,71 @@
-# NexoPlay - avance semántico
+# NexoPlay - descubrimiento de videojuegos con Web Semántica
 
-Primera representación semántica del recomendador de videojuegos propuesto en la semana 13. Esta entrega contiene una ontología, datos RDF, pruebas con Python y una alineación con un catálogo controlado de prueba. Se añade una importación independiente de Steam, IGDB, RAWG y Wikidata que enriquece el catálogo en RDF. El backend de consulta del prototipo se describe en el [contrato de la API](docs/contrato_api.md), que incluye los pasos para cargar el dataset de Fuseki e iniciar Express.
+Proyecto final del curso **Web Semántica y Ontologías** (Ingeniería de Software, 2026-2).
+
+**Problema.** La información sobre un videojuego está repartida entre varias tiendas y bases de datos (Steam, IGDB, RAWG, Wikidata), y cada una usa sus propios identificadores y su propia clasificación. Por eso cuesta encontrar juegos parecidos a uno que ya te gustó y explicar en qué se parecen. NexoPlay representa el dominio con una ontología OWL, guarda el catálogo en RDF, lo consulta con SPARQL sobre Apache Jena Fuseki y lo enriquece con fuentes externas. Muestra todo en una aplicación web que busca, filtra, explica relaciones entre juegos y cita la fuente de cada dato.
+
+## Mapa de requisitos del examen final
+
+| Requisito | Dónde está |
+|---|---|
+| 5.1 Ontología (≥5 clases, propiedades de objeto y de datos, ≥5 individuos) | [ontologia/nexoplay.owl](ontologia/nexoplay.owl), guardada desde Protégé: 6 clases, propiedades de objeto y de datos, y los individuos de la muestra. Capturas en [docs/capturas](docs/capturas). Ampliación del catálogo en [ontologia/catalogo_extension.ttl](ontologia/catalogo_extension.ttl). |
+| 5.2 Datos RDF en Turtle | [datos/nexoplay.ttl](datos/nexoplay.ttl) con 5 juegos curados y [resultados/catalogo/catalogo_integrado.ttl](resultados/catalogo/catalogo_integrado.ttl) con 200 juegos reales y su procedencia. |
+| 5.3 Alineación y vinculación | [datos/correspondencias.ttl](datos/correspondencias.ttl): 2 `owl:equivalentClass`, 2 `owl:equivalentProperty` y 3 `owl:sameAs`, cada una justificada con anotaciones (ver [Justificación de las correspondencias](#justificación-de-las-correspondencias)). Los enlaces externos usan `rdfs:seeAlso`. |
+| 5.4 Consultas SPARQL (≥4) | Las de la aplicación están en [consultas/](consultas): búsqueda, ficha, relacionados, opciones, conteo, perfiles y salud. Las de evaluación (Q1–Q5) están en [src/prueba_rdflib.py](src/prueba_rdflib.py), con evidencia en [resultados/salida_prueba.txt](resultados/salida_prueba.txt) y [resultados/reporte_ejecucion.html](resultados/reporte_ejecucion.html). |
+| 5.5 Fuente externa (API REST y endpoint SPARQL) | APIs REST de Steam, IGDB y RAWG, y endpoint SPARQL de Wikidata, en [src/clientes_apis.py](src/clientes_apis.py), [src/integrar_catalogo.py](src/integrar_catalogo.py) y [src/ampliar_catalogo.py](src/ampliar_catalogo.py). |
+| 5.6 Aplicación | [backend/](backend) en Express sobre Fuseki, [frontend/](frontend) en Angular SSR y, opcionalmente, el intérprete de lenguaje natural en [interprete/](interprete). |
+| 7.2 Claves fuera del código | Solo se versionan las plantillas `.env.example`; `.env` está excluido en [.gitignore](.gitignore). |
+
+## Inicio rápido
+
+**1. Verificación semántica**, sin red ni claves: ontología, RDF, SPARQL, alineación y OWL-RL.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python src/prueba_rdflib.py
+```
+
+Debe terminar con `ESTADO: CORRECTO`.
+
+**2. Aplicación completa.** Requiere Java 17 o superior, [Apache Jena Fuseki](https://jena.apache.org/download/) y Node.js 22 o superior. Se ejecuta desde la raíz, con cada comando en su propia terminal:
+
+```powershell
+fuseki-server --localhost --file=resultados/catalogo/catalogo_integrado.ttl /nexoplay
+```
+
+```powershell
+npm --prefix backend ci; npm --prefix backend start
+```
+
+```powershell
+npm --prefix frontend ci; npm --prefix frontend start
+```
+
+Abrir `http://localhost:4200`. El catálogo incluido ya contiene los datos externos, así que no hacen falta claves para usar la aplicación. Las claves solo sirven para volver a importar desde las APIs (ver [Configuración de APIs](#configuración-de-apis-para-el-equipo)). Los detalles de cada parte están en el [contrato de la API](docs/contrato_api.md) y la [guía de Angular](frontend/README.md).
+
+## Historial del proyecto
 
 La revisión manual en Protégé fue realizada por el equipo. Se incorporan cuatro capturas suministradas por el usuario: clases, propiedades de objeto, propiedades de datos e individuos. La exportación guardada desde Protégé se conserva como `ontologia/nexoplay.rdf` y se utiliza también como entregable `ontologia/nexoplay.owl`, con su Turtle sincronizado. El informe contiene estas evidencias y las capturas del reporte de ejecución de Python.
+
+## Interfaz Angular con renderizado en servidor
+
+La nueva interfaz local está en [frontend/](frontend/README.md): catálogo, filtros por URL, fichas, recomendaciones explicadas y explorador de conexiones. Usa Angular 22.3 con SSR e hidratación y consume el backend Express existente. El chat de lenguaje natural está visible en la home, respeta el contrato y muestra su estado de disponibilidad.
+
+Para instalar, iniciar Fuseki y ejecutar los servidores, seguir la [guía de Angular SSR](frontend/README.md). También se incluye un [prompt de diseño para Google Stitch](docs/Prompt_Google_Stitch.md). Esta interfaz se ejecuta desde su propio servidor; el backend mantiene sus rutas `/api`.
+
+## Catálogo ampliado para la aplicación
+
+El [catálogo ampliado](resultados/catalogo/catalogo_integrado.ttl) contiene 200 videojuegos reales de IGDB, con los cinco ejemplos originales y 195 nuevos. Incluye portadas, géneros, plataformas, modos de juego, empresas y procedencia. La [guía de catálogo](docs/Catalogo_Ampliado.md) explica su carga en Fuseki y las actualizaciones; el [reporte de importación](resultados/catalogo/reporte_catalogo.json) detalla cobertura e incidencias. El nuevo importador es `src/ampliar_catalogo.py --total 200`.
+
+Para usar los 200 títulos, cargar `resultados/catalogo/catalogo_integrado.ttl` en Fuseki. La muestra anterior `resultados/apis/catalogo_integrado.ttl` conserva sus cinco juegos para reproducir la entrega académica y las pruebas existentes.
+
+El backend incorpora [recomendaciones explicables y comparación de dos o tres juegos](docs/Recomendaciones_Comparacion.md): afinidad ponderada por géneros, modos, desarrolladores y plataformas, desglose de evidencias, preferencias obligatorias y paginación. `GET /api/comparar?ids=HollowKnight,Celeste` devuelve coincidencias y diferencias del grafo. Por ahora estas dos funciones se usan desde la API; la interfaz Angular todavía no las muestra.
+
+## Intérprete de lenguaje natural
+
+El [servicio FastAPI con Ollama](interprete/README.md) interpreta búsquedas, fichas, recomendaciones con preferencias y comparación en lenguaje natural. Utiliza `lfm3:1.7b`, valida la salida contra los IDs reales del catálogo y deja las consultas SPARQL al backend. La guía incluye configuración, arranque y pruebas. Esta versión procesa consultas independientes; el contexto conversacional y la adaptación visual de Angular quedan para después.
 
 ## Integrantes
 
@@ -36,7 +99,7 @@ También está disponible como [documento de Google Docs](https://docs.google.co
 
 ## Ejecución reproducible
 
-Requisitos: Python 3.10 o superior. Entorno comprobado: Python 3.12.14, RDFLib 7.6.0 y OWL-RL 7.6.2.
+Requisitos: Python 3.10 o superior. Entornos comprobados: Python 3.12.14 y 3.14.6, con RDFLib 7.6.0 y OWL-RL 7.6.2.
 
 ```bash
 python -m venv .venv
