@@ -105,7 +105,9 @@ test('ficha y recomendaciones incluyen datos del grafo, motivos y casos vacíos'
     assert.equal((await json('/api/juegos/' + id)).fechaLanzamiento, fechaLanzamiento);
   }
   const related = await json('/api/juegos/HollowKnight/relacionados');
-  assert.deepEqual(related.items.map(({ id }) => id), ['Celeste', 'Portal2', 'Terraria', 'StardewValley']);
+  // La afinidad ponderada distingue Terraria de Portal 2; antes empataban por conteo de géneros.
+  assert.deepEqual(related.items.map(({ id }) => id), ['Celeste', 'Terraria', 'Portal2', 'StardewValley']);
+  assert.ok(related.items.every((game, index) => index === 0 || related.items[index - 1].puntuacion >= game.puntuacion));
   assert.deepEqual(related.items[0].coincidencias.map(({ id }) => id), ['Accion', 'Aventura', 'Plataformas']);
   assert.deepEqual(related.items[3].coincidencias.map(({ id }) => id), ['Aventura']);
   for (const route of ['/api/juegos/Desconocido', '/api/juegos/Desconocido/relacionados']) {
@@ -138,4 +140,20 @@ test('interpretación ejecuta intenciones válidas, pide aclaración y rechaza f
   assert.equal((await json('/api/interpretar', 503, options, noInterpreter)).error.codigo, 'INTERPRETADOR_NO_CONFIGURADO');
   assert.equal((await json('/api/interpretar', 400, { ...options, body: '{' })).error.codigo, 'PARAMETROS_INVALIDOS');
   assert.equal((await json('/api/interpretar', 413, { ...options, body: JSON.stringify({ texto: 'a'.repeat(9000) }) })).error.codigo, 'CUERPO_DEMASIADO_GRANDE');
+});
+
+test('interpretación conecta comparación y recomendaciones con preferencias validadas', async () => {
+  const options = { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ texto: 'Busca un juego' }) };
+  interpreterResponse = { intencion: 'comparar', parametros: { ids: ['Celeste', 'HollowKnight'] } };
+  const comparison = await json('/api/interpretar', 200, options);
+  assert.deepEqual(comparison.resultado.ids, ['Celeste', 'HollowKnight']);
+  interpreterResponse = { intencion: 'relacionados', parametros: { id: 'HollowKnight', modo: 'Cooperativo' } };
+  const filtered = await json('/api/interpretar', 200, options);
+  assert.equal(filtered.resultado.items.length, 3);
+  assert.ok(!filtered.resultado.items.some((game) => game.id === 'Celeste'));
+  interpreterResponse = { intencion: 'comparar', parametros: { ids: ['Celeste', 'NoExiste'] } };
+  assert.equal((await json('/api/interpretar', 200, options)).intencion, 'aclarar');
+  interpreterResponse = { intencion: 'comparar', parametros: { ids: ['Celeste', 'Celeste'] } };
+  assert.equal((await json('/api/interpretar', 502, options)).error.codigo, 'INTERPRETACION_INVALIDA');
 });

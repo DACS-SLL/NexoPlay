@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ApiError } from './sparql.js';
+import { agruparPerfiles, comparar, recomendar } from './recomendaciones.js';
 
 const facets = {
   genero: 'nexo:perteneceAGenero/nexo:subgeneroDe*',
@@ -28,10 +29,23 @@ export const searchParams = z.strictObject({
   offset: integer(0, 10000, 0),
 });
 
+export const recommendationParams = z.strictObject({
+  genero: id.optional(), plataforma: id.optional(), modo: id.optional(),
+  limite: integer(1, 50, 12), offset: integer(0, 10000, 0),
+});
+const comparisonIds = z.array(id).min(2).max(3).refine((ids) => new Set(ids).size === ids.length,
+  'Selecciona juegos distintos.');
+export const comparisonParams = z.strictObject({
+  ids: z.string().max(242).transform((value) => value.split(',')).pipe(comparisonIds),
+});
+
 export const interpretation = z.discriminatedUnion('intencion', [
   z.strictObject({ intencion: z.literal('buscar'), parametros: z.strictObject(search) }),
   z.strictObject({ intencion: z.literal('ficha'), parametros: gameParams }),
-  z.strictObject({ intencion: z.literal('relacionados'), parametros: gameParams }),
+  z.strictObject({ intencion: z.literal('relacionados'), parametros: z.strictObject({
+    id, genero: id.optional(), plataforma: id.optional(), modo: id.optional(),
+  }) }),
+  z.strictObject({ intencion: z.literal('comparar'), parametros: z.strictObject({ ids: comparisonIds }) }),
   z.strictObject({ intencion: z.literal('aclarar'), mensaje: text }),
 ]);
 
@@ -59,9 +73,12 @@ export function createCatalogo(sparql) {
       }
     }
     if (q) filters.push(`FILTER CONTAINS(LCASE(STR(?nombre)), LCASE(${term(q)}))`);
-    const rows = await sparql('busqueda', { filtros: filters.join('\n'), limite: limite + 1, offset });
+    const [rows, counts] = await Promise.all([
+      sparql('busqueda', { filtros: filters.join('\n'), limite: limite + 1, offset }),
+      sparql('conteo', { filtros: filters.join('\n') }),
+    ]);
     const items = rows.slice(0, limite).map((row) => ({ fechaLanzamiento: null, ...row }));
-    return { items, limite, offset, hayMas: rows.length > limite };
+    return { items, limite, offset, hayMas: rows.length > limite, total: Number(counts[0]?.total || 0) };
   }
 
   async function ficha(id) {
@@ -70,6 +87,8 @@ export function createCatalogo(sparql) {
     const game = {
       id, nombre: rows[0].nombre, descripcion: null, fechaLanzamiento: null,
       idSteam: null, idRAWG: null, fuentes: [], enlacesExternos: [],
+      idIGDB: null, portada: null, imagenFondo: null, idiomaDescripcion: null,
+      fechaPrimerLanzamiento: null,
       generos: [], plataformas: [], modos: [], desarrolladores: [], distribuidores: [],
     };
     for (const { campo, valor, recursoId } of rows) {
@@ -80,21 +99,37 @@ export function createCatalogo(sparql) {
         game[campo] = valor;
       }
     }
+    game.fechaLanzamiento ??= game.fechaPrimerLanzamiento;
     return game;
   }
 
-  async function relacionados(id) {
-    await ficha(id);
-    const rows = await sparql('relacionados', { id: term(id) });
-    const byId = new Map();
-    for (const { id, nombre, generoId, genero } of rows) {
-      if (!byId.has(id)) byId.set(id, { id, nombre, coincidencias: [] });
-      byId.get(id).coincidencias.push({ id: generoId, nombre: genero });
-    }
-    const items = [...byId.values()].sort((a, b) =>
-      b.coincidencias.length - a.coincidencias.length || a.id.localeCompare(b.id, 'es'));
-    return { id, items };
+  async function perfiles(ids) {
+    return agruparPerfiles(await sparql('perfiles', {
+      filtros: ids ? `VALUES ?id { ${ids.map(term).join(' ')} }` : '',
+    }));
   }
 
-  return { opciones, buscar, ficha, relacionados };
+  async function relacionados(id, params = {}) {
+    const games = await perfiles();
+    const origen = games.get(id);
+    if (!origen) throw missingGame();
+    const selected = Object.keys(facets).filter((field) => params[field] !== undefined);
+    if (selected.length) {
+      const options = await opciones();
+      for (const field of selected) {
+        if (!options[field].some((option) => option.id === params[field])) {
+          throw new ApiError(400, 'PARAMETROS_INVALIDOS', `Opción desconocida para ${field}.`);
+        }
+      }
+    }
+    return recomendar(games, origen, params);
+  }
+
+  async function comparacion(ids) {
+    const games = await perfiles(ids);
+    if (ids.some((id) => !games.has(id))) throw missingGame();
+    return comparar(ids.map((id) => games.get(id)));
+  }
+
+  return { opciones, buscar, ficha, relacionados, comparacion };
 }

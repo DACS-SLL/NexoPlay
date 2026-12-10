@@ -1,8 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { z } from 'zod';
-import { createCatalogo, gameParams, interpretation, searchParams, text } from './catalogo.js';
-import { ApiError, createSparql, requestJson } from './sparql.js';
+import { createCatalogo, gameParams, interpretation, searchParams, recommendationParams, comparisonParams, text } from './catalogo.js';
+import { ApiError, createSparql } from './sparql.js';
+import { solicitarInterpretacion } from './interpretador.js';
 
 const input = z.strictObject({ texto: text });
 
@@ -18,6 +19,7 @@ export function createApp({
   fusekiUrl = 'http://127.0.0.1:3030/nexoplay/query',
   interpreterUrl,
   interpreterToken,
+  interpreterTimeoutMs = 180000,
   publicDir = fileURLToPath(new URL('../public', import.meta.url)),
 } = {}) {
   const app = express();
@@ -34,9 +36,12 @@ export function createApp({
   });
   api.get('/opciones', async (_req, res) => res.json(await catalog.opciones()));
   api.get('/juegos', async (req, res) => res.json(await catalog.buscar(parse(searchParams, req.query))));
+  api.get('/comparar', async (req, res) => {
+    res.json(await catalog.comparacion(parse(comparisonParams, req.query).ids));
+  });
   api.get('/juegos/:id', async (req, res) => res.json(await catalog.ficha(parse(gameParams, req.params).id)));
   api.get('/juegos/:id/relacionados', async (req, res) => {
-    res.json(await catalog.relacionados(parse(gameParams, req.params).id));
+    res.json(await catalog.relacionados(parse(gameParams, req.params).id, parse(recommendationParams, req.query)));
   });
 
   api.post('/interpretar', express.json({ limit: '8kb' }), async (req, res) => {
@@ -45,11 +50,7 @@ export function createApp({
       throw new ApiError(503, 'INTERPRETADOR_NO_CONFIGURADO', 'La búsqueda en lenguaje natural no está disponible.');
     }
     const error = new ApiError(502, 'INTERPRETACION_INVALIDA', 'El intérprete no devolvió una respuesta utilizable.');
-    const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
-    if (interpreterToken) headers.Authorization = `Bearer ${interpreterToken}`;
-    const output = await requestJson(interpreterUrl, {
-      method: 'POST', headers, body: JSON.stringify({ texto }),
-    }, 15000, error);
+    const output = await solicitarInterpretacion(interpreterUrl, texto, interpreterToken, interpreterTimeoutMs);
     const result = interpretation.safeParse(output);
     if (!result.success) throw error;
     const command = result.data;
@@ -57,9 +58,13 @@ export function createApp({
 
     try {
       const { intencion, parametros } = command;
-      const resultado = intencion === 'buscar'
-        ? await catalog.buscar(parametros)
-        : await catalog[intencion](parametros.id);
+      let resultado;
+      if (intencion === 'buscar') resultado = await catalog.buscar(parametros);
+      else if (intencion === 'comparar') resultado = await catalog.comparacion(parametros.ids);
+      else if (intencion === 'relacionados') {
+        const { id, ...preferencias } = parametros;
+        resultado = await catalog.relacionados(id, preferencias);
+      } else resultado = await catalog.ficha(parametros.id);
       return res.json({ ...command, resultado });
     } catch (cause) {
       if (cause instanceof ApiError && [400, 404].includes(cause.status)) {
