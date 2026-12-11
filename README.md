@@ -47,7 +47,7 @@ npm --prefix backend ci; npm --prefix backend start
 npm --prefix frontend ci; npm --prefix frontend start
 ```
 
-Abrir `http://localhost:4200`. El catálogo incluido ya contiene los datos externos, así que no hacen falta claves para usar la aplicación. Las claves solo sirven para volver a importar desde las APIs (ver [Configuración de APIs](#configuración-de-apis-para-el-equipo)). Los detalles de cada parte están en el [contrato de la API](docs/contrato_api.md) y la [guía de Angular](frontend/README.md).
+Abrir `http://localhost:4200`. El catálogo incluido ya contiene los datos externos, así que no hacen falta claves para usar la aplicación. Las claves solo sirven para volver a importar desde las APIs (ver [Configuración de APIs](#configuración-de-apis)). Los detalles de cada parte están en el [contrato de la API](docs/contrato_api.md) y la [guía de Angular](frontend/README.md).
 
 ## Revisión en Protégé
 
@@ -77,12 +77,6 @@ El [servicio FastAPI con Ollama](interprete/README.md) interpreta búsquedas, fi
 - Rodrigo Infanzon Acosta.
 - Rodrigo Aldair Tineo Huaynacho.
 - Daniel Antonio Casas Soto.
-
-## Responsabilidades del equipo
-
-El [documento editable de responsabilidades](docs/Responsabilidades_NexoPlay.docx) asigna a Joel los datos y la ontología, a Rodrigo Infanzon Fuseki, el backend y las consultas SPARQL, a Rodrigo Aldair Tineo la interfaz, y a Daniel el modelo de lenguaje, la integración y la validación. Incluye las tareas, los entregables y los criterios de aceptación de cada integrante.
-
-También está disponible como [documento de Google Docs](https://docs.google.com/document/d/1KaBzSb6A1nNxqOozFuMIm4gI_zDNrhPkkb4w3BYUP00/edit).
 
 ## Entregables
 
@@ -154,11 +148,9 @@ python -m pip install -r requirements-docs.txt
 python scripts/crear_informe.py
 ```
 
-## Configuración de APIs para el equipo
+## Configuración de APIs
 
-Para obtener tus propias credenciales, instalar el entorno y ejecutar las pruebas, sigue la [guía de pruebas locales](docs/Guia_Pruebas_Locales.md).
-
-La plantilla [.env.example](.env.example) define las variables para la integración de Steam, IGDB, RAWG y Wikidata. Cada integrante debe crear su archivo local desde la raíz del repositorio, si todavía no existe; no sobrescribir un `.env` que ya tenga claves:
+La plantilla [.env.example](.env.example) define las variables para la integración de Steam, IGDB, RAWG y Wikidata. Para volver a importar los datos, crear el archivo local desde la raíz del repositorio (sin sobrescribir un `.env` que ya tenga claves):
 
 ```powershell
 Copy-Item .env.example .env
@@ -177,9 +169,9 @@ Completar `.env` con las credenciales correspondientes:
 
 Wikidata no necesita una clave para consultas públicas de lectura. FreeToGame queda fuera de la configuración.
 
-El archivo `.env` y sus variantes locales están excluidos de Git; únicamente se comparte `.env.example`, sin credenciales. Las claves se utilizan desde el backend y no se incluyen en el código de la interfaz. Si se emplean credenciales comunes del proyecto, se entregan a los integrantes por un canal privado.
+El archivo `.env` y sus variantes locales están excluidos de Git; únicamente se comparte `.env.example`, sin credenciales. Las claves se utilizan desde el backend y no se incluyen en el código de la interfaz.
 
-`src/configuracion.py` carga `.env` con `python-dotenv`. Las variables del entorno del proceso tienen prioridad; las banderas admiten exactamente `true` o `false`. Se requieren las credenciales de Steam e IGDB y, sólo si RAWG está activo, su clave. La prueba académica `src/prueba_rdflib.py` sigue funcionando sin claves y sin conexión a Internet.
+`src/configuracion.py` carga `.env` con `python-dotenv`. Las variables del entorno del proceso tienen prioridad; las banderas admiten exactamente `true` o `false`. Se requieren las credenciales de Steam e IGDB y, sólo si RAWG está activo, su clave. La prueba `src/prueba_rdflib.py` sigue funcionando sin claves y sin conexión a Internet.
 
 Documentación: [Steam](https://steamcommunity.com/dev), [IGDB](https://api-docs.igdb.com/), [RAWG](https://rawg.io/apidocs) y [Wikidata](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service).
 

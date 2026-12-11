@@ -1,6 +1,6 @@
 # Contrato de la API de NexoPlay
 
-Propuesta implementada para revisión de Rodrigo Tineo y Daniel. Las respuestas de la API usan JSON y las rutas parten de `/api`. Express sirve los archivos de `public/` desde la raíz del mismo origen cuando se incorpora la interfaz.
+Las respuestas de la API usan JSON y las rutas parten de `/api`. Express sirve los archivos de `public/` desde la raíz del mismo origen cuando se incorpora la interfaz.
 
 ## Inicio local
 
@@ -25,7 +25,7 @@ curl http://127.0.0.1:3000/api/salud
 | --- | --- |
 | `HOST`, `PORT` | Dirección de Express, por defecto `127.0.0.1:3000`. |
 | `FUSEKI_QUERY_URL` | Endpoint de lectura, por defecto `http://127.0.0.1:3030/nexoplay/query`. |
-| `INTERPRETADOR_URL` | Endpoint HTTP del servicio de Daniel. Si está vacío, las demás rutas siguen operativas. |
+| `INTERPRETADOR_URL` | Endpoint HTTP del intérprete de lenguaje natural. Si está vacío, las demás rutas siguen operativas. |
 | `INTERPRETADOR_TOKEN` | Token opcional enviado al servicio de interpretación mediante `Authorization: Bearer …`. |
 | `INTERPRETADOR_TIMEOUT_MS` | Timeout del servicio, 180000 ms por defecto; entre 1000 y 180000. |
 
@@ -59,9 +59,9 @@ curl 'http://127.0.0.1:3000/api/juegos/HollowKnight'
 curl 'http://127.0.0.1:3000/api/juegos/HollowKnight/relacionados'
 ```
 
-## Integración con el servicio de Daniel
+## Integración con el intérprete
 
-Express reenvía el texto validado al endpoint de Daniel como `POST` con `Content-Type: application/json`. Acepta texto de 1 a 500 caracteres tras recortar espacios, con un cuerpo de hasta 8 KB. El servicio devuelve exactamente una de estas estructuras:
+Express reenvía el texto validado al intérprete como `POST` con `Content-Type: application/json`. Acepta texto de 1 a 500 caracteres tras recortar espacios, con un cuerpo de hasta 8 KB. El servicio devuelve exactamente una de estas estructuras:
 
 ```json
 {"intencion":"buscar","parametros":{"modo":"Cooperativo"}}
@@ -95,4 +95,4 @@ Con Fuseki iniciado y el catálogo integrado de cinco juegos publicado en `resul
 TEST_FUSEKI_QUERY_URL=http://127.0.0.1:3030/nexoplay/query npm --prefix backend test
 ```
 
-Las pruebas levantan Express en puertos locales temporales y consultan el Fuseki indicado. Usan un servidor de prueba para el intérprete de Daniel y un archivo HTML temporal para verificar el servicio de la futura interfaz.
+Las pruebas levantan Express en puertos locales temporales y consultan el Fuseki indicado. Usan un servidor de prueba en lugar del intérprete y un archivo HTML temporal para verificar el servicio de archivos estáticos.

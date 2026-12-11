@@ -4,7 +4,7 @@ Servicio FastAPI que transforma texto en intenciones y parámetros JSON. Utiliza
 
 ## Preparar el entorno
 
-Python 3.11 o superior, Node.js 22 o superior, Fuseki y Ollama. El modelo predeterminado es `lfm3:1.7b`, ya instalado en el equipo utilizado para esta integración. Se verificaron sus capacidades de salida estructurada y la opción `think: false` mediante la API local de Ollama.
+Python 3.11 o superior, Node.js 22 o superior, Fuseki y Ollama. El modelo predeterminado es `lfm3:1.7b`. Se verificaron sus capacidades de salida estructurada y la opción `think: false` mediante la API local de Ollama.
 
 Desde la raíz del repositorio:
 
@@ -99,11 +99,11 @@ Las referencias de nombres son candidatos de interpretación, no enlaces de iden
 
 La selección de títulos, normalización de filtros y validación son deterministas; la clasificación de intención y referencias usa el LLM. Es una interpretación híbrida, no un chatbot libre. Las preferencias deben corresponder a etiquetas o sinónimos soportados; esta etapa no hace búsqueda vectorial de descripciones ni infiere mecánicas no modeladas. Los pedidos de precios/requisitos/juego cruzado, determinadas exclusiones o alternativas y seguimientos sin contexto se aclaran antes de generar.
 
-## Límites de esta etapa
+## Límites
 
-- Cada petición es independiente. “¿Y para Switch?” pide la consulta completa; aún no hay memoria conversacional.
-- Se admite un valor por filtro y combinación AND. Las alternativas o exclusiones requieren otra etapa del contrato.
-- Las aclaraciones se redactan con plantillas del servicio; no afirman resultados sin consultarlos. Las fichas, listas, comparación y motivos se devuelven como datos estructurados del backend; todavía no hay una segunda generación de explicaciones libres.
+- Cada petición es independiente. “¿Y para Switch?” pide la consulta completa, porque no hay memoria conversacional.
+- Se admite un valor por filtro y combinación AND. No se admiten alternativas ni exclusiones.
+- Las aclaraciones se redactan con plantillas del servicio; no afirman resultados sin consultarlos. Las fichas, listas, comparación y motivos se devuelven como datos estructurados del backend
 - Una generación a la vez por proceso; solicitudes concurrentes reciben un error de ocupado en lugar de saturar el equipo. El backend lo presenta como indisponibilidad temporal.
 - El tiempo de respuesta depende del equipo, la carga y si el modelo está cargado. La primera generación puede tardar cerca de un minuto. El timeout del intérprete debe ser menor que el de Express. La integración futura con Angular deberá ajustar el timeout de su proxy, actualmente pensado para consultas rápidas.
 - Angular no se modifica en esta etapa. Su contrato cliente deberá incorporar la intención `comparar` y las nuevas vistas antes de presentar ese resultado en el chat.

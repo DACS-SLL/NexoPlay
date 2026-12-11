@@ -82,9 +82,9 @@ Las descripciones nuevas conservan el inglés original de IGDB y se identifican 
 
 La descarga del catálogo ejecuta validaciones de preservación, identificadores únicos, tipos RDF y una consulta RDFLib antes de escribir la salida. Los casos de juegos sin Steam, preservación de fechas, actualización por ID y rechazo de App IDs ambiguos en `tests/test_ampliar_catalogo.py` fueron ejecutados correctamente. La etapa posterior de recomendaciones y comparación completó 35 pruebas de Python y backend, incluidas cinco pruebas de integración sobre los 200 juegos. El [reporte](../resultados/pruebas_catalogo_backend.json) detalla los resultados. La revisión y compilación de Angular quedan para después.
 
-Las pruebas anteriores del backend y del SSR usan la muestra de cinco títulos: deben apuntar a `resultados/apis/catalogo_integrado.ttl`, no al catálogo ampliado, porque sus resultados esperados corresponden a esos cinco juegos.
+Las pruebas del backend y del SSR usan la muestra de cinco títulos: deben apuntar a `resultados/apis/catalogo_integrado.ttl`, no al catálogo ampliado, porque sus resultados esperados corresponden a esos cinco juegos.
 
-Para ejecutar los nuevos casos cuando el equipo haga sus pruebas:
+Para ejecutar sus pruebas:
 
 ```powershell
 python -m unittest discover -s tests -p test_ampliar_catalogo.py

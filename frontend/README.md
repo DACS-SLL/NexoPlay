@@ -4,7 +4,7 @@ Catálogo, fichas y explorador de conexiones con Angular 22.3 y renderizado en s
 
 ## Diseño visual
 
-La referencia es [el sistema de diseño del proyecto](docs/stitch/stitch_nexoplay_game_discovery_platform/nexoplay_sistema_de_dise_o.md) y sus ocho vistas de escritorio y móvil. La interfaz usa el Nexo Hub flotante, navegación inferior móvil, Instrument Sans para títulos, Plus Jakarta Sans para lectura y Spline Sans Mono para metadatos. Se aplican el fondo carbón, las superficies tonales y los acentos lima, azul hielo y lavanda.
+La interfaz tiene vistas de escritorio y móvil, y usa el Nexo Hub flotante, navegación inferior móvil, Instrument Sans para títulos, Plus Jakarta Sans para lectura y Spline Sans Mono para metadatos. Se aplican el fondo carbón, las superficies tonales y los acentos lima, azul hielo y lavanda.
 
 Las rutas principales son `/`, `/juego/:id`, `/conexiones` y `/acerca`. El chat está visible en la home, debajo de la portada, sin abrir un menú ni navegar a otra pantalla. La antigua ruta `/describir` redirige al inicio. El catálogo permite compartir la selección por URL y la pantalla de conexiones combina mapa visual de escritorio y lista accesible.
 
