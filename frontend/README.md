@@ -1,23 +1,21 @@
 # Interfaz Angular SSR de NexoPlay
 
-Catálogo, fichas y explorador de conexiones con Angular 22.3 y renderizado en servidor por solicitud. Las páginas entregan sus datos en el HTML inicial y después se hidratan para navegar y filtrar. Consumen el backend de Infanzon; no necesitan las claves de los proveedores para leer el catálogo RDF existente.
+Catálogo, fichas y explorador de conexiones con Angular 22.3 y renderizado en servidor por solicitud. Las páginas entregan sus datos en el HTML inicial y después se hidratan para navegar y filtrar. Consumen la API Express; no necesitan las claves de los proveedores para leer el catálogo RDF existente.
 
-## Diseño de Stitch aplicado
+## Diseño visual
 
-La referencia es [el sistema de diseño de Stitch](docs/stitch/stitch_nexoplay_game_discovery_platform/nexoplay_sistema_de_dise_o.md) y sus ocho vistas de escritorio y móvil. La interfaz usa el Nexo Hub flotante, navegación inferior móvil, Instrument Sans para títulos, Plus Jakarta Sans para lectura y Spline Sans Mono para metadatos. Se aplican el fondo carbón, las superficies tonales y los acentos lima, azul hielo y lavanda.
+La referencia es [el sistema de diseño del proyecto](docs/stitch/stitch_nexoplay_game_discovery_platform/nexoplay_sistema_de_dise_o.md) y sus ocho vistas de escritorio y móvil. La interfaz usa el Nexo Hub flotante, navegación inferior móvil, Instrument Sans para títulos, Plus Jakarta Sans para lectura y Spline Sans Mono para metadatos. Se aplican el fondo carbón, las superficies tonales y los acentos lima, azul hielo y lavanda.
 
-Las rutas principales son `/`, `/juego/:id`, `/conexiones` y `/acerca`. El chat está visible en la home, debajo de la portada, sin abrir un menú ni navegar a otra pantalla. La antigua ruta `/describir` redirige al inicio. El catálogo permite compartir la selección por URL y la pantalla de conexiones combina mapa visual de escritorio y lista accesible. Se mantienen los datos y las imágenes de las fuentes ya integradas, sin copiar los resultados de muestra de los HTML de Stitch.
+Las rutas principales son `/`, `/juego/:id`, `/conexiones` y `/acerca`. El chat está visible en la home, debajo de la portada, sin abrir un menú ni navegar a otra pantalla. La antigua ruta `/describir` redirige al inicio. El catálogo permite compartir la selección por URL y la pantalla de conexiones combina mapa visual de escritorio y lista accesible.
 
 La marca usa una N formada por nodos conectados, también en el favicon y el asistente. El buscador superior muestra el foco alrededor de su contorno redondeado completo para evitar el recorte del borde del campo.
-
-Esta adaptación visual queda pendiente de compilación y pruebas por parte del usuario. No se ejecutaron verificaciones automáticas ni pruebas de navegador después de aplicar el diseño de Stitch.
 
 ## Funcionalidades
 
 - Catálogo con portadas, filtros combinados, chips eliminables y paginación. Las búsquedas se conservan en la URL.
 - Fichas con plataformas, modos, empresas, fuentes y recomendaciones explicadas por géneros compartidos.
 - Explorador de conexiones con selección del juego de origen y enlaces a las categorías comunes.
-- Chat en la home compatible con `/api/interpretar`: historial visible durante la estancia en la página, sugerencias, consultas, aclaraciones, tarjetas de resultados y reintento de errores. Muestra indisponibilidad si el servicio de Daniel no está conectado.
+- Chat en la home compatible con `/api/interpretar`: historial visible durante la estancia en la página, sugerencias, consultas, aclaraciones, tarjetas de resultados y reintento de errores. Avisa cuando el intérprete no está disponible.
 - Layout de escritorio y móvil, etiquetas accesibles, foco de teclado y movimiento reducido.
 - HTTP 404 para rutas y juegos ausentes; HTTP 503 cuando no se puede consultar el catálogo.
 
@@ -81,7 +79,7 @@ Se mantiene el [contrato de la API](../docs/contrato_api.md). Los resolvers obti
 
 El chat envía `POST /api/interpretar` con `{ texto }` y presenta las intenciones `buscar`, `ficha`, `relacionados` y `aclarar`. Los textos de presentación y resúmenes de resultados son parte de la interfaz; los juegos y las aclaraciones proceden del backend. El contrato actual interpreta cada consulta de forma independiente: el historial se muestra en la página, no se envía al modelo ni se guarda al salir. Para refinar una consulta se deben incluir los criterios completos. El frontend no configura ni sustituye al servicio de lenguaje natural.
 
-Las conexiones muestran géneros reales, sin porcentajes de similitud inventados. Las imágenes utilizan el CDN HTTPS de IGDB registrado en el RDF, con respaldo del CDN público de Steam cuando se dispone de App ID. Pertenecen a sus respectivos titulares. Las tarjetas tienen un reemplazo si una portada falla. Las tipografías usan fallback del sistema si Google Fonts no está disponible. El listado muestra el total de títulos que cumplen los filtros, y el selector de Conexiones carga todas las páginas del catálogo.
+Las conexiones muestran géneros reales, sin porcentajes de similitud. Las imágenes utilizan el CDN HTTPS de IGDB registrado en el RDF, con respaldo del CDN público de Steam cuando se dispone de App ID. Pertenecen a sus respectivos titulares. Las tarjetas tienen un reemplazo si una portada falla. Las tipografías usan fallback del sistema si Google Fonts no está disponible. El listado muestra el total de títulos que cumplen los filtros, y el selector de Conexiones carga todas las páginas del catálogo.
 
 ## Pruebas
 
@@ -94,5 +92,3 @@ npm --prefix frontend run test:ssr
 Las pruebas leen HTML sin ejecutar JavaScript: catálogo, filtros combinados, resultados vacíos, ficha, relacionados, códigos 404 y proxy. Para otro puerto, definir `TEST_FRONTEND_ORIGIN`.
 
 En navegador, comprobar búsqueda de `Portal`, filtros de cooperativo en PC, ficha de Hollow Knight, selección de otro juego en Conexiones y aviso de intérprete no disponible. Repetir en móvil, con teclado y abriendo una ficha directamente.
-
-La [propuesta para Google Stitch](../docs/Prompt_Google_Stitch.md) sirve como referencia visual.
