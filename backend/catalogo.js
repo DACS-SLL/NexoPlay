@@ -33,17 +33,19 @@ export const recommendationParams = z.strictObject({
   genero: id.optional(), plataforma: id.optional(), modo: id.optional(),
   limite: integer(1, 50, 12), offset: integer(0, 10000, 0),
 });
+const comparisonIds = z.array(id).min(2).max(3).refine((ids) => new Set(ids).size === ids.length,
+  'Selecciona juegos distintos.');
 export const comparisonParams = z.strictObject({
-  ids: z.string().max(242).transform((value) => value.split(',')).pipe(
-    z.array(id).min(2).max(3).refine((ids) => new Set(ids).size === ids.length,
-      'Selecciona juegos distintos.'),
-  ),
+  ids: z.string().max(242).transform((value) => value.split(',')).pipe(comparisonIds),
 });
 
 export const interpretation = z.discriminatedUnion('intencion', [
   z.strictObject({ intencion: z.literal('buscar'), parametros: z.strictObject(search) }),
   z.strictObject({ intencion: z.literal('ficha'), parametros: gameParams }),
-  z.strictObject({ intencion: z.literal('relacionados'), parametros: gameParams }),
+  z.strictObject({ intencion: z.literal('relacionados'), parametros: z.strictObject({
+    id, genero: id.optional(), plataforma: id.optional(), modo: id.optional(),
+  }) }),
+  z.strictObject({ intencion: z.literal('comparar'), parametros: z.strictObject({ ids: comparisonIds }) }),
   z.strictObject({ intencion: z.literal('aclarar'), mensaje: text }),
 ]);
 

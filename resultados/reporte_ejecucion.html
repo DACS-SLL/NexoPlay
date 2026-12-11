@@ -5,23 +5,26 @@
 <p>Este reporte se genera únicamente después de superar las comprobaciones del script.</p>
 <pre>NEXOPLAY | PRUEBA PYTHON + RDFLIB
 ESTADO: CORRECTO
-Python 3.12.14 | RDFLib 7.6.0 | OWL-RL 7.6.2
+Python 3.14.6 | RDFLib 7.6.0 | OWL-RL 7.6.2
 clases: 6
 propiedades_objeto: 6
 propiedades_datos: 8
 individuos_locales: 25
 videojuegos: 5
 triples_locales: 287
-triples_catalogo_prueba: 39
+triples_catalogo_prueba: 44
 triples_correspondencias: 45
-equivalentClass: 2
-equivalentProperty: 2
+equivalentClass: 1
+equivalentProperty: 0
+subClassOf: 1
+subPropertyOf: 2
 sameAs_explicitos: 3
-triples_integrados_antes: 371
-triples_integrados_despues: 973
+triples_integrados_antes: 376
+triples_integrados_despues: 971
 
 Verificaciones: todas correctas.
-Edición: añadir -&gt; recuperar -&gt; eliminar; grafo original intacto.</pre>
+Edición: añadir -&gt; recuperar -&gt; eliminar; grafo original intacto.
+Alineación: Videojuego subClassOf JuegoDigital; el ejemplo de control no se clasifica como videojuego.</pre>
 <h2>Q1_catalogo (5 filas)</h2>
 <table><tr><th>nombre</th><th>fecha</th></tr>
 <tr><td>Celeste</td><td>2018-01-25</td></tr>
@@ -53,4 +56,19 @@ Edición: añadir -&gt; recuperar -&gt; eliminar; grafo original intacto.</pre>
 <tr><td>Celeste</td><td>https://store.steampowered.com/app/504230/</td></tr>
 <tr><td>Hollow Knight</td><td>https://store.steampowered.com/app/367520/</td></tr>
 </table>
-<h2>Nota metodológica</h2><p>RDFLib no aplica inferencias OWL automáticamente. El cierre se calcula explícitamente con owlrl; no es una comprobación general de consistencia OWL DL.</p><small>Fecha UTC de ejecución: 2026-11-30T04:22:02.415851+00:00</small></html>
+<h2>Q6_antes_OWL_RL (3 filas)</h2>
+<table><tr><th>nombre</th><th>esVideojuego</th></tr>
+<tr><td>Ajedrez digital (ejemplo de control)</td><td>false</td></tr>
+<tr><td>Celeste</td><td>false</td></tr>
+<tr><td>Hollow Knight</td><td>false</td></tr>
+</table>
+<h2>Q6_despues_OWL_RL (6 filas)</h2>
+<table><tr><th>nombre</th><th>esVideojuego</th></tr>
+<tr><td>Ajedrez digital (ejemplo de control)</td><td>false</td></tr>
+<tr><td>Celeste</td><td>true</td></tr>
+<tr><td>Hollow Knight</td><td>true</td></tr>
+<tr><td>Portal 2</td><td>true</td></tr>
+<tr><td>Stardew Valley</td><td>true</td></tr>
+<tr><td>Terraria</td><td>true</td></tr>
+</table>
+<h2>Nota metodológica</h2><p>RDFLib no aplica inferencias OWL automáticamente. El cierre se calcula explícitamente con owlrl; no es una comprobación general de consistencia OWL DL.</p><small>Fecha UTC de ejecución: 2026-12-10T07:07:31.468900+00:00</small></html>

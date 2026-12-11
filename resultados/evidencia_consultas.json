@@ -1,0 +1,2297 @@
+{
+  "endpoint": "http://127.0.0.1:3030/nexoplay/query",
+  "fecha_utc": "2026-12-10T06:52:16.678699+00:00",
+  "consultas": [
+    {
+      "id": "C1",
+      "titulo": "Búsqueda con filtros: cooperativos para PC con Windows",
+      "archivo": "consultas/busqueda.rq",
+      "formas": "SELECT, OPTIONAL, BIND/COALESCE, ORDER BY, LIMIT",
+      "proposito": "Recuperar los juegos que cumplen los filtros elegidos en el catálogo; la fecha usa la curada y, si falta, la de IGDB.",
+      "ms": 39.1,
+      "total_filas": 8,
+      "filas": [
+        {
+          "id": "JuegoIGDB1970",
+          "nombre": "Assassin's Creed IV Black Flag",
+          "fechaLanzamiento": "2013-10-29",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4qfn.jpg",
+          "idSteam": "242050"
+        },
+        {
+          "id": "JuegoIGDB119171",
+          "nombre": "Baldur's Gate III",
+          "fechaLanzamiento": "2023-08-03",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co670h.jpg",
+          "idSteam": "1086940"
+        },
+        {
+          "id": "JuegoIGDB1011",
+          "nombre": "Borderlands 2",
+          "fechaLanzamiento": "2012-09-18",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9ba3.jpg"
+        },
+        {
+          "id": "JuegoIGDB10233",
+          "nombre": "Brawlhalla",
+          "fechaLanzamiento": "2017-10-17",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6i3u.jpg",
+          "idSteam": "291550"
+        },
+        {
+          "id": "JuegoIGDB623",
+          "nombre": "Call of Duty 4: Modern Warfare",
+          "fechaLanzamiento": "2007-11-05",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wko.jpg",
+          "idSteam": "7940"
+        },
+        {
+          "id": "JuegoIGDB545",
+          "nombre": "Call of Duty: Black Ops",
+          "fechaLanzamiento": "2010-11-09",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkl.jpg"
+        },
+        {
+          "id": "JuegoIGDB559",
+          "nombre": "Call of Duty: Modern Warfare 2",
+          "fechaLanzamiento": "2009-11-10",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3cwt.jpg",
+          "idSteam": "10180"
+        },
+        {
+          "id": "JuegoIGDB979",
+          "nombre": "Call of Duty: Modern Warfare 3",
+          "fechaLanzamiento": "2011-11-08",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkn.jpg"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "titulo": "Conteo de resultados para los mismos filtros",
+      "archivo": "consultas/conteo.rq",
+      "formas": "SELECT con COUNT (agregación)",
+      "proposito": "Mostrar el total de títulos que cumplen los filtros y paginar el listado.",
+      "ms": 7.9,
+      "total_filas": 1,
+      "filas": [
+        {
+          "total": "48"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "titulo": "Ficha de un videojuego (Hollow Knight)",
+      "archivo": "consultas/ficha.rq",
+      "formas": "SELECT, VALUES, UNION, OPTIONAL",
+      "proposito": "Reunir en una sola consulta los atributos del juego, sus relaciones con géneros, plataformas, modos y empresas, y sus enlaces externos.",
+      "ms": 7.2,
+      "total_filas": 30,
+      "filas": [
+        {
+          "nombre": "Hollow Knight",
+          "campo": "desarrolladores",
+          "valor": "Team Cherry",
+          "recursoId": "TeamCherry"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "descripcion",
+          "valor": "Aventura de exploración y combate con progresión por habilidades."
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "distribuidores",
+          "valor": "Team Cherry",
+          "recursoId": "TeamCherry"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "enlacesExternos",
+          "valor": "http://www.wikidata.org/entity/Q29300592"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "enlacesExternos",
+          "valor": "https://rawg.io/games/hollow-knight"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "enlacesExternos",
+          "valor": "https://store.steampowered.com/app/367520/"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "enlacesExternos",
+          "valor": "https://www.igdb.com/games/hollow-knight"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "fechaLanzamiento",
+          "valor": "2017-02-24"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "fechaPrimerLanzamiento",
+          "valor": "2017-02-24"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "fuentes",
+          "valor": "https://store.steampowered.com/app/367520/"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "fuentes",
+          "valor": "https://www.igdb.com/games/hollow-knight"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "generos",
+          "valor": "Aventura",
+          "recursoId": "Aventura"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "generos",
+          "valor": "Metroidvania",
+          "recursoId": "Metroidvania"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "generos",
+          "valor": "Plataformas",
+          "recursoId": "Plataformas"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "idIGDB",
+          "valor": "14593"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "idRAWG",
+          "valor": "9767"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "idSteam",
+          "valor": "367520"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "imagenFondo",
+          "valor": "https://images.igdb.com/igdb/image/upload/t_screenshot_huge/p3svrq6ewzxnn7p1a3v9.jpg"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "modos",
+          "valor": "Un jugador",
+          "recursoId": "UnJugador"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "Mac",
+          "recursoId": "Mac"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "Nintendo Switch",
+          "recursoId": "NintendoSwitch"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "Nintendo Switch 2",
+          "recursoId": "PlataformaIGDB508"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "PC con Linux",
+          "recursoId": "PCLinux"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "PC con Windows",
+          "recursoId": "PCWindows"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "PlayStation 4",
+          "recursoId": "PlayStation4"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "PlayStation 5",
+          "recursoId": "PlayStation5"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "Wii U",
+          "recursoId": "PlataformaIGDB41"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "Xbox One",
+          "recursoId": "XboxOne"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "plataformas",
+          "valor": "Xbox Series X|S",
+          "recursoId": "XboxSeries"
+        },
+        {
+          "nombre": "Hollow Knight",
+          "campo": "portada",
+          "valor": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobfzp.jpg"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "titulo": "Juegos relacionados por géneros compartidos (incluye jerarquía)",
+      "archivo": "consultas/relacionados.rq",
+      "formas": "SELECT, rutas de propiedad (subgeneroDe*), FILTER",
+      "proposito": "Explicar recomendaciones: dos juegos se conectan si comparten un género o un género padre en la jerarquía subgeneroDe.",
+      "ms": 56.8,
+      "total_filas": 256,
+      "filas": [
+        {
+          "id": "Celeste",
+          "nombre": "Celeste",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9dh.jpg",
+          "idSteam": "504230"
+        },
+        {
+          "id": "Celeste",
+          "nombre": "Celeste",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9dh.jpg",
+          "idSteam": "504230"
+        },
+        {
+          "id": "Celeste",
+          "nombre": "Celeste",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9dh.jpg",
+          "idSteam": "504230"
+        },
+        {
+          "id": "JuegoIGDB1009",
+          "nombre": "The Last of Us",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r7f.jpg"
+        },
+        {
+          "id": "JuegoIGDB1009",
+          "nombre": "The Last of Us",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r7f.jpg"
+        },
+        {
+          "id": "JuegoIGDB1011",
+          "nombre": "Borderlands 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9ba3.jpg"
+        },
+        {
+          "id": "JuegoIGDB1020",
+          "nombre": "Grand Theft Auto V",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbd.jpg",
+          "idSteam": "271590"
+        },
+        {
+          "id": "JuegoIGDB1020",
+          "nombre": "Grand Theft Auto V",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbd.jpg",
+          "idSteam": "271590"
+        },
+        {
+          "id": "JuegoIGDB10233",
+          "nombre": "Brawlhalla",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6i3u.jpg",
+          "idSteam": "291550"
+        },
+        {
+          "id": "JuegoIGDB10233",
+          "nombre": "Brawlhalla",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6i3u.jpg",
+          "idSteam": "291550"
+        },
+        {
+          "id": "JuegoIGDB1026",
+          "nombre": "The Legend of Zelda: A Link to the Past",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3vzn.jpg"
+        },
+        {
+          "id": "JuegoIGDB1029",
+          "nombre": "The Legend of Zelda: Ocarina of Time",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3nnx.jpg"
+        },
+        {
+          "id": "JuegoIGDB1033",
+          "nombre": "The Legend of Zelda: The Wind Waker",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ohz.jpg"
+        },
+        {
+          "id": "JuegoIGDB1051",
+          "nombre": "Mirror's Edge",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5gbw.jpg",
+          "idSteam": "17410"
+        },
+        {
+          "id": "JuegoIGDB1051",
+          "nombre": "Mirror's Edge",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5gbw.jpg",
+          "idSteam": "17410"
+        },
+        {
+          "id": "JuegoIGDB1051",
+          "nombre": "Mirror's Edge",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5gbw.jpg",
+          "idSteam": "17410"
+        },
+        {
+          "id": "JuegoIGDB1068",
+          "nombre": "Super Mario Bros. 3",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ozx.jpg"
+        },
+        {
+          "id": "JuegoIGDB1068",
+          "nombre": "Super Mario Bros. 3",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ozx.jpg"
+        },
+        {
+          "id": "JuegoIGDB1068",
+          "nombre": "Super Mario Bros. 3",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ozx.jpg"
+        },
+        {
+          "id": "JuegoIGDB1070",
+          "nombre": "Super Mario World",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8lo8.jpg"
+        },
+        {
+          "id": "JuegoIGDB1070",
+          "nombre": "Super Mario World",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8lo8.jpg"
+        },
+        {
+          "id": "JuegoIGDB1070",
+          "nombre": "Super Mario World",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8lo8.jpg"
+        },
+        {
+          "id": "JuegoIGDB1074",
+          "nombre": "Super Mario 64",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co721v.jpg"
+        },
+        {
+          "id": "JuegoIGDB1074",
+          "nombre": "Super Mario 64",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co721v.jpg"
+        },
+        {
+          "id": "JuegoIGDB1074",
+          "nombre": "Super Mario 64",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co721v.jpg"
+        },
+        {
+          "id": "JuegoIGDB1077",
+          "nombre": "Super Mario Galaxy",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21ro.jpg"
+        },
+        {
+          "id": "JuegoIGDB1077",
+          "nombre": "Super Mario Galaxy",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21ro.jpg"
+        },
+        {
+          "id": "JuegoIGDB1077",
+          "nombre": "Super Mario Galaxy",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21ro.jpg"
+        },
+        {
+          "id": "JuegoIGDB109",
+          "nombre": "L.A. Noire",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2ldn.jpg",
+          "idSteam": "110800"
+        },
+        {
+          "id": "JuegoIGDB11133",
+          "nombre": "Dark Souls III",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9ed.jpg",
+          "idSteam": "374320"
+        },
+        {
+          "id": "JuegoIGDB11156",
+          "nombre": "Horizon Zero Dawn",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2una.jpg"
+        },
+        {
+          "id": "JuegoIGDB11156",
+          "nombre": "Horizon Zero Dawn",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2una.jpg"
+        },
+        {
+          "id": "JuegoIGDB11162",
+          "nombre": "For Honor",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coclez.jpg",
+          "idSteam": "304390"
+        },
+        {
+          "id": "JuegoIGDB11208",
+          "nombre": "NieR:Automata",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5pcj.jpg",
+          "idSteam": "524220"
+        },
+        {
+          "id": "JuegoIGDB1121",
+          "nombre": "Watch Dogs",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2p5w.jpg",
+          "idSteam": "243470"
+        },
+        {
+          "id": "JuegoIGDB1121",
+          "nombre": "Watch Dogs",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2p5w.jpg",
+          "idSteam": "243470"
+        },
+        {
+          "id": "JuegoIGDB11233",
+          "nombre": "What Remains of Edith Finch",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rbj.jpg",
+          "idSteam": "501300"
+        },
+        {
+          "id": "JuegoIGDB112875",
+          "nombre": "God of War Ragnarök",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coba3d.jpg",
+          "idSteam": "2322010"
+        },
+        {
+          "id": "JuegoIGDB112875",
+          "nombre": "God of War Ragnarök",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coba3d.jpg",
+          "idSteam": "2322010"
+        },
+        {
+          "id": "JuegoIGDB112916",
+          "nombre": "Mortal Kombat 11",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20mh.jpg",
+          "idSteam": "976310"
+        },
+        {
+          "id": "JuegoIGDB113",
+          "nombre": "Assassin's Creed Brotherhood",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocdky.jpg",
+          "idSteam": "48190"
+        },
+        {
+          "id": "JuegoIGDB113112",
+          "nombre": "Hades",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9kr.jpg",
+          "idSteam": "1145360"
+        },
+        {
+          "id": "JuegoIGDB113112",
+          "nombre": "Hades",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9kr.jpg",
+          "idSteam": "1145360"
+        },
+        {
+          "id": "JuegoIGDB11397",
+          "nombre": "Yakuza 0",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co252x.jpg",
+          "idSteam": "638970"
+        },
+        {
+          "id": "JuegoIGDB11397",
+          "nombre": "Yakuza 0",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co252x.jpg",
+          "idSteam": "638970"
+        },
+        {
+          "id": "JuegoIGDB11492",
+          "nombre": "Mafia III",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mll.jpg",
+          "idSteam": "360430"
+        },
+        {
+          "id": "JuegoIGDB11492",
+          "nombre": "Mafia III",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mll.jpg",
+          "idSteam": "360430"
+        },
+        {
+          "id": "JuegoIGDB116",
+          "nombre": "Star Wars: Knights of the Old Republic",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tmz.jpg",
+          "idSteam": "32370"
+        },
+        {
+          "id": "JuegoIGDB1164",
+          "nombre": "Tomb Raider",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rbu.jpg",
+          "idSteam": "203160"
+        },
+        {
+          "id": "JuegoIGDB1164",
+          "nombre": "Tomb Raider",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rbu.jpg",
+          "idSteam": "203160"
+        },
+        {
+          "id": "JuegoIGDB1164",
+          "nombre": "Tomb Raider",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rbu.jpg",
+          "idSteam": "203160"
+        },
+        {
+          "id": "JuegoIGDB11737",
+          "nombre": "Outer Wilds",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co65ac.jpg",
+          "idSteam": "753640"
+        },
+        {
+          "id": "JuegoIGDB118",
+          "nombre": "Star Wars: Knights of the Old Republic II - The Sith Lords",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1qrj.jpg",
+          "idSteam": "208580"
+        },
+        {
+          "id": "JuegoIGDB119",
+          "nombre": "Mortal Kombat",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20mc.jpg"
+        },
+        {
+          "id": "JuegoIGDB119133",
+          "nombre": "Elden Ring",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4jni.jpg",
+          "idSteam": "1245620"
+        },
+        {
+          "id": "JuegoIGDB119161",
+          "nombre": "Need for Speed: Heat",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coar0x.jpg",
+          "idSteam": "1222680"
+        },
+        {
+          "id": "JuegoIGDB119171",
+          "nombre": "Baldur's Gate III",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co670h.jpg",
+          "idSteam": "1086940"
+        },
+        {
+          "id": "JuegoIGDB119313",
+          "nombre": "Fall Guys",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa7cs.jpg",
+          "idSteam": "1097150"
+        },
+        {
+          "id": "JuegoIGDB119313",
+          "nombre": "Fall Guys",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa7cs.jpg",
+          "idSteam": "1097150"
+        },
+        {
+          "id": "JuegoIGDB119388",
+          "nombre": "The Legend of Zelda: Tears of the Kingdom",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5vmg.jpg"
+        },
+        {
+          "id": "JuegoIGDB121",
+          "nombre": "Minecraft: Java Edition",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg"
+        },
+        {
+          "id": "JuegoIGDB124",
+          "nombre": "Left 4 Dead 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y2f.jpg",
+          "idSteam": "550"
+        },
+        {
+          "id": "JuegoIGDB1244",
+          "nombre": "Tekken 3",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8d7q.jpg"
+        },
+        {
+          "id": "JuegoIGDB12517",
+          "nombre": "Undertale",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob1t2.jpg",
+          "idSteam": "391540"
+        },
+        {
+          "id": "JuegoIGDB126",
+          "nombre": "Diablo II",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3gfq.jpg"
+        },
+        {
+          "id": "JuegoIGDB1262",
+          "nombre": "South Park: The Stick of Truth",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v8x.jpg",
+          "idSteam": "213670"
+        },
+        {
+          "id": "JuegoIGDB1266",
+          "nombre": "Assassin's Creed III",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xii.jpg",
+          "idSteam": "208480"
+        },
+        {
+          "id": "JuegoIGDB127",
+          "nombre": "Assassin's Creed II",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rcf.jpg",
+          "idSteam": "33230"
+        },
+        {
+          "id": "JuegoIGDB127",
+          "nombre": "Assassin's Creed II",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rcf.jpg",
+          "idSteam": "33230"
+        },
+        {
+          "id": "JuegoIGDB127",
+          "nombre": "Assassin's Creed II",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rcf.jpg",
+          "idSteam": "33230"
+        },
+        {
+          "id": "JuegoIGDB128",
+          "nombre": "Assassin's Creed",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rrw.jpg"
+        },
+        {
+          "id": "JuegoIGDB128",
+          "nombre": "Assassin's Creed",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rrw.jpg"
+        },
+        {
+          "id": "JuegoIGDB128",
+          "nombre": "Assassin's Creed",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rrw.jpg"
+        },
+        {
+          "id": "JuegoIGDB1331",
+          "nombre": "Limbo",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1qrs.jpg",
+          "idSteam": "48000"
+        },
+        {
+          "id": "JuegoIGDB1331",
+          "nombre": "Limbo",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1qrs.jpg",
+          "idSteam": "48000"
+        },
+        {
+          "id": "JuegoIGDB1331",
+          "nombre": "Limbo",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1qrs.jpg",
+          "idSteam": "48000"
+        },
+        {
+          "id": "JuegoIGDB1352",
+          "nombre": "Journey",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9lk.jpg",
+          "idSteam": "638230"
+        },
+        {
+          "id": "JuegoIGDB1352",
+          "nombre": "Journey",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9lk.jpg",
+          "idSteam": "638230"
+        },
+        {
+          "id": "JuegoIGDB1352",
+          "nombre": "Journey",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9lk.jpg",
+          "idSteam": "638230"
+        },
+        {
+          "id": "JuegoIGDB135243",
+          "nombre": "It Takes Two",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob22v.jpg",
+          "idSteam": "1426210"
+        },
+        {
+          "id": "JuegoIGDB135243",
+          "nombre": "It Takes Two",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob22v.jpg",
+          "idSteam": "1426210"
+        },
+        {
+          "id": "JuegoIGDB135243",
+          "nombre": "It Takes Two",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob22v.jpg",
+          "idSteam": "1426210"
+        },
+        {
+          "id": "JuegoIGDB1372",
+          "nombre": "Counter-Strike: Global Offensive",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc32n.jpg",
+          "idSteam": "4465480"
+        },
+        {
+          "id": "JuegoIGDB1384",
+          "nombre": "Hotline Miami",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vqp.jpg",
+          "idSteam": "219150"
+        },
+        {
+          "id": "JuegoIGDB14362",
+          "nombre": "Detroit: Become Human",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocot9.jpg",
+          "idSteam": "1222140"
+        },
+        {
+          "id": "JuegoIGDB15",
+          "nombre": "Fallout 3",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ycw.jpg",
+          "idSteam": "22300"
+        },
+        {
+          "id": "JuegoIGDB16",
+          "nombre": "Fallout: New Vegas",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1u60.jpg"
+        },
+        {
+          "id": "JuegoIGDB1618",
+          "nombre": "Mortal Kombat",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6c1k.jpg"
+        },
+        {
+          "id": "JuegoIGDB1619",
+          "nombre": "Mortal Kombat II",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6bxu.jpg"
+        },
+        {
+          "id": "JuegoIGDB1626",
+          "nombre": "Super Smash Bros.",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2tso.jpg"
+        },
+        {
+          "id": "JuegoIGDB1626",
+          "nombre": "Super Smash Bros.",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2tso.jpg"
+        },
+        {
+          "id": "JuegoIGDB1627",
+          "nombre": "Super Smash Bros. Melee",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21yv.jpg"
+        },
+        {
+          "id": "JuegoIGDB1627",
+          "nombre": "Super Smash Bros. Melee",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21yv.jpg"
+        },
+        {
+          "id": "JuegoIGDB1628",
+          "nombre": "Super Smash Bros. Brawl",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co221w.jpg"
+        },
+        {
+          "id": "JuegoIGDB1628",
+          "nombre": "Super Smash Bros. Brawl",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co221w.jpg"
+        },
+        {
+          "id": "JuegoIGDB18",
+          "nombre": "Max Payne",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3wb2.jpg",
+          "idSteam": "12140"
+        },
+        {
+          "id": "JuegoIGDB1871",
+          "nombre": "The Walking Dead",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2j1g.jpg",
+          "idSteam": "207610"
+        },
+        {
+          "id": "JuegoIGDB1877",
+          "nombre": "Cyberpunk 2077",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaih8.jpg",
+          "idSteam": "1091500"
+        },
+        {
+          "id": "JuegoIGDB1877",
+          "nombre": "Cyberpunk 2077",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaih8.jpg",
+          "idSteam": "1091500"
+        },
+        {
+          "id": "JuegoIGDB1887",
+          "nombre": "Dragon Age: Inquisition",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mvy.jpg",
+          "idSteam": "1222690"
+        },
+        {
+          "id": "JuegoIGDB1905",
+          "nombre": "Fortnite",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coda0c.jpg"
+        },
+        {
+          "id": "JuegoIGDB1918",
+          "nombre": "Injustice: Gods Among Us",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8616.jpg"
+        },
+        {
+          "id": "JuegoIGDB1918",
+          "nombre": "Injustice: Gods Among Us",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8616.jpg"
+        },
+        {
+          "id": "JuegoIGDB1942",
+          "nombre": "The Witcher 3: Wild Hunt",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaarl.jpg",
+          "idSteam": "292030"
+        },
+        {
+          "id": "JuegoIGDB19470",
+          "nombre": "Injustice 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xym.jpg"
+        },
+        {
+          "id": "JuegoIGDB19560",
+          "nombre": "God of War",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobkt6.jpg",
+          "idSteam": "1593500"
+        },
+        {
+          "id": "JuegoIGDB19560",
+          "nombre": "God of War",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobkt6.jpg",
+          "idSteam": "1593500"
+        },
+        {
+          "id": "JuegoIGDB19562",
+          "nombre": "Resident Evil 7: Biohazard",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobtwh.jpg",
+          "idSteam": "418370"
+        },
+        {
+          "id": "JuegoIGDB19562",
+          "nombre": "Resident Evil 7: Biohazard",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobtwh.jpg",
+          "idSteam": "418370"
+        },
+        {
+          "id": "JuegoIGDB19565",
+          "nombre": "Marvel's Spider-Man",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r77.jpg"
+        },
+        {
+          "id": "JuegoIGDB19565",
+          "nombre": "Marvel's Spider-Man",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r77.jpg"
+        },
+        {
+          "id": "JuegoIGDB1970",
+          "nombre": "Assassin's Creed IV Black Flag",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4qfn.jpg",
+          "idSteam": "242050"
+        },
+        {
+          "id": "JuegoIGDB1979",
+          "nombre": "Battlefield 4",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1nmf.jpg"
+        },
+        {
+          "id": "JuegoIGDB1985",
+          "nombre": "Metal Gear Solid V: The Phantom Pain",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v85.jpg",
+          "idSteam": "287700"
+        },
+        {
+          "id": "JuegoIGDB1985",
+          "nombre": "Metal Gear Solid V: The Phantom Pain",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v85.jpg",
+          "idSteam": "287700"
+        },
+        {
+          "id": "JuegoIGDB20",
+          "nombre": "BioShock",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mli.jpg",
+          "idSteam": "7670"
+        },
+        {
+          "id": "JuegoIGDB20",
+          "nombre": "BioShock",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mli.jpg",
+          "idSteam": "7670"
+        },
+        {
+          "id": "JuegoIGDB2031",
+          "nombre": "Wolfenstein: The New Order",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21c0.jpg",
+          "idSteam": "201810"
+        },
+        {
+          "id": "JuegoIGDB2031",
+          "nombre": "Wolfenstein: The New Order",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21c0.jpg",
+          "idSteam": "201810"
+        },
+        {
+          "id": "JuegoIGDB21",
+          "nombre": "BioShock 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mlj.jpg",
+          "idSteam": "8850"
+        },
+        {
+          "id": "JuegoIGDB21",
+          "nombre": "BioShock 2",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mlj.jpg",
+          "idSteam": "8850"
+        },
+        {
+          "id": "JuegoIGDB2155",
+          "nombre": "Dark Souls",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x78.jpg"
+        },
+        {
+          "id": "JuegoIGDB2207",
+          "nombre": "Shadow of the Colossus",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ozz.jpg"
+        },
+        {
+          "id": "JuegoIGDB2207",
+          "nombre": "Shadow of the Colossus",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ozz.jpg"
+        },
+        {
+          "id": "JuegoIGDB2207",
+          "nombre": "Shadow of the Colossus",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ozz.jpg"
+        },
+        {
+          "id": "JuegoIGDB2254",
+          "nombre": "Dragon Ball Z: Budokai Tenkaichi 3",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3r52.jpg"
+        },
+        {
+          "id": "JuegoIGDB231",
+          "nombre": "Half-Life",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc2ea.jpg",
+          "idSteam": "70"
+        },
+        {
+          "id": "JuegoIGDB231",
+          "nombre": "Half-Life",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc2ea.jpg",
+          "idSteam": "70"
+        },
+        {
+          "id": "JuegoIGDB233",
+          "nombre": "Half-Life 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1nmw.jpg",
+          "idSteam": "220"
+        },
+        {
+          "id": "JuegoIGDB25076",
+          "nombre": "Red Dead Redemption 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1q1f.jpg",
+          "idSteam": "1174180"
+        },
+        {
+          "id": "JuegoIGDB25076",
+          "nombre": "Red Dead Redemption 2",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1q1f.jpg",
+          "idSteam": "1174180"
+        },
+        {
+          "id": "JuegoIGDB2552",
+          "nombre": "Mad Max",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1uuh.jpg",
+          "idSteam": "234140"
+        },
+        {
+          "id": "JuegoIGDB2552",
+          "nombre": "Mad Max",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1uuh.jpg",
+          "idSteam": "234140"
+        },
+        {
+          "id": "JuegoIGDB26192",
+          "nombre": "The Last of Us Part II",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ziw.jpg"
+        },
+        {
+          "id": "JuegoIGDB26192",
+          "nombre": "The Last of Us Part II",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ziw.jpg"
+        },
+        {
+          "id": "JuegoIGDB26472",
+          "nombre": "Disco Elysium",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1sfj.jpg",
+          "idSteam": "632470"
+        },
+        {
+          "id": "JuegoIGDB26758",
+          "nombre": "Super Mario Odyssey",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1mxf.jpg"
+        },
+        {
+          "id": "JuegoIGDB26758",
+          "nombre": "Super Mario Odyssey",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1mxf.jpg"
+        },
+        {
+          "id": "JuegoIGDB26758",
+          "nombre": "Super Mario Odyssey",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1mxf.jpg"
+        },
+        {
+          "id": "JuegoIGDB2935",
+          "nombre": "Papers, Please",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vep.jpg",
+          "idSteam": "239030"
+        },
+        {
+          "id": "JuegoIGDB2993",
+          "nombre": "The Wolf Among Us",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rcy.jpg",
+          "idSteam": "250320"
+        },
+        {
+          "id": "JuegoIGDB3025",
+          "nombre": "Middle-earth: Shadow of Mordor",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20pd.jpg",
+          "idSteam": "241930"
+        },
+        {
+          "id": "JuegoIGDB3025",
+          "nombre": "Middle-earth: Shadow of Mordor",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20pd.jpg",
+          "idSteam": "241930"
+        },
+        {
+          "id": "JuegoIGDB3186",
+          "nombre": "Street Fighter II",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co55et.jpg"
+        },
+        {
+          "id": "JuegoIGDB3225",
+          "nombre": "No Man's Sky",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocnm2.jpg",
+          "idSteam": "275850"
+        },
+        {
+          "id": "JuegoIGDB3225",
+          "nombre": "No Man's Sky",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocnm2.jpg",
+          "idSteam": "275850"
+        },
+        {
+          "id": "JuegoIGDB358",
+          "nombre": "Super Mario Bros.",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6pib.jpg"
+        },
+        {
+          "id": "JuegoIGDB358",
+          "nombre": "Super Mario Bros.",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6pib.jpg"
+        },
+        {
+          "id": "JuegoIGDB358",
+          "nombre": "Super Mario Bros.",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6pib.jpg"
+        },
+        {
+          "id": "JuegoIGDB37",
+          "nombre": "Dead Space",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2g7w.jpg"
+        },
+        {
+          "id": "JuegoIGDB375",
+          "nombre": "Metal Gear Solid",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobpak.jpg"
+        },
+        {
+          "id": "JuegoIGDB375",
+          "nombre": "Metal Gear Solid",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobpak.jpg"
+        },
+        {
+          "id": "JuegoIGDB379",
+          "nombre": "Metal Gear Solid 3: Snake Eater",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ei5.jpg"
+        },
+        {
+          "id": "JuegoIGDB379",
+          "nombre": "Metal Gear Solid 3: Snake Eater",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ei5.jpg"
+        },
+        {
+          "id": "JuegoIGDB39",
+          "nombre": "Mafia",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1qrt.jpg",
+          "idSteam": "40990"
+        },
+        {
+          "id": "JuegoIGDB39",
+          "nombre": "Mafia",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1qrt.jpg",
+          "idSteam": "40990"
+        },
+        {
+          "id": "JuegoIGDB40",
+          "nombre": "Mafia II",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2n13.jpg",
+          "idSteam": "50130"
+        },
+        {
+          "id": "JuegoIGDB40",
+          "nombre": "Mafia II",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2n13.jpg",
+          "idSteam": "50130"
+        },
+        {
+          "id": "JuegoIGDB43",
+          "nombre": "Deus Ex: Human Revolution",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rd2.jpg",
+          "idSteam": "28050"
+        },
+        {
+          "id": "JuegoIGDB431",
+          "nombre": "Uncharted: Drake's Fortune",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp7.jpg"
+        },
+        {
+          "id": "JuegoIGDB431",
+          "nombre": "Uncharted: Drake's Fortune",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp7.jpg"
+        },
+        {
+          "id": "JuegoIGDB431",
+          "nombre": "Uncharted: Drake's Fortune",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp7.jpg"
+        },
+        {
+          "id": "JuegoIGDB434",
+          "nombre": "Red Dead Redemption",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lcv.jpg"
+        },
+        {
+          "id": "JuegoIGDB434",
+          "nombre": "Red Dead Redemption",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lcv.jpg"
+        },
+        {
+          "id": "JuegoIGDB472",
+          "nombre": "The Elder Scrolls V: Skyrim",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocs1l.jpg",
+          "idSteam": "72850"
+        },
+        {
+          "id": "JuegoIGDB478",
+          "nombre": "The Witcher 2: Assassins of Kings",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wy4.jpg"
+        },
+        {
+          "id": "JuegoIGDB481",
+          "nombre": "Silent Hill 2",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vyg.jpg"
+        },
+        {
+          "id": "JuegoIGDB493",
+          "nombre": "Heavy Rain",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaajv.jpg",
+          "idSteam": "960910"
+        },
+        {
+          "id": "JuegoIGDB500",
+          "nombre": "Batman: Arkham Asylum",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1voj.jpg",
+          "idSteam": "35010"
+        },
+        {
+          "id": "JuegoIGDB500",
+          "nombre": "Batman: Arkham Asylum",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1voj.jpg",
+          "idSteam": "35010"
+        },
+        {
+          "id": "JuegoIGDB501",
+          "nombre": "Batman: Arkham City",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1voh.jpg",
+          "idSteam": "57400"
+        },
+        {
+          "id": "JuegoIGDB501",
+          "nombre": "Batman: Arkham City",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1voh.jpg",
+          "idSteam": "57400"
+        },
+        {
+          "id": "JuegoIGDB512",
+          "nombre": "Uncharted 3: Drake's Deception",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp8.jpg"
+        },
+        {
+          "id": "JuegoIGDB512",
+          "nombre": "Uncharted 3: Drake's Deception",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp8.jpg"
+        },
+        {
+          "id": "JuegoIGDB512",
+          "nombre": "Uncharted 3: Drake's Deception",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp8.jpg"
+        },
+        {
+          "id": "JuegoIGDB529",
+          "nombre": "Far Cry 3",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vpd.jpg",
+          "idSteam": "220240"
+        },
+        {
+          "id": "JuegoIGDB529",
+          "nombre": "Far Cry 3",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vpd.jpg",
+          "idSteam": "220240"
+        },
+        {
+          "id": "JuegoIGDB533",
+          "nombre": "Dishonored",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coabgu.jpg"
+        },
+        {
+          "id": "JuegoIGDB537",
+          "nombre": "Assassin's Creed Revelations",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xih.jpg",
+          "idSteam": "201870"
+        },
+        {
+          "id": "JuegoIGDB538",
+          "nombre": "BioShock Infinite",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2n12.jpg",
+          "idSteam": "8870"
+        },
+        {
+          "id": "JuegoIGDB538",
+          "nombre": "BioShock Infinite",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2n12.jpg",
+          "idSteam": "8870"
+        },
+        {
+          "id": "JuegoIGDB545",
+          "nombre": "Call of Duty: Black Ops",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkl.jpg"
+        },
+        {
+          "id": "JuegoIGDB549",
+          "nombre": "God of War",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ddc.jpg"
+        },
+        {
+          "id": "JuegoIGDB549",
+          "nombre": "God of War",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ddc.jpg"
+        },
+        {
+          "id": "JuegoIGDB5503",
+          "nombre": "Batman: Arkham Knight",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coagib.jpg",
+          "idSteam": "208650"
+        },
+        {
+          "id": "JuegoIGDB5503",
+          "nombre": "Batman: Arkham Knight",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coagib.jpg",
+          "idSteam": "208650"
+        },
+        {
+          "id": "JuegoIGDB559",
+          "nombre": "Call of Duty: Modern Warfare 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3cwt.jpg",
+          "idSteam": "10180"
+        },
+        {
+          "id": "JuegoIGDB565",
+          "nombre": "Uncharted 2: Among Thieves",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tnb.jpg"
+        },
+        {
+          "id": "JuegoIGDB565",
+          "nombre": "Uncharted 2: Among Thieves",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tnb.jpg"
+        },
+        {
+          "id": "JuegoIGDB565",
+          "nombre": "Uncharted 2: Among Thieves",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tnb.jpg"
+        },
+        {
+          "id": "JuegoIGDB59",
+          "nombre": "The Elder Scrolls IV: Oblivion",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fpz.jpg",
+          "idSteam": "22330"
+        },
+        {
+          "id": "JuegoIGDB623",
+          "nombre": "Call of Duty 4: Modern Warfare",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wko.jpg",
+          "idSteam": "7940"
+        },
+        {
+          "id": "JuegoIGDB6801",
+          "nombre": "Far Cry 4",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2npa.jpg",
+          "idSteam": "298110"
+        },
+        {
+          "id": "JuegoIGDB6801",
+          "nombre": "Far Cry 4",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2npa.jpg",
+          "idSteam": "298110"
+        },
+        {
+          "id": "JuegoIGDB71",
+          "nombre": "Portal",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coay61.jpg"
+        },
+        {
+          "id": "JuegoIGDB71",
+          "nombre": "Portal",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coay61.jpg"
+        },
+        {
+          "id": "JuegoIGDB71",
+          "nombre": "Portal",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coay61.jpg"
+        },
+        {
+          "id": "JuegoIGDB7292",
+          "nombre": "Mortal Kombat X",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y08.jpg",
+          "idSteam": "307780"
+        },
+        {
+          "id": "JuegoIGDB73",
+          "nombre": "Mass Effect",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x7o.jpg",
+          "idSteam": "17460"
+        },
+        {
+          "id": "JuegoIGDB730",
+          "nombre": "Grand Theft Auto III",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb8.jpg",
+          "idSteam": "12100"
+        },
+        {
+          "id": "JuegoIGDB730",
+          "nombre": "Grand Theft Auto III",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb8.jpg",
+          "idSteam": "12100"
+        },
+        {
+          "id": "JuegoIGDB731",
+          "nombre": "Grand Theft Auto IV",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbv.jpg",
+          "idSteam": "12210"
+        },
+        {
+          "id": "JuegoIGDB731",
+          "nombre": "Grand Theft Auto IV",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbv.jpg",
+          "idSteam": "12210"
+        },
+        {
+          "id": "JuegoIGDB732",
+          "nombre": "Grand Theft Auto: San Andreas",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb9.jpg"
+        },
+        {
+          "id": "JuegoIGDB732",
+          "nombre": "Grand Theft Auto: San Andreas",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb9.jpg"
+        },
+        {
+          "id": "JuegoIGDB7323",
+          "nombre": "Rise of the Tomb Raider",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rqa.jpg",
+          "idSteam": "391220"
+        },
+        {
+          "id": "JuegoIGDB7323",
+          "nombre": "Rise of the Tomb Raider",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rqa.jpg",
+          "idSteam": "391220"
+        },
+        {
+          "id": "JuegoIGDB733",
+          "nombre": "Grand Theft Auto: Vice City",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbb.jpg",
+          "idSteam": "12110"
+        },
+        {
+          "id": "JuegoIGDB733",
+          "nombre": "Grand Theft Auto: Vice City",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbb.jpg",
+          "idSteam": "12110"
+        },
+        {
+          "id": "JuegoIGDB7331",
+          "nombre": "Uncharted 4: A Thief's End",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r7h.jpg"
+        },
+        {
+          "id": "JuegoIGDB7331",
+          "nombre": "Uncharted 4: A Thief's End",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r7h.jpg"
+        },
+        {
+          "id": "JuegoIGDB7334",
+          "nombre": "Bloodborne",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob99l.jpg"
+        },
+        {
+          "id": "JuegoIGDB7342",
+          "nombre": "Inside",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2fca.jpg",
+          "idSteam": "304430"
+        },
+        {
+          "id": "JuegoIGDB7342",
+          "nombre": "Inside",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2fca.jpg",
+          "idSteam": "304430"
+        },
+        {
+          "id": "JuegoIGDB7342",
+          "nombre": "Inside",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2fca.jpg",
+          "idSteam": "304430"
+        },
+        {
+          "id": "JuegoIGDB7344",
+          "nombre": "Ori and the Blind Forest",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y41.jpg",
+          "idSteam": "261570"
+        },
+        {
+          "id": "JuegoIGDB7344",
+          "nombre": "Ori and the Blind Forest",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y41.jpg",
+          "idSteam": "261570"
+        },
+        {
+          "id": "JuegoIGDB7344",
+          "nombre": "Ori and the Blind Forest",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y41.jpg",
+          "idSteam": "261570"
+        },
+        {
+          "id": "JuegoIGDB7346",
+          "nombre": "The Legend of Zelda: Breath of the Wild",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p2d.jpg"
+        },
+        {
+          "id": "JuegoIGDB7351",
+          "nombre": "Doom",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1nc7.jpg"
+        },
+        {
+          "id": "JuegoIGDB74",
+          "nombre": "Mass Effect 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20ac.jpg"
+        },
+        {
+          "id": "JuegoIGDB74",
+          "nombre": "Mass Effect 2",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20ac.jpg"
+        },
+        {
+          "id": "JuegoIGDB75",
+          "nombre": "Mass Effect 3",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x7q.jpg",
+          "idSteam": "1238020"
+        },
+        {
+          "id": "JuegoIGDB75",
+          "nombre": "Mass Effect 3",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x7q.jpg",
+          "idSteam": "1238020"
+        },
+        {
+          "id": "JuegoIGDB75235",
+          "nombre": "Ghost of Tsushima",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2crj.jpg"
+        },
+        {
+          "id": "JuegoIGDB75235",
+          "nombre": "Ghost of Tsushima",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2crj.jpg"
+        },
+        {
+          "id": "JuegoIGDB7599",
+          "nombre": "Life Is Strange",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r8e.jpg",
+          "idSteam": "319630"
+        },
+        {
+          "id": "JuegoIGDB7603",
+          "nombre": "Hellblade: Senua's Sacrifice",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l7l.jpg",
+          "idSteam": "414340"
+        },
+        {
+          "id": "JuegoIGDB7603",
+          "nombre": "Hellblade: Senua's Sacrifice",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l7l.jpg",
+          "idSteam": "414340"
+        },
+        {
+          "id": "JuegoIGDB76882",
+          "nombre": "Sekiro: Shadows Die Twice",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2a23.jpg",
+          "idSteam": "814380"
+        },
+        {
+          "id": "JuegoIGDB8173",
+          "nombre": "Overwatch",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rcb.jpg"
+        },
+        {
+          "id": "JuegoIGDB819",
+          "nombre": "Grand Theft Auto 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb2.jpg",
+          "idSteam": "12180"
+        },
+        {
+          "id": "JuegoIGDB82090",
+          "nombre": "Forza Horizon 4",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2e1a.jpg",
+          "idSteam": "1293830"
+        },
+        {
+          "id": "JuegoIGDB873",
+          "nombre": "Saints Row: The Third",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2634.jpg",
+          "idSteam": "55230"
+        },
+        {
+          "id": "JuegoIGDB873",
+          "nombre": "Saints Row: The Third",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2634.jpg",
+          "idSteam": "55230"
+        },
+        {
+          "id": "JuegoIGDB90101",
+          "nombre": "Super Smash Bros. Ultimate",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2255.jpg"
+        },
+        {
+          "id": "JuegoIGDB90101",
+          "nombre": "Super Smash Bros. Ultimate",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2255.jpg"
+        },
+        {
+          "id": "JuegoIGDB960",
+          "nombre": "Max Payne 3",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mjo.jpg",
+          "idSteam": "204100"
+        },
+        {
+          "id": "JuegoIGDB9602",
+          "nombre": "Super Smash Bros. for Wii U",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co213x.jpg"
+        },
+        {
+          "id": "JuegoIGDB9602",
+          "nombre": "Super Smash Bros. for Wii U",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co213x.jpg"
+        },
+        {
+          "id": "JuegoIGDB9630",
+          "nombre": "Fallout 4",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1yc6.jpg"
+        },
+        {
+          "id": "JuegoIGDB9730",
+          "nombre": "Firewatch",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob1ts.jpg",
+          "idSteam": "383870"
+        },
+        {
+          "id": "JuegoIGDB974",
+          "nombre": "Resident Evil 4",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wk8.jpg"
+        },
+        {
+          "id": "JuegoIGDB974",
+          "nombre": "Resident Evil 4",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wk8.jpg"
+        },
+        {
+          "id": "JuegoIGDB979",
+          "nombre": "Call of Duty: Modern Warfare 3",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkn.jpg"
+        },
+        {
+          "id": "JuegoIGDB979",
+          "nombre": "Call of Duty: Modern Warfare 3",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkn.jpg"
+        },
+        {
+          "id": "JuegoIGDB980",
+          "nombre": "Grand Theft Auto",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb0.jpg",
+          "idSteam": "12170"
+        },
+        {
+          "id": "JuegoIGDB980",
+          "nombre": "Grand Theft Auto",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb0.jpg",
+          "idSteam": "12170"
+        },
+        {
+          "id": "JuegoIGDB9927",
+          "nombre": "Persona 5",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r76.jpg"
+        },
+        {
+          "id": "Portal2",
+          "nombre": "Portal 2",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rs4.jpg",
+          "idSteam": "620"
+        },
+        {
+          "id": "Portal2",
+          "nombre": "Portal 2",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rs4.jpg",
+          "idSteam": "620"
+        },
+        {
+          "id": "Portal2",
+          "nombre": "Portal 2",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rs4.jpg",
+          "idSteam": "620"
+        },
+        {
+          "id": "StardewValley",
+          "nombre": "Stardew Valley",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa93h.jpg",
+          "idSteam": "413150"
+        },
+        {
+          "id": "Terraria",
+          "nombre": "Terraria",
+          "generoId": "Accion",
+          "genero": "Acción",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaamg.jpg",
+          "idSteam": "105600"
+        },
+        {
+          "id": "Terraria",
+          "nombre": "Terraria",
+          "generoId": "Aventura",
+          "genero": "Aventura",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaamg.jpg",
+          "idSteam": "105600"
+        },
+        {
+          "id": "Terraria",
+          "nombre": "Terraria",
+          "generoId": "Plataformas",
+          "genero": "Plataformas",
+          "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaamg.jpg",
+          "idSteam": "105600"
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "titulo": "Comprobación de disponibilidad del catálogo",
+      "archivo": "consultas/salud.rq",
+      "formas": "ASK",
+      "proposito": "Verificar que Fuseki responde y contiene videojuegos antes de atender la aplicación (GET /api/salud).",
+      "ms": 5.3,
+      "boolean": true
+    },
+    {
+      "id": "C6",
+      "titulo": "Géneros más representados (con jerarquía)",
+      "archivo": "consultas/analisis_generos.rq",
+      "formas": "SELECT, GROUP BY, COUNT, HAVING",
+      "proposito": "Analizar la cobertura del catálogo por género, contando cada juego también en sus géneros padre.",
+      "ms": 10.3,
+      "total_filas": 13,
+      "filas": [
+        {
+          "genero": "Aventura",
+          "juegos": "115"
+        },
+        {
+          "genero": "Acción",
+          "juegos": "113"
+        },
+        {
+          "genero": "Disparos",
+          "juegos": "60"
+        },
+        {
+          "genero": "Rol",
+          "juegos": "51"
+        },
+        {
+          "genero": "Rompecabezas",
+          "juegos": "32"
+        },
+        {
+          "genero": "Estrategia",
+          "juegos": "31"
+        },
+        {
+          "genero": "Plataformas",
+          "juegos": "31"
+        },
+        {
+          "genero": "Carreras",
+          "juegos": "28"
+        },
+        {
+          "genero": "Simulación",
+          "juegos": "26"
+        },
+        {
+          "genero": "Deportes",
+          "juegos": "18"
+        },
+        {
+          "genero": "Lucha",
+          "juegos": "18"
+        },
+        {
+          "genero": "Hack and slash / Beat em up",
+          "juegos": "16"
+        },
+        {
+          "genero": "Arcade",
+          "juegos": "10"
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "titulo": "Grafo de afinidad: juegos de plataformas para PC con el mismo modo que Hollow Knight",
+      "archivo": "consultas/analisis_afinidad.rq",
+      "formas": "CONSTRUCT",
+      "proposito": "Generar un grafo RDF nuevo con la relación derivada compartePerfilCon, útil para exportar recomendaciones.",
+      "ms": 11.8,
+      "triples": 13,
+      "turtle": "PREFIX dcterms: <http://purl.org/dc/terms/>\nPREFIX nexo:    <https://example.org/nexoplay#>\nPREFIX owl:     <http://www.w3.org/2002/07/owl#>\nPREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\nnexo:HollowKnight  nexo:compartePerfilCon\n                nexo:JuegoIGDB1164 , nexo:JuegoIGDB1051 , nexo:JuegoIGDB1331 , nexo:JuegoIGDB7344 , nexo:JuegoIGDB127 , nexo:JuegoIGDB71 , nexo:JuegoIGDB128 , nexo:JuegoIGDB10233 , nexo:Celeste , nexo:JuegoIGDB1352 , nexo:JuegoIGDB7342 , nexo:Terraria , nexo:Portal2 .\n"
+    }
+  ]
+}

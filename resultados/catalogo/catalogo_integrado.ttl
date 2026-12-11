@@ -35689,3 +35689,4 @@ nexo:disponibleEn a owl:ObjectProperty ;
     rdfs:comment "El videojuego puede ejecutarse en la plataforma indicada; no indica precio ni disponibilidad comercial actual."@es ;
     rdfs:domain nexo:Videojuego ;
     rdfs:range nexo:Plataforma .
+

@@ -1,0 +1,191 @@
+@if (data(); as d) {
+  @if (!active().length && !d.error && featured(); as hero) {
+    <section class="hero" aria-labelledby="catalogo-portada">
+      @if (heroImage()) {
+        <img
+          class="hero-art"
+          [src]="heroImage()"
+          [alt]="'Arte panorámico de ' + hero.nombre"
+          fetchpriority="high"
+        />
+      }
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Destacado · {{ hero.nombre }}</p>
+        <h1 id="catalogo-portada">Un buen juego<br />lleva a otro</h1>
+        <p class="hero-description">
+          Descubre qué une a cada título por sus géneros, plataformas, modos de juego y
+          desarrolladores, sin ruido ni valoraciones artificiales.
+        </p>
+        <div class="hero-actions">
+          <a class="button" routerLink="/conexiones" [queryParams]="{ juego: hero.id }"
+            ><np-icon name="nodes" />Explorar conexiones</a
+          ><a class="subtle-link" [routerLink]="['/juego', hero.id]"
+            >Ver ficha de {{ hero.nombre }}</a
+          >
+        </div>
+      </div>
+    </section>
+  } @else {
+    <div class="catalog-intro">
+      <p class="eyebrow">NEXOPLAY · CATÁLOGO</p>
+      <h1 class="page-title">Tu próxima partida</h1>
+      <p class="page-intro">Encuentra un juego a través de lo que te gusta.</p>
+    </div>
+  }
+  <np-game-chat />
+  <section class="catalog-section" aria-labelledby="catalogo-titulo">
+    <div class="section-head">
+      <div>
+        <h2 id="catalogo-titulo">Tu próxima partida</h2>
+        <p>
+          Combina filtros reales del catálogo para acotar títulos y compartir la selección por
+          enlace.
+        </p>
+      </div>
+    </div>
+    <div class="quick-filters">
+      <span>Accesos rápidos:</span
+      ><button
+        type="button"
+        [attr.aria-pressed]="filters().modo === 'Cooperativo'"
+        [disabled]="!!d.error"
+        (click)="quick({ modo: 'Cooperativo' })"
+      >
+        Cooperativos</button
+      ><button
+        type="button"
+        [attr.aria-pressed]="filters().genero === 'Aventura'"
+        [disabled]="!!d.error"
+        (click)="quick({ genero: 'Aventura' })"
+      >
+        Aventuras
+      </button>
+    </div>
+    <form #filtersForm class="filters" (ngSubmit)="submit(filtersForm)">
+      <label for="filter-name"
+        >Nombre<input
+          id="filter-name"
+          type="search"
+          name="q"
+          [ngModel]="filters().q || ''"
+          placeholder="Ej. Celeste"
+          maxlength="120"
+          autocomplete="off" /></label
+      ><label for="filter-genre"
+        >Género<select id="filter-genre" name="genero" [ngModel]="filters().genero || ''">
+          <option value="">Todos los géneros</option>
+          @for (option of d.opciones.genero; track option.id) {
+            <option [value]="option.id">{{ option.nombre }}</option>
+          }
+        </select></label
+      ><label for="filter-platform"
+        >Plataforma<select
+          id="filter-platform"
+          name="plataforma"
+          [ngModel]="filters().plataforma || ''"
+        >
+          <option value="">Todas las plataformas</option>
+          @for (option of d.opciones.plataforma; track option.id) {
+            <option [value]="option.id">{{ option.nombre }}</option>
+          }
+        </select></label
+      ><label for="filter-mode"
+        >Modo de juego<select id="filter-mode" name="modo" [ngModel]="filters().modo || ''">
+          <option value="">Todos los modos</option>
+          @for (option of d.opciones.modo; track option.id) {
+            <option [value]="option.id">{{ option.nombre }}</option>
+          }
+        </select></label
+      ><button type="submit" class="button apply-filters" [disabled]="!!d.error">
+        <np-icon name="filter" />Aplicar filtros
+      </button>
+    </form>
+    <div class="catalog-toolbar">
+      <div class="active-filters" aria-live="polite">
+        @for (filter of active(); track filter[0]) {
+          <button
+            type="button"
+            class="chip"
+            (click)="remove(filter[0])"
+            [attr.aria-label]="'Quitar filtro ' + label(filter[0], filter[1])"
+          >
+            {{ label(filter[0], filter[1]) }}<np-icon name="close" />
+          </button>
+        } @empty {
+          <span class="filter-summary"
+            >Sin filtros activos · {{ d.busqueda.total ?? d.juegos.length }} títulos en el
+            catálogo</span
+          >
+        }
+      </div>
+      <div class="toolbar-actions">
+        @if (active().length) {
+          <a routerLink="/" class="subtle-link"><np-icon name="close" />Limpiar filtros</a>
+        }
+        <button type="button" class="share-button" (click)="share()">
+          <np-icon name="link" />Compartir filtros por URL
+        </button>
+      </div>
+    </div>
+    @if (shared()) {
+      <div class="share-panel">
+        <label for="share-url">Enlace a esta selección</label
+        ><input
+          id="share-url"
+          [value]="shareAddress()"
+          readonly
+          (focus)="selectLink($event)"
+        /><span role="status">{{ shareMessage() }}</span>
+      </div>
+    }
+    @if (d.error) {
+      <div class="empty-state" role="alert">
+        <np-icon name="reload" />
+        <h3>El catálogo no está disponible en este momento</h3>
+        <p>{{ d.error }}</p>
+        <button type="button" class="button" (click)="retry()">
+          <np-icon name="reload" />Reintentar
+        </button>
+      </div>
+    } @else if (!d.juegos.length) {
+      <div class="empty-state">
+        <np-icon name="search" />
+        <h3>Ningún juego coincide con estos filtros</h3>
+        <p>Prueba a quitar alguno de los criterios activos o vuelve al catálogo completo.</p>
+        <a class="button" routerLink="/">Limpiar filtros</a>
+      </div>
+    } @else {
+      <div class="game-grid">
+        @for (game of d.juegos; track game.id) {
+          <np-game-card [game]="game" />
+        }
+      </div>
+    }
+    @if (!d.error) {
+      <nav class="pagination" aria-label="Paginación del catálogo">
+        <span aria-live="polite"
+          >Mostrando {{ d.juegos.length }} de {{ d.busqueda.total ?? d.juegos.length }} títulos ·
+          Página {{ d.busqueda.offset / 12 + 1 }}</span
+        >
+        <div>
+          <button
+            type="button"
+            class="button secondary"
+            [disabled]="d.busqueda.offset === 0"
+            (click)="page(-1)"
+          >
+            Anterior</button
+          ><button
+            type="button"
+            class="button secondary"
+            [disabled]="!d.busqueda.hayMas"
+            (click)="page(1)"
+          >
+            Siguiente
+          </button>
+        </div>
+      </nav>
+    }
+  </section>
+}

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B5573"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#3B5573;stroke-width:1.6;rx:10}
+      .ext{fill:#EEF3F8;stroke:#8AA2BC;stroke-width:1.4;rx:10}
+      .sem{fill:#E9F6EC;stroke:#3E8E57;stroke-width:1.6;rx:10}
+      .t{font-size:17px;font-weight:600;fill:#172B45}
+      .s{font-size:13px;fill:#52657A}
+      .h{font-size:14px;font-weight:700;fill:#52657A;letter-spacing:1px}
+      .l{stroke:#3B5573;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .d{stroke:#3B5573;stroke-width:1.4;fill:none;stroke-dasharray:6 5;marker-end:url(#a)}
+      .lab{font-size:12px;fill:#3B5573}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#fff"/>
+  <text x="40" y="40" class="h">1. IMPORTACIÓN (OFFLINE)</text>
+  <text x="40" y="350" class="h">2. EJECUCIÓN DE LA APLICACIÓN</text>
+
+  <!-- fuentes -->
+  <rect x="40" y="60" width="200" height="56" class="ext"/><text x="140" y="85" text-anchor="middle" class="t">IGDB</text><text x="140" y="104" text-anchor="middle" class="s">API REST (Twitch OAuth)</text>
+  <rect x="40" y="126" width="200" height="56" class="ext"/><text x="140" y="151" text-anchor="middle" class="t">Steam</text><text x="140" y="170" text-anchor="middle" class="s">Web API + Store</text>
+  <rect x="40" y="192" width="200" height="56" class="ext"/><text x="140" y="217" text-anchor="middle" class="t">RAWG</text><text x="140" y="236" text-anchor="middle" class="s">API REST (opcional)</text>
+  <rect x="40" y="258" width="200" height="56" class="ext"/><text x="140" y="283" text-anchor="middle" class="t">Wikidata</text><text x="140" y="302" text-anchor="middle" class="s">Endpoint SPARQL (P1733)</text>
+
+  <rect x="320" y="140" width="250" height="96" class="box"/>
+  <text x="445" y="172" text-anchor="middle" class="t">Importador Python</text>
+  <text x="445" y="194" text-anchor="middle" class="s">clientes_apis.py · ampliar_catalogo.py</text>
+  <text x="445" y="213" text-anchor="middle" class="s">normaliza, mapea y registra procedencia</text>
+  <path d="M240,88 L320,165" class="l"/><path d="M240,154 L320,180" class="l"/><path d="M240,220 L320,200" class="l"/><path d="M240,286 L320,215" class="l"/>
+
+  <rect x="650" y="60" width="250" height="80" class="sem"/>
+  <text x="775" y="92" text-anchor="middle" class="t">Ontología OWL</text>
+  <text x="775" y="114" text-anchor="middle" class="s">nexoplay.owl (Protégé) + extensión</text>
+  <rect x="650" y="160" width="250" height="80" class="sem"/>
+  <text x="775" y="192" text-anchor="middle" class="t">Catálogo RDF (Turtle)</text>
+  <text x="775" y="214" text-anchor="middle" class="s">200 juegos · 30 894 triples</text>
+  <rect x="650" y="260" width="250" height="72" class="sem"/>
+  <text x="775" y="290" text-anchor="middle" class="t">Correspondencias</text>
+  <text x="775" y="311" text-anchor="middle" class="s">equivalentClass/Property · sameAs</text>
+  <path d="M570,188 L650,200" class="l"/>
+  <path d="M775,140 L775,160" class="l"/>
+
+  <rect x="960" y="160" width="200" height="80" class="box"/>
+  <text x="1060" y="192" text-anchor="middle" class="t">RDFLib + OWL-RL</text>
+  <text x="1060" y="214" text-anchor="middle" class="s">prueba_rdflib.py</text>
+  <path d="M900,200 L960,200" class="l"/><path d="M900,296 C930,296 940,230 960,222" class="l"/>
+
+  <!-- runtime -->
+  <rect x="40" y="380" width="210" height="96" class="box"/>
+  <text x="145" y="414" text-anchor="middle" class="t">Navegador</text>
+  <text x="145" y="436" text-anchor="middle" class="s">usuario</text>
+
+  <rect x="320" y="380" width="230" height="96" class="box"/>
+  <text x="435" y="412" text-anchor="middle" class="t">Angular 22 SSR</text>
+  <text x="435" y="434" text-anchor="middle" class="s">catálogo · ficha · conexiones</text>
+  <text x="435" y="453" text-anchor="middle" class="s">chat · puerto 4000</text>
+
+  <rect x="620" y="380" width="230" height="96" class="box"/>
+  <text x="735" y="412" text-anchor="middle" class="t">API Express</text>
+  <text x="735" y="434" text-anchor="middle" class="s">plantillas consultas/*.rq</text>
+  <text x="735" y="453" text-anchor="middle" class="s">validación Zod · puerto 3000</text>
+
+  <rect x="930" y="380" width="230" height="96" class="sem"/>
+  <text x="1045" y="412" text-anchor="middle" class="t">Apache Jena Fuseki</text>
+  <text x="1045" y="434" text-anchor="middle" class="s">dataset /nexoplay</text>
+  <text x="1045" y="453" text-anchor="middle" class="s">endpoint SPARQL · puerto 3030</text>
+
+  <rect x="620" y="530" width="230" height="86" class="box"/>
+  <text x="735" y="562" text-anchor="middle" class="t">Intérprete FastAPI</text>
+  <text x="735" y="584" text-anchor="middle" class="s">Ollama lfm3:1.7b (local)</text>
+  <text x="735" y="602" text-anchor="middle" class="s">texto → intención JSON</text>
+
+  <path d="M250,428 L320,428" class="l"/><text x="285" y="418" text-anchor="middle" class="lab">HTTP</text>
+  <path d="M550,428 L620,428" class="l"/><text x="585" y="418" text-anchor="middle" class="lab">/api</text>
+  <path d="M850,428 L930,428" class="l"/><text x="890" y="418" text-anchor="middle" class="lab">SPARQL</text>
+  <path d="M700,476 L700,530" class="l"/><text x="694" y="508" text-anchor="end" class="lab">texto</text>
+  <path d="M770,530 L770,476" class="l"/><text x="776" y="508" class="lab">intención</text>
+  <path d="M775,332 C900,350 1045,340 1045,380" class="d"/><text x="1000" y="352" class="lab">carga del .ttl</text>
+</svg>

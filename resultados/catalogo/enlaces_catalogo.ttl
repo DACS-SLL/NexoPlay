@@ -2002,3 +2002,4 @@
 
 <https://example.org/nexoplay#Terraria> rdfs:comment "Ficha identificada por ID de IGDB; enlace documental, sin owl:sameAs."@es ;
     rdfs:seeAlso <https://www.igdb.com/games/terraria> .
+

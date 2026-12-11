@@ -11,7 +11,7 @@ El catálogo de la aplicación contiene 200 videojuegos reales descargados de IG
 | `ontologia/catalogo_extension.ttl` | Propiedades adicionales del catálogo. |
 | `resultados/apis/catalogo_integrado.ttl` | Muestra anterior de cinco videojuegos enriquecidos; permanece disponible. |
 
-## Cargar los 200 juegos en la API
+## Cargar los 200 juegos en la aplicación
 
 No se necesitan API keys para consultar el Turtle incluido. Con los servidores detenidos, iniciar Fuseki con el archivo ampliado:
 
@@ -19,13 +19,17 @@ No se necesitan API keys para consultar el Turtle incluido. Con los servidores d
 fuseki-server --localhost --file=resultados/catalogo/catalogo_integrado.ttl /nexoplay
 ```
 
-En otra terminal, desde la raíz del repositorio y con las dependencias de backend instaladas:
+En otras dos terminales, desde la raíz del repositorio:
 
 ```powershell
 npm --prefix backend start
 ```
 
-Consultar `http://127.0.0.1:3000/api/salud` y `http://127.0.0.1:3000/api/juegos`. La interfaz Angular se mantiene para una etapa posterior y no forma parte de este PR. Si Fuseki ya estaba cargado con la muestra de cinco títulos, hay que reiniciarlo con el archivo nuevo; reemplazar el Turtle en disco no cambia un dataset que ya está cargado en memoria.
+```powershell
+npm --prefix frontend start
+```
+
+El frontend de desarrollo normalmente estará en `http://localhost:4200`. Para SSR de producción, usar los comandos de compilación y arranque de [la guía Angular](../frontend/README.md). Si Fuseki ya estaba cargado con la muestra de cinco títulos, hay que reiniciarlo con el archivo nuevo; reemplazar el Turtle en disco no cambia un dataset que ya está cargado en memoria.
 
 ## Importar o actualizar
 
@@ -72,15 +76,15 @@ El módulo adicional declara `idIGDB`, `portada`, `imagenFondo`, `idiomaDescripc
 
 Las descripciones nuevas conservan el inglés original de IGDB y se identifican mediante `idiomaDescripcion = "en"`; la interfaz muestra esa indicación. No se generan traducciones con un modelo. Las descripciones en español curadas se conservan.
 
-`GET /api/juegos` añade `total`, calculado con los mismos filtros SPARQL del listado. Listado y relacionados incorporan `portada` e `idSteam` cuando existen; la ficha añade los atributos del módulo. Estos campos permiten que la futura interfaz muestre las imágenes y recorra todas las páginas del catálogo, incluyendo juegos sin Steam App ID.
+`GET /api/juegos` añade `total`, calculado con los mismos filtros SPARQL del listado. Listado y relacionados incorporan `portada` e `idSteam` cuando existen; la ficha añade los atributos del módulo. Angular utiliza imágenes HTTPS del CDN de IGDB y mantiene el respaldo de Steam para la muestra original. El selector de Conexiones recupera todas las páginas, en lugar de limitarse a los primeros doce juegos.
 
 ## Validación del catálogo
 
 La descarga del catálogo ejecuta validaciones de preservación, identificadores únicos, tipos RDF y una consulta RDFLib antes de escribir la salida. Los casos de juegos sin Steam, preservación de fechas, actualización por ID y rechazo de App IDs ambiguos en `tests/test_ampliar_catalogo.py` fueron ejecutados correctamente. La etapa posterior de recomendaciones y comparación completó 35 pruebas de Python y backend, incluidas cinco pruebas de integración sobre los 200 juegos. El [reporte](../resultados/pruebas_catalogo_backend.json) detalla los resultados. La revisión y compilación de Angular quedan para después.
 
-Las pruebas anteriores del backend y del SSR usan la muestra de cinco títulos: deben apuntar a `resultados/apis/catalogo_integrado.ttl`, no al catálogo ampliado, porque sus resultados esperados corresponden a esos cinco juegos.
+Las pruebas del backend y del SSR usan la muestra de cinco títulos: deben apuntar a `resultados/apis/catalogo_integrado.ttl`, no al catálogo ampliado, porque sus resultados esperados corresponden a esos cinco juegos.
 
-Para ejecutar los nuevos casos cuando el equipo haga sus pruebas:
+Para ejecutar sus pruebas:
 
 ```powershell
 python -m unittest discover -s tests -p test_ampliar_catalogo.py

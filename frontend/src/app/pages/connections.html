@@ -1,0 +1,163 @@
+<div class="connection-header">
+  <div>
+    <h1 class="page-title">Explorar conexiones</h1>
+    <p class="page-intro">
+      Selecciona un juego para ver sus títulos relacionados y los géneros que los unen.
+    </p>
+  </div>
+  @if (data(); as d) {
+    <form class="connection-select" (ngSubmit)="change(selector.value)">
+      <label for="juego-origen">Juego de origen</label>
+      <div>
+        <select #selector id="juego-origen" name="juego" [ngModel]="d.ficha.juego?.id || ''">
+          @for (game of d.lista.items; track game.id) {
+            <option [value]="game.id">{{ game.nombre }}</option>
+          }</select
+        ><button class="button secondary" type="submit" [disabled]="!d.lista.items.length">
+          Explorar
+        </button>
+      </div>
+    </form>
+  }
+</div>
+@if (data(); as d) {
+  @if (d.ficha.juego; as game) {
+    <section class="map-panel" aria-labelledby="map-heading">
+      <div class="map-heading">
+        <h2 id="map-heading">Mapa visual de relaciones</h2>
+        <span><i></i>Géneros compartidos</span>
+      </div>
+      <div class="connection-map">
+        <svg class="map-lines" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">
+          @for (related of mapGames(); track related.id; let i = $index) {
+            <path
+              [attr.d]="
+                'M 500 220 C ' +
+                (i < 2 ? '350' : '650') +
+                ' 220 ' +
+                (i < 2 ? '350' : '650') +
+                ' ' +
+                (i % 2 === 0 ? '110' : '330') +
+                ' ' +
+                (i < 2 ? '150' : '850') +
+                ' ' +
+                (i % 2 === 0 ? '110' : '330')
+              "
+            />
+          }
+        </svg>
+        <div class="origin-node">
+          <img [src]="cover()" [alt]="'Carátula de ' + game.nombre" width="600" height="900" />
+          <div>
+            <span>Juego seleccionado</span>
+            <h3>{{ game.nombre }}</h3>
+            <p>
+              @for (genre of game.generos.slice(0, 3); track genre.id; let last = $last) {
+                <span>{{ genre.nombre }}{{ last ? '' : ' · ' }}</span>
+              }
+            </p>
+            <a [routerLink]="['/juego', game.id]">Abrir ficha</a>
+          </div>
+        </div>
+        @for (related of mapGames(); track related.id; let i = $index) {
+          <a
+            class="satellite-node"
+            [routerLink]="['/juego', related.id]"
+            [style.left]="mapPosition(i).left"
+            [style.top]="mapPosition(i).top"
+            ><img [src]="coverFor(related)" alt="" width="600" height="900" />
+            <div>
+              <strong>{{ related.nombre }}</strong
+              ><small>{{ related.coincidencias.length }} géneros compartidos</small>
+            </div></a
+          >
+        }
+      </div>
+      <div class="genre-legend">
+        @for (genre of shared(); track genre.id) {
+          <a routerLink="/" [queryParams]="{ genero: genre.id }" class="chip lavender"
+            ><np-icon name="link" />{{ genre.nombre }}</a
+          >
+        } @empty {
+          <span class="muted">Todavía no hay géneros compartidos registrados.</span>
+        }
+      </div>
+    </section>
+    <div class="mobile-origin">
+      <img [src]="cover()" alt="" width="600" height="900" />
+      <div>
+        <span class="eyebrow">Origen</span>
+        <h2>{{ game.nombre }}</h2>
+        <p>
+          @for (genre of game.generos.slice(0, 3); track genre.id; let last = $last) {
+            <span>{{ genre.nombre }}{{ last ? '' : ' · ' }}</span>
+          }
+        </p>
+      </div>
+    </div>
+    <section class="connection-list" aria-labelledby="list-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="list-heading">Lista detallada de conexiones</h2>
+          <p>Misma información en formato lineal y navegable por teclado.</p>
+        </div>
+        <span class="connection-count mono"
+          >{{ d.ficha.relacionados.length }} títulos conectados</span
+        >
+      </div>
+      @if (d.ficha.errorRelacionados) {
+        <div class="notice" role="alert">
+          No pudimos recuperar las recomendaciones.
+          <button class="text-button" type="button" (click)="retry()">Reintentar</button>
+        </div>
+      } @else {
+        @for (related of d.ficha.relacionados; track related.id) {
+          <article class="connection-row">
+            <a
+              class="connection-cover"
+              [routerLink]="['/juego', related.id]"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img [src]="coverFor(related)" alt="" width="600" height="900" loading="lazy"
+            /></a>
+            <div class="connection-copy">
+              <h3>{{ related.nombre }}</h3>
+              @if (related.fechaLanzamiento) {
+                <span class="mono">{{ related.fechaLanzamiento | date: 'yyyy' }}</span>
+              }
+              <div class="connection-chips">
+                @for (genre of related.coincidencias; track genre.id) {
+                  <a class="chip lavender" routerLink="/" [queryParams]="{ genero: genre.id }"
+                    ><np-icon name="link" />Comparte {{ genre.nombre }}</a
+                  >
+                }
+              </div>
+            </div>
+            <a
+              class="subtle-link open-game"
+              [routerLink]="['/juego', related.id]"
+              [attr.aria-label]="'Abrir ficha de ' + related.nombre"
+              >Abrir ficha<np-icon name="external"
+            /></a>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <np-icon name="nodes" />
+            <h3>Esta conexión está por descubrir</h3>
+            <p>
+              El catálogo todavía no tiene juegos que compartan sus géneros. Prueba con otro título.
+            </p>
+          </div>
+        }
+      }
+    </section>
+  } @else {
+    <div class="empty-state" role="alert">
+      <np-icon name="nodes" />
+      <h2>No pudimos abrir las conexiones</h2>
+      <p>{{ d.ficha.error }}</p>
+      <button type="button" class="button" (click)="retry()">Reintentar</button
+      ><a class="button secondary" routerLink="/">Volver al catálogo</a>
+    </div>
+  }
+}

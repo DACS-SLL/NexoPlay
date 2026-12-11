@@ -1,0 +1,8 @@
+SELECT ?genero (COUNT(DISTINCT ?juego) AS ?juegos) WHERE {
+  ?juego a nexo:Videojuego ;
+         nexo:perteneceAGenero/nexo:subgeneroDe* ?g .
+  ?g nexo:nombre ?genero .
+}
+GROUP BY ?genero
+HAVING (COUNT(DISTINCT ?juego) >= 10)
+ORDER BY DESC(?juegos) ?genero

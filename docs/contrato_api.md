@@ -1,6 +1,6 @@
 # Contrato de la API de NexoPlay
 
-Propuesta implementada para revisión de Rodrigo Tineo y Daniel. Las respuestas de la API usan JSON y las rutas parten de `/api`. Express sirve los archivos de `public/` desde la raíz del mismo origen cuando se incorpora la interfaz.
+Las respuestas de la API usan JSON y las rutas parten de `/api`. Express sirve los archivos de `public/` desde la raíz del mismo origen cuando se incorpora la interfaz.
 
 ## Inicio local
 
@@ -25,8 +25,9 @@ curl http://127.0.0.1:3000/api/salud
 | --- | --- |
 | `HOST`, `PORT` | Dirección de Express, por defecto `127.0.0.1:3000`. |
 | `FUSEKI_QUERY_URL` | Endpoint de lectura, por defecto `http://127.0.0.1:3030/nexoplay/query`. |
-| `INTERPRETADOR_URL` | Endpoint HTTP del servicio de Daniel. Si está vacío, las demás rutas siguen operativas. |
+| `INTERPRETADOR_URL` | Endpoint HTTP del intérprete de lenguaje natural. Si está vacío, las demás rutas siguen operativas. |
 | `INTERPRETADOR_TOKEN` | Token opcional enviado al servicio de interpretación mediante `Authorization: Bearer …`. |
+| `INTERPRETADOR_TIMEOUT_MS` | Timeout del servicio, 180000 ms por defecto; entre 1000 y 180000. |
 
 Las variables del proceso tienen prioridad sobre `backend/.env`. El archivo `.env` se excluye de Git.
 
@@ -58,18 +59,20 @@ curl 'http://127.0.0.1:3000/api/juegos/HollowKnight'
 curl 'http://127.0.0.1:3000/api/juegos/HollowKnight/relacionados'
 ```
 
-## Integración con el servicio de Daniel
+## Integración con el intérprete
 
-Express reenvía el texto validado al endpoint de Daniel como `POST` con `Content-Type: application/json`. Acepta texto de 1 a 500 caracteres tras recortar espacios, con un cuerpo de hasta 8 KB. El servicio devuelve exactamente una de estas estructuras:
+Express reenvía el texto validado al intérprete como `POST` con `Content-Type: application/json`. Acepta texto de 1 a 500 caracteres tras recortar espacios, con un cuerpo de hasta 8 KB. El servicio devuelve exactamente una de estas estructuras:
 
 ```json
 {"intencion":"buscar","parametros":{"modo":"Cooperativo"}}
 {"intencion":"ficha","parametros":{"id":"HollowKnight"}}
 {"intencion":"relacionados","parametros":{"id":"HollowKnight"}}
+{"intencion":"relacionados","parametros":{"id":"HollowKnight","modo":"Cooperativo"}}
+{"intencion":"comparar","parametros":{"ids":["HollowKnight","Celeste"]}}
 {"intencion":"aclarar","mensaje":"¿En qué plataforma quieres jugar?"}
 ```
 
-`buscar` admite los mismos filtros de contenido que la ruta GET, con la paginación predeterminada. Para las primeras tres intenciones, Express valida los parámetros y añade `resultado` con la respuesta de la ruta equivalente. Si el ID interpretado no existe o una opción no pertenece al catálogo, responde con una aclaración. La intención `aclarar` se devuelve directamente. El servicio recibe texto y produce datos estructurados, y Express ejecuta exclusivamente sus plantillas de lectura.
+`buscar` admite los mismos filtros de contenido que la ruta GET, con la paginación predeterminada. `relacionados` admite `id` y filtros opcionales `genero`, `plataforma` y `modo`. `comparar` exige dos o tres IDs distintos en un arreglo. Express valida los parámetros y añade `resultado` con la respuesta de la ruta equivalente. Si un ID no existe o una opción no pertenece al catálogo, responde con una aclaración. `aclarar` se devuelve directamente. El [intérprete local FastAPI/Ollama](../interprete/README.md) recibe texto y produce datos estructurados; Express ejecuta exclusivamente sus plantillas de lectura. Esta etapa no mantiene historial ni genera explicaciones libres a partir de los resultados.
 
 ## Errores
 
@@ -82,7 +85,7 @@ Formato común: `{"error":{"codigo":"PARAMETROS_INVALIDOS","mensaje":"Hay parám
 | 413 | `CUERPO_DEMASIADO_GRANDE` |
 | 500 | `ERROR_INTERNO` |
 | 502 | `INTERPRETACION_INVALIDA` |
-| 503 | `FUSEKI_NO_DISPONIBLE`, `CATALOGO_VACIO`, `INTERPRETADOR_NO_CONFIGURADO` |
+| 503 | `FUSEKI_NO_DISPONIBLE`, `CATALOGO_VACIO`, `INTERPRETADOR_NO_CONFIGURADO`, `INTERPRETADOR_NO_DISPONIBLE` |
 
 ## Pruebas de integración
 
@@ -92,4 +95,4 @@ Con Fuseki iniciado y el catálogo integrado de cinco juegos publicado en `resul
 TEST_FUSEKI_QUERY_URL=http://127.0.0.1:3030/nexoplay/query npm --prefix backend test
 ```
 
-Las pruebas levantan Express en puertos locales temporales y consultan el Fuseki indicado. Usan un servidor de prueba para el intérprete de Daniel y un archivo HTML temporal para verificar el servicio de la futura interfaz.
+Las pruebas levantan Express en puertos locales temporales y consultan el Fuseki indicado. Usan un servidor de prueba en lugar del intérprete y un archivo HTML temporal para verificar el servicio de archivos estáticos.

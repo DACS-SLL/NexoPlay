@@ -1,0 +1,177 @@
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <a routerLink="/">Volver al catálogo</a><np-icon name="chevron" /><span>{{
+    data()?.juego?.nombre || 'Ficha del videojuego'
+  }}</span>
+</nav>
+@if (data(); as d) {
+  @if (d.juego; as game) {
+    <section class="game-detail" aria-labelledby="game-title">
+      <div class="detail-panorama">
+        @if (image()) {
+          <img [src]="image()" [alt]="'Arte panorámico de ' + game.nombre" fetchpriority="high" />
+        }
+      </div>
+      <div class="detail-layout">
+        <aside class="game-overview">
+          @if (cover()) {
+            <img
+              class="detail-cover"
+              [src]="cover()"
+              [alt]="'Carátula de ' + game.nombre"
+              width="600"
+              height="900"
+            />
+          }
+          <a class="button" routerLink="/conexiones" [queryParams]="{ juego: game.id }"
+            ><np-icon name="nodes" />Mapa de conexiones</a
+          >
+          @if (steam()) {
+            <a
+              class="button secondary"
+              [href]="'https://store.steampowered.com/app/' + steam() + '/'"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Consultar Steam<np-icon name="external"
+            /></a>
+          }
+        </aside>
+        <div class="detail-content">
+          <p class="release-meta mono">
+            {{
+              game.idIGDB && game.fechaLanzamiento === game.fechaPrimerLanzamiento
+                ? 'Primer lanzamiento registrado · '
+                : ''
+            }}
+            {{
+              game.fechaLanzamiento
+                ? (game.fechaLanzamiento | date: 'dd MMM yyyy')
+                : 'Fecha por confirmar'
+            }}
+            @if (game.desarrolladores[0]) {
+              <span> · {{ game.desarrolladores[0].nombre }}</span>
+            }
+          </p>
+          <h1 id="game-title">{{ game.nombre }}</h1>
+          @if (game.idiomaDescripcion === 'en') {
+            <p class="mono muted">Descripción original de IGDB · Inglés</p>
+          }
+          <p class="description">
+            {{ game.descripcion || 'La descripción de este juego todavía no está disponible.' }}
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Géneros</dt>
+              <dd class="fact-chips">
+                @for (genre of game.generos; track genre.id) {
+                  <a class="chip" routerLink="/" [queryParams]="{ genero: genre.id }">{{
+                    genre.nombre
+                  }}</a>
+                } @empty {
+                  Por confirmar
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Plataformas</dt>
+              <dd class="fact-chips">
+                @for (platform of game.plataformas; track platform.id) {
+                  <a
+                    class="platform-link"
+                    routerLink="/"
+                    [queryParams]="{ plataforma: platform.id }"
+                    >{{ platform.nombre }}</a
+                  >
+                } @empty {
+                  Por confirmar
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Modos de juego</dt>
+              <dd class="fact-chips">
+                @for (mode of game.modos; track mode.id) {
+                  <a class="chip lavender" routerLink="/" [queryParams]="{ modo: mode.id }">{{
+                    mode.nombre
+                  }}</a>
+                } @empty {
+                  Por confirmar
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Desarrolladores</dt>
+              <dd>
+                @for (company of game.desarrolladores; track company.id; let last = $last) {
+                  <span>{{ company.nombre }}{{ last ? '' : ', ' }}</span>
+                } @empty {
+                  Por confirmar
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Distribuidores</dt>
+              <dd>
+                @for (company of game.distribuidores; track company.id; let last = $last) {
+                  <span>{{ company.nombre }}{{ last ? '' : ', ' }}</span>
+                } @empty {
+                  Por confirmar
+                }
+              </dd>
+            </div>
+          </dl>
+          <section class="sources" aria-label="Fuentes externas">
+            <div>
+              <span>Fuentes externas:</span>
+              @for (source of sources(); track source) {
+                <a [href]="source" target="_blank" rel="noopener noreferrer"
+                  >{{ sourceName(source) }}<np-icon name="external"
+                /></a>
+              }
+            </div>
+            <p>
+              Enlaces de referencia; no implican equivalencia automática entre distintas ediciones.
+              Las referencias de Wikidata están pendientes de revisión.
+            </p>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="related-heading">Si te gustó este, conecta con…</h2>
+          <p>Cada recomendación muestra los géneros compartidos que respaldan la conexión.</p>
+        </div>
+        <a class="subtle-link" routerLink="/conexiones" [queryParams]="{ juego: game.id }"
+          ><np-icon name="nodes" />Explorar el mapa</a
+        >
+      </div>
+      @if (d.errorRelacionados) {
+        <div class="notice" role="alert">
+          No pudimos recuperar los juegos relacionados.
+          <button type="button" class="text-button" (click)="retry()">Reintentar</button>
+        </div>
+      } @else if (d.relacionados.length) {
+        <div class="game-grid related-grid">
+          @for (related of d.relacionados; track related.id) {
+            <np-game-card class="mobile-list-card" [game]="related" />
+          }
+        </div>
+      } @else {
+        <div class="notice">Todavía no hay títulos relacionados registrados para este juego.</div>
+      }
+    </section>
+  } @else {
+    <div class="empty-state" role="alert">
+      <np-icon name="search" />
+      <h1>
+        {{ d.noEncontrado ? 'Este juego aún no está aquí' : 'No pudimos abrir esta partida' }}
+      </h1>
+      <p>{{ d.error }}</p>
+      <a routerLink="/" class="button">Volver al catálogo</a>
+      @if (!d.noEncontrado) {
+        <button type="button" class="button secondary" (click)="retry()">Reintentar</button>
+      }
+    </div>
+  }
+}

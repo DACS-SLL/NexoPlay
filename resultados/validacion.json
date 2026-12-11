@@ -1,8 +1,8 @@
 {
   "estado": "CORRECTO",
-  "fecha_utc": "2026-11-30T04:22:02.415851+00:00",
+  "fecha_utc": "2026-12-10T07:07:31.468900+00:00",
   "entorno": {
-    "python": "3.12.14",
+    "python": "3.14.6",
     "rdflib": "7.6.0",
     "owlrl": "7.6.2"
   },
@@ -13,13 +13,15 @@
     "individuos_locales": 25,
     "videojuegos": 5,
     "triples_locales": 287,
-    "triples_catalogo_prueba": 39,
+    "triples_catalogo_prueba": 44,
     "triples_correspondencias": 45,
-    "equivalentClass": 2,
-    "equivalentProperty": 2,
+    "equivalentClass": 1,
+    "equivalentProperty": 0,
+    "subClassOf": 1,
+    "subPropertyOf": 2,
     "sameAs_explicitos": 3,
-    "triples_integrados_antes": 371,
-    "triples_integrados_despues": 973
+    "triples_integrados_antes": 376,
+    "triples_integrados_despues": 971
   },
   "verificaciones": {
     "owl_ttl_isomorfos": true,
@@ -27,7 +29,9 @@
     "literales_tipados": true,
     "insercion_recuperacion_eliminacion": true,
     "alineacion_sin_sameAs": true,
-    "identidad_con_id_revisado": true
+    "identidad_con_id_revisado": true,
+    "jerarquia_en_un_solo_sentido": true,
+    "contraejemplo_equivalencia_descartada": true
   },
   "consultas": {
     "Q1_catalogo": [
@@ -90,6 +94,46 @@
       {
         "nombre": "Hollow Knight",
         "ficha": "https://store.steampowered.com/app/367520/"
+      }
+    ],
+    "Q6_antes_OWL_RL": [
+      {
+        "nombre": "Ajedrez digital (ejemplo de control)",
+        "esVideojuego": "false"
+      },
+      {
+        "nombre": "Celeste",
+        "esVideojuego": "false"
+      },
+      {
+        "nombre": "Hollow Knight",
+        "esVideojuego": "false"
+      }
+    ],
+    "Q6_despues_OWL_RL": [
+      {
+        "nombre": "Ajedrez digital (ejemplo de control)",
+        "esVideojuego": "false"
+      },
+      {
+        "nombre": "Celeste",
+        "esVideojuego": "true"
+      },
+      {
+        "nombre": "Hollow Knight",
+        "esVideojuego": "true"
+      },
+      {
+        "nombre": "Portal 2",
+        "esVideojuego": "true"
+      },
+      {
+        "nombre": "Stardew Valley",
+        "esVideojuego": "true"
+      },
+      {
+        "nombre": "Terraria",
+        "esVideojuego": "true"
       }
     ]
   },
